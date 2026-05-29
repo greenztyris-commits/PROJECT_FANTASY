@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var cool_down = 0.5
 @onready var dash_timer: Timer = $Timer
 #if it work dont touch it 
+var run_cost : float = 1.0
 var is_dash = false
 var can_dash = true
 var dash_direct = Vector2.ZERO
@@ -23,8 +24,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("dash") and can_dash and not is_dash:
-		start_dash()
+	#if Input.is_action_just_pressed("dash") and can_dash and not is_dash:
+	#	start_dash()
 	
 	if velocity.length() > 10 and not is_dash:
 		distance_walked += velocity.length() * delta
@@ -38,19 +39,21 @@ func _physics_process(delta: float) -> void:
 		get_input()
 		velocity = velocity.move_toward(Vector2.ZERO, fric * delta)
 	move_and_slide()
+	
 
 func get_input():
-	var input_axis = Input.get_axis("down", "up")
+	var input_axis = Input.get_vector("left", "right", "up", "down")
 	var current_speed = speed
 	var mouse_pos = get_global_mouse_position()
+	
 	look_at(mouse_pos)
-	if input_axis < 0:
-		current_speed *= 0.8
+	
 	if global_position.distance_to(mouse_pos) < 40:
 		current_speed = 0
-	if Input.is_action_pressed("run"):
+	elif Input.is_action_pressed("run"):
 		current_speed *= 2
-	velocity = transform.x * input_axis * current_speed
+		StatManager.spend_resource("stamina",1.0)
+	velocity = input_axis * current_speed
 func start_dash():
 	is_dash = true
 	can_dash = false

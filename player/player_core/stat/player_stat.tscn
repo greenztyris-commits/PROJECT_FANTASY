@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://vngt6wc76glc"]
+
+[ext_resource type="Script" uid="uid://b85ke67xre8at" path="res://player/player_core/stat/stat_control.gd" id="1_xvvfq"]
+[ext_resource type="PackedScene" uid="uid://dc7qbg4wqpwd3" path="res://debug/debug_menu.tscn" id="2_7cef3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
+bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
+
+[node name="player_stat" type="CanvasLayer" unique_id=83034936]
+
+[node name="Control" type="Control" parent="." unique_id=946999195]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xvvfq")
+
+[node name="Panel" type="Panel" parent="Control" unique_id=837037380]
+custom_minimum_size = Vector2(200, 150)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -105.823975
+offset_right = 200.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6hjxf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel" unique_id=884732486]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 199.0
+offset_bottom = 152.0
+
+[node name="hunger_bar" type="ProgressBar" parent="Control/Panel/VBoxContainer" unique_id=1988654199]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+max_value = 1000.0
+value = 19.46
+allow_greater = true
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/Panel/VBoxContainer/hunger_bar" unique_id=417651606]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 133.0
+offset_bottom = 24.0
+text = "hunger"
+
+[node name="hunger_amount" type="Label" parent="Control/Panel/VBoxContainer/hunger_bar/Label" unique_id=192906612]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 25.0
+
+[node name="thirst-bar" type="ProgressBar" parent="Control/Panel/VBoxContainer" unique_id=1488267156]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+max_value = 1000.0
+allow_greater = true
+show_percentage = false
+
+[node name="Label2" type="Label" parent="Control/Panel/VBoxContainer/thirst-bar" unique_id=1761837417]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 137.0
+offset_bottom = 24.0
+text = "thisrt"
+
+[node name="thirst_amount" type="Label" parent="Control/Panel/VBoxContainer/thirst-bar/Label2" unique_id=1088870423]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 25.0
+
+[node name="stamina_bar" type="ProgressBar" parent="Control/Panel/VBoxContainer" unique_id=1058454595]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+max_value = 1000.0
+allow_greater = true
+show_percentage = false
+
+[node name="Label3" type="Label" parent="Control/Panel/VBoxContainer/stamina_bar" unique_id=818663855]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 137.0
+offset_bottom = 24.0
+text = "stamina"
+
+[node name="stamina_amount" type="Label" parent="Control/Panel/VBoxContainer/stamina_bar/Label3" unique_id=989666342]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 25.0
+
+[node name="sanity" type="ProgressBar" parent="Control/Panel/VBoxContainer" unique_id=275844770]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+max_value = 1000.0
+allow_greater = true
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/Panel/VBoxContainer/sanity" unique_id=1442049187]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "sannity"
+
+[node name="sanity_amount" type="Label" parent="Control/Panel/VBoxContainer/sanity/Label" unique_id=2093828700]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 25.0
+
+[node name="sleepness_bar" type="ProgressBar" parent="Control/Panel/VBoxContainer" unique_id=162945332]
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+max_value = 1000.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/Panel/VBoxContainer/sleepness_bar" unique_id=36194643]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "sleepness"
+
+[node name="sleepness_amount" type="Label" parent="Control/Panel/VBoxContainer/sleepness_bar/Label" unique_id=925431995]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 25.0
+
+[node name="DebugMenu" parent="." unique_id=1040086433 instance=ExtResource("2_7cef3")]

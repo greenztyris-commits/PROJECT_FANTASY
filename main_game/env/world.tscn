@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ci15bat3rpjw8"]
+
+[ext_resource type="Texture2D" uid="uid://cond6xjev1dgu" path="res://icon.svg" id="1_w7xrl"]
+[ext_resource type="PackedScene" uid="uid://b2vjj58ctiaq5" path="res://player/player_core/player.tscn" id="2_6tbvo"]
+
+[node name="world" type="Node2D" unique_id=1558969780]
+
+[node name="map" type="Sprite2D" parent="." unique_id=295458214]
+position = Vector2(221.50003, 72.50003)
+scale = Vector2(16.882813, 16.085938)
+texture = ExtResource("1_w7xrl")
+
+[node name="player" parent="." unique_id=632749972 instance=ExtResource("2_6tbvo")]
