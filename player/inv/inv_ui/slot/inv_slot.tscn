@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqqhauwqo0jvb"]
+
+[ext_resource type="Script" uid="uid://r6qmaxexvmsd" path="res://player/inv/inv_ui/slot/inv_slot.gd" id="1_ve5cp"]
+[ext_resource type="Script" uid="uid://c5kadmclflav3" path="res://player/inv/inv_ui/slot/texture_rect.gd" id="2_s8p67"]
+[ext_resource type="LabelSettings" uid="uid://bttrko0tufrn5" path="res://main_system/small_text.tres" id="3_dnoaj"]
+
+[node name="InvSlot" type="PanelContainer" unique_id=1949889741]
+custom_minimum_size = Vector2(48, 48)
+script = ExtResource("1_ve5cp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1524300468]
+layout_mode = 2
+expand_mode = 1
+script = ExtResource("2_s8p67")
+slot_type = null
+ATK = null
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=812024458]
+layout_mode = 0
+offset_top = 34.0
+offset_right = 48.0
+offset_bottom = 47.0
+label_settings = ExtResource("3_dnoaj")

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://3etailsy7bn"]
+
+[ext_resource type="Script" uid="uid://bqiif8uub8tad" path="res://main_system/clock_time.gd" id="1_nptxi"]
+[ext_resource type="Texture2D" uid="uid://bwxlt4uv5oopc" path="res://asset/time_circle.png" id="2_lpp2g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nptxi"]
+atlas = ExtResource("2_lpp2g")
+region = Rect2(66.184, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpp2g"]
+atlas = ExtResource("2_lpp2g")
+region = Rect2(127.991, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hesxw"]
+atlas = ExtResource("2_lpp2g")
+region = Rect2(0, 0, 64, 64)
+
+[node name="clock_time" type="Node2D" unique_id=729788546]
+script = ExtResource("1_nptxi")
+normal_needle_texture = SubResource("AtlasTexture_nptxi")
+special_12_hour_texture = SubResource("AtlasTexture_lpp2g")
+
+[node name="Panel" type="Panel" parent="." unique_id=927028433]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 134.0
+offset_bottom = 64.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=422626100]
+position = Vector2(31, 27)
+texture = SubResource("AtlasTexture_hesxw")
+
+[node name="Label" type="Label" parent="." unique_id=1877351869]
+offset_left = 11.0
+offset_top = 41.0
+offset_right = 52.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 10
+
+[node name="Control" type="Control" parent="." unique_id=1783106441]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 31.999996
+offset_top = 27.999998
+offset_right = 57.98975
+offset_bottom = 41.999996
+rotation = 1.5443819
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1563865971]
+position = Vector2(21.939507, 2.5803509)

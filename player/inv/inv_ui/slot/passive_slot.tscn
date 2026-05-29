@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://kintdaj7t0ny"]
+
+[ext_resource type="PackedScene" uid="uid://cqqhauwqo0jvb" path="res://player/inv/inv_ui/slot/inv_slot.tscn" id="1_68k2y"]
+
+[node name="passive_slot" unique_id=1949889741 instance=ExtResource("1_68k2y")]

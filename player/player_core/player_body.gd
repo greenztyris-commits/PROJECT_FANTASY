@@ -1,82 +1,53 @@
 extends CharacterBody2D
 
-@export var step_interval = 50.0
-@export var speed = 200
-@export var dash_speed = 1000
-@export var dash_dur = 0.2
-@export var cool_down = 0.5
-@onready var dash_timer: Timer = $Timer
-#if it work dont touch it 
-var run_cost : float = 1.0
-var is_dash = false
-var can_dash = true
-var dash_direct = Vector2.ZERO
-var is_in_range = false
-const fric = 1000 
-signal footstep_emitted(pos: Vector2, loudness: float)
-var distance_walked = 0.0
+@export var forward_speed: float = 150.0
+@export var strafe_speed: float = 90.0
+@export var backward_speed: float = 75.0
+@export var acceleration: float = 15.0
+@export var friction: float = 20.0
 
-
-func _ready() -> void:
-	dash_timer.wait_time = dash_dur
-	dash_timer.one_shot = true
-	dash_timer.timeout.connect(_on_dash_timer_timeout)
-
+@export var torso_rotation_speed: float = 10.0
+@export var legs_rotation_speed: float = 12.0
+@onready var torso_sprite: Sprite2D = $torso
+@onready var legs_sprite: Sprite2D = $leg
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 func _physics_process(delta: float) -> void:
-	#if Input.is_action_just_pressed("dash") and can_dash and not is_dash:
-	#	start_dash()
+	# 1. Torso rotation tracking the mouse
+	var target_torso_rot = global_position.direction_to(get_global_mouse_position()).angle()
+	torso_sprite.global_rotation = rotate_toward(torso_sprite.global_rotation, target_torso_rot, torso_rotation_speed * delta)
 	
-	if velocity.length() > 10 and not is_dash:
-		distance_walked += velocity.length() * delta
-		if distance_walked >= step_interval:
-			emit_footstep()
-			distance_walked = 0.0
-
-	if is_dash:
-		velocity = dash_direct * dash_speed
-	else:
-		get_input()
-		velocity = velocity.move_toward(Vector2.ZERO, fric * delta)
-	move_and_slide()
+	# 2. Get movement input vector
+	var input_dir = Input.get_vector("left", "right", "up", "down")
 	
-
-func get_input():
-	var input_axis = Input.get_vector("left", "right", "up", "down")
-	var current_speed = speed
-	var mouse_pos = get_global_mouse_position()
-	
-	look_at(mouse_pos)
-	
-	if global_position.distance_to(mouse_pos) < 40:
-		current_speed = 0
-	elif Input.is_action_pressed("run"):
-		current_speed *= 2
-		StatManager.spend_resource("stamina",1.0)
-	velocity = input_axis * current_speed
-func start_dash():
-	is_dash = true
-	can_dash = false
-	var to_mouse = Vector2.RIGHT.rotated(rotation)
-	if Input.is_action_pressed("down"):
-		dash_direct = -to_mouse 
-	else:
-		dash_direct = to_mouse
-	if dash_direct == Vector2.ZERO:
-		dash_direct = Vector2.RIGHT
-	else:
-		dash_direct = dash_direct.normalized()
+	if input_dir != Vector2.ZERO:
+		# Always rotate the legs toward the movement direction if moving
+		var target_legs_rot = input_dir.angle()
+		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, target_legs_rot, legs_rotation_speed * delta)
 		
-	dash_timer.start()
-func _on_dash_timer_timeout():
-	is_dash = false
-	await get_tree().create_timer(cool_down).timeout
-	can_dash = true
+		if Input.is_action_pressed("run"):
+			animation_player.play("run")
+			var move_speed = get_contextual_speed(input_dir) * 1.5 
+			velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
+		else:
+			animation_player.play("walk")
+			var move_speed = get_contextual_speed(input_dir)
+			velocity = velocity.move_toward(input_dir * move_speed, acceleration)
+			
+	else:
+		
+		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, torso_sprite.global_rotation, legs_rotation_speed * delta)
+		animation_player.play("idle")
+		velocity = velocity.move_toward(Vector2.ZERO, friction)
+		
+	move_and_slide()
 
-func emit_footstep():
-	var loudness = 0
+func get_contextual_speed(input_dir: Vector2) -> float:
 	
-	if Input.is_action_pressed("run"):
-		loudness = 2.0 # Running is louder
+	var facing_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
+	var dot = facing_dir.dot(input_dir.normalized())
 	
-	footstep_emitted.emit(global_position, loudness)
+	if dot >= 0.0:
+		return lerp(strafe_speed, forward_speed, dot)
+	else:
+		return lerp(strafe_speed, backward_speed, abs(dot))

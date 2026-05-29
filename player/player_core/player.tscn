@@ -1,11 +1,82 @@
 [gd_scene format=3 uid="uid://b2vjj58ctiaq5"]
 
-[ext_resource type="Texture2D" uid="uid://djd47852ibuid" path="res://asset/test_subject1.png" id="2_7h3xc"]
+[ext_resource type="Texture2D" uid="uid://bsckekskr5728" path="res://asset/test_subject1.png" id="2_7h3xc"]
 [ext_resource type="Script" uid="uid://d1gwvoqe6iejh" path="res://player/player_core/player_body.gd" id="2_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://vngt6wc76glc" path="res://player/player_core/stat/player_stat.tscn" id="3_7h3xc"]
+[ext_resource type="Texture2D" uid="uid://bcdhqg4i51pv0" path="res://asset/test_subject-Sheet_leg.png" id="3_cge52"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
 radius = 36.124783
+
+[sub_resource type="Animation" id="Animation_3owxw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_q7s68"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_cge52"]
+resource_name = "run"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13, 0.2, 0.26666668, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 1, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_3nb07"]
+resource_name = "walk"
+length = 0.76666665
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("leg:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.08, 0.24, 0.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ce8yl"]
+_data = {
+&"RESET": SubResource("Animation_3owxw"),
+&"idle": SubResource("Animation_q7s68"),
+&"run": SubResource("Animation_cge52"),
+&"walk": SubResource("Animation_3nb07")
+}
 
 [node name="player" type="Node2D" unique_id=632749972]
 
@@ -17,11 +88,18 @@ shape = SubResource("CircleShape2D_hqtel")
 
 [node name="Timer" type="Timer" parent="player_body" unique_id=415773993]
 
-[node name="Sprite2D" type="Sprite2D" parent="player_body" unique_id=787162693]
-position = Vector2(2, -4)
-rotation = 1.5854269
+[node name="torso" type="Sprite2D" parent="player_body" unique_id=787162693]
 texture = ExtResource("2_7h3xc")
 
+[node name="leg" type="Sprite2D" parent="player_body" unique_id=123153646]
+position = Vector2(4, 0)
+texture = ExtResource("3_cge52")
+flip_h = true
+hframes = 5
+
 [node name="Camera2D" type="Camera2D" parent="player_body" unique_id=285030342]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="player_body" unique_id=24881598]
+libraries/ = SubResource("AnimationLibrary_ce8yl")
 
 [node name="player_stat" parent="." unique_id=83034936 instance=ExtResource("3_7h3xc")]

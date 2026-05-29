@@ -6,7 +6,7 @@ extends Control
 
 var dragging = false
 var offset = Vector2.ZERO
-
+var is_forward: bool = false
 
 func _on_resource_added(type: String, amount: int):
 	log_message("+ %d %s" % [amount, type])
@@ -21,6 +21,7 @@ func _ready():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug"):
 		panel.visible = !panel.visible
+		
 # Function to add text to the ui
 func log_message(text: String):
 	if has_node("%ConsoleLog"): 
@@ -85,4 +86,16 @@ func _on_button_pressed() -> void:
 	StatManager.add_resource("thirst",1000)
 	StatManager.add_resource("sanity",1000)
 	StatManager.add_resource("stamina",1000)
+	pass # Replace with function body.
+
+
+
+func _on_time_toggled(toggled_on: bool) -> void:
+	is_forward = toggled_on
+	
+	if is_forward:
+		print("gay")
+		Engine.time_scale = 100.0
+	else:
+		Engine.time_scale = 1.0
 	pass # Replace with function body.

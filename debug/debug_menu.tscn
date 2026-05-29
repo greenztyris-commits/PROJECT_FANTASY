@@ -28,6 +28,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="time" type="Button" parent="Panel" unique_id=2054863960]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 2.0
+offset_right = 379.0
+offset_bottom = 33.0
+toggle_mode = true
+text = "speed"
+
 [node name="Button" type="Button" parent="Panel" unique_id=84637686]
 layout_mode = 0
 offset_left = 1.5
@@ -55,4 +64,5 @@ offset_right = 315.0
 offset_bottom = 185.0
 placeholder_text = ">log"
 
+[connection signal="toggled" from="Panel/time" to="." method="_on_time_toggled"]
 [connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
