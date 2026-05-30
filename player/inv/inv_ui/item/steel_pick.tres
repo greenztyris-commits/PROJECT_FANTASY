@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://daac1fqi3ooyb"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_jafqr"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="2_7kit1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dos2l"]
+atlas = ExtResource("2_7kit1")
+region = Rect2(127.807, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_jafqr")
+item_name = "steel_pickaxe"
+texture = SubResource("AtlasTexture_dos2l")
+target_equip_slot = 5
+ItemType = 2
+ATK = 200
+PIERCE = 300
+BLUNT = 210
+SLASH = 100
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

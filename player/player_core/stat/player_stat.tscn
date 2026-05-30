@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b85ke67xre8at" path="res://player/player_core/stat/stat_control.gd" id="1_xvvfq"]
 [ext_resource type="PackedScene" uid="uid://dc7qbg4wqpwd3" path="res://debug/debug_menu.tscn" id="2_7cef3"]
 [ext_resource type="PackedScene" uid="uid://3etailsy7bn" path="res://main_system/clock_time.tscn" id="3_7cef3"]
+[ext_resource type="PackedScene" uid="uid://d15aols2xdjvw" path="res://player/inv/inv_ui/inventory/inv.tscn" id="4_d1g2f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
@@ -143,10 +144,14 @@ offset_right = 115.0
 offset_bottom = 25.0
 
 [node name="DebugMenu" parent="." unique_id=1040086433 instance=ExtResource("2_7cef3")]
-offset_left = 81.0
-offset_top = 31.0
-offset_right = -686.0
-offset_bottom = -424.0
+offset_left = 572.0
+offset_top = 228.0
+offset_right = -195.0
+offset_bottom = -227.0
 
 [node name="clock_time" parent="." unique_id=729788546 instance=ExtResource("3_7cef3")]
 position = Vector2(1, 434)
+
+[node name="inv" parent="." unique_id=809584547 instance=ExtResource("4_d1g2f")]
+
+[connection signal="gui_input" from="Control" to="Control" method="_on_gui_input"]

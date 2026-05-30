@@ -8,7 +8,16 @@ var stats = {
 	"stamina": 700,
 	"sleepness":300,
 	"sanity":300,
-	"exp":0
+	"exp":0,
+	#armor_stat
+	"def": 0.0,
+	"dex":0.0,
+	"encum":0.0,
+	"warm":0.0,
+	"fire":0.0,
+	"frost":0.0,
+	"rot":0.0,
+	"dark":0.0
 }
 
 var stat_limits = {
@@ -17,7 +26,8 @@ var stat_limits = {
 	"stamina": Vector2(0,1000),
 	"exp": Vector2(0,1000),
 	"sanity": Vector2(0,1000),
-	"sleepness":Vector2(0,1000)
+	"sleepness":Vector2(0,1000),
+	
 
 }
 

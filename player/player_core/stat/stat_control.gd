@@ -12,6 +12,8 @@ extends Control
 @onready var stamina_amount: Label = $Panel/VBoxContainer/stamina_bar/Label3/stamina_amount
 @onready var sanity_amount: Label = $Panel/VBoxContainer/sanity/Label/sanity_amount
 @onready var sleepness_amount: Label = $Panel/VBoxContainer/sleepness_bar/Label/sleepness_amount
+#display
+@onready var inv: Control = $"../inv"
 
 #stat add
 var stamina_rate : float = 30.0
@@ -21,6 +23,7 @@ var thirst_rate : float = 3.0
 var sanity_rate : float = 1.0
 var sleepness_rate: float = 3.0
 func _ready() -> void:
+	inv.visible = false
 	on_start()
 	StatManager.resource_changed.connect(update_ui)
 
@@ -84,7 +87,9 @@ func stat_change():
 	update_stat_color(sanity_bar,sanity)
 	update_stat_color(stamina_bar,stamina)
 
-
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("inv"):
+		inv.visible = true
 
 
 func on_start():
@@ -106,3 +111,9 @@ func on_start():
 	sleepness_amount.text = str( sleep)
 	
 	
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		inv.visible = false
+	pass # Replace with function body.

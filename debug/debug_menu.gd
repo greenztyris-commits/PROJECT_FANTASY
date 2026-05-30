@@ -1,6 +1,14 @@
 extends Control
 @onready var log_edit: LineEdit = %log_edit
 @onready var loging: RichTextLabel = %loging
+@onready var def: Label = $Panel/VBoxContainer/Label/def
+@onready var dex: Label = $Panel/VBoxContainer/Label2/dex
+@onready var warm: Label = $Panel/VBoxContainer/Label3/warm
+@onready var encum: Label = $Panel/VBoxContainer/Label4/encum
+@onready var fire: Label = $Panel/VBoxContainer2/Label5/fire
+@onready var frost: Label = $Panel/VBoxContainer2/Label6/frost
+@onready var rot: Label = $Panel/VBoxContainer2/Label7/rot
+@onready var dark: Label = $Panel/VBoxContainer2/Label8/dark
 
 @onready var panel: Panel = $Panel
 
@@ -11,7 +19,7 @@ var is_forward: bool = false
 func _on_resource_added(type: String, amount: int):
 	log_message("+ %d %s" % [amount, type])
 func _ready():
-	
+	StatManager.resource_changed.connect(armor_check)
 	panel.visible = false
 	log_edit.text_submitted.connect(_on_command_input_text_submitted)
 	log_message("[color=yellow]System Initialized...[/color]")
@@ -67,6 +75,8 @@ func prepare_for_scene_change():
 func process_command(cmd: String):
 	match cmd:
 		#npc
+		"add_carrot":
+			SignalBoot.add_items_by_name.emit(["carrot_soup"])
 		"sdent":
 			StatManager.spend_resource("hunger",100.0)
 		"quit":
@@ -88,7 +98,17 @@ func _on_button_pressed() -> void:
 	StatManager.add_resource("stamina",1000)
 	pass # Replace with function body.
 
-
+func armor_check(type : String,amount: float):
+	match type :
+		"def":def.text =str(amount)
+		"dex":dex.text = str(amount)
+		"warm":warm.text = str(amount)
+		"encum":encum.text = str(amount)
+		"fire":fire.text = str(amount)
+		"frost":frost.text = str(amount)
+		"rot": rot.text = str(amount)
+		"dark":dark.text = str(amount)
+	pass
 
 func _on_time_toggled(toggled_on: bool) -> void:
 	is_forward = toggled_on
@@ -98,4 +118,11 @@ func _on_time_toggled(toggled_on: bool) -> void:
 		Engine.time_scale = 100.0
 	else:
 		Engine.time_scale = 1.0
+	pass # Replace with function body.
+
+
+func _on_food_pressed() -> void:
+	SignalBoot.add_items_by_name.emit(["carrot_soup"])
+	SignalBoot.add_items_by_name.emit(["meat_cook"])
+	SignalBoot.add_items_by_name.emit(["steel_sword","steel_pick","steel_axe"])
 	pass # Replace with function body.

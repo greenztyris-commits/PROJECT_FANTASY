@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://d15aols2xdjvw"]
 
+[ext_resource type="Script" uid="uid://cgm5nn7uy2oa8" path="res://player/inv/inv_ui/inventory/inv_manager.gd" id="1_cs37v"]
 [ext_resource type="Script" uid="uid://dnkios1rwpi61" path="res://player/inv/inv_ui/inventory/inv.gd" id="1_kqk8i"]
 [ext_resource type="PackedScene" uid="uid://cqqhauwqo0jvb" path="res://player/inv/inv_ui/slot/inv_slot.tscn" id="2_2en8y"]
 [ext_resource type="PackedScene" uid="uid://kintdaj7t0ny" path="res://player/inv/inv_ui/slot/passive_slot.tscn" id="3_ig8p1"]
-[ext_resource type="Script" uid="uid://d3k57k6vof7h7" path="res://player/inv/inv_ui/slot/passive_slot.gd" id="4_uynf7"]
 
 [node name="inv" type="Control" unique_id=809584547]
 layout_mode = 3
@@ -12,18 +12,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_kqk8i")
-slot_scene = ExtResource("2_2en8y")
+mouse_filter = 2
+script = ExtResource("1_cs37v")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=759350547]
 custom_minimum_size = Vector2(240, 480)
 layout_mode = 1
-offset_left = 237.0
+offset_left = 243.0
 offset_top = 1.0
-offset_right = 493.0
+offset_right = 499.0
 offset_bottom = 481.0
+script = ExtResource("1_kqk8i")
 
 [node name="GridContainer" type="GridContainer" parent="PanelContainer" unique_id=2088704766]
+unique_name_in_owner = true
 layout_mode = 2
 columns = 5
 
@@ -81,40 +83,79 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="passive_slot" parent="Panel" unique_id=960583815 instance=ExtResource("3_ig8p1")]
+[node name="passive_slot" parent="Panel" unique_id=960583815 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 79.0
 offset_top = 30.0
 offset_right = 127.0
 offset_bottom = 78.0
-script = ExtResource("4_uynf7")
 slot_type = 1
 
-[node name="passive_slot2" parent="Panel" unique_id=2115258026 instance=ExtResource("3_ig8p1")]
+[node name="passive_slot2" parent="Panel" unique_id=2115258026 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 109.0
 offset_right = 125.0
 offset_bottom = 157.0
-script = ExtResource("4_uynf7")
 slot_type = 2
 
-[node name="passive_slot3" parent="Panel" unique_id=1827930289 instance=ExtResource("3_ig8p1")]
+[node name="passive_slot3" parent="Panel" unique_id=1827930289 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 234.0
 offset_right = 125.0
 offset_bottom = 282.0
-script = ExtResource("4_uynf7")
 slot_type = 3
 
-[node name="passive_slot4" parent="Panel" unique_id=1233837161 instance=ExtResource("3_ig8p1")]
+[node name="passive_slot4" parent="Panel" unique_id=1233837161 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 150.0
 offset_top = 80.0
 offset_right = 198.0
 offset_bottom = 128.0
-script = ExtResource("4_uynf7")
 slot_type = 4
 
-[editable path="PanelContainer/GridContainer/InvSlot"]
+[node name="passive_slot5" parent="Panel" unique_id=1757888955 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 146.0
+offset_right = 199.0
+offset_bottom = 194.0
+slot_type = 5
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=69634532]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 3.0
+offset_right = 583.0
+offset_bottom = 174.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Panel2" unique_id=382353400]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 40.0
+
+[node name="wear" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=523979424]
+layout_mode = 2
+disabled = true
+text = "wear"
+
+[node name="inspect" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=1144794082 groups=["inventory_slots"]]
+layout_mode = 2
+disabled = true
+text = "inspect"
+
+[node name="eat" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=376422888]
+layout_mode = 2
+disabled = true
+text = "eat"
+
+[node name="drop" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=876135715]
+layout_mode = 2
+disabled = true
+text = "drop"
+
+[connection signal="pressed" from="Panel/Panel2/VBoxContainer/wear" to="." method="_on_wear_pressed"]
+[connection signal="pressed" from="Panel/Panel2/VBoxContainer/inspect" to="." method="_on_inspect_pressed"]
+[connection signal="pressed" from="Panel/Panel2/VBoxContainer/eat" to="." method="_on_eat_pressed"]
+[connection signal="pressed" from="Panel/Panel2/VBoxContainer/drop" to="." method="_on_drop_pressed"]

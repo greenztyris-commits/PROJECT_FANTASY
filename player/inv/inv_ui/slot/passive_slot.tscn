@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://kintdaj7t0ny"]
 
 [ext_resource type="PackedScene" uid="uid://cqqhauwqo0jvb" path="res://player/inv/inv_ui/slot/inv_slot.tscn" id="1_68k2y"]
+[ext_resource type="Script" uid="uid://d3k57k6vof7h7" path="res://player/inv/inv_ui/slot/passive_slot.gd" id="2_f6e4q"]
 
 [node name="passive_slot" unique_id=1949889741 instance=ExtResource("1_68k2y")]
+script = ExtResource("2_f6e4q")

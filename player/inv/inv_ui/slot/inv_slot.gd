@@ -1,45 +1,207 @@
 extends PanelContainer
 class_name Slot
 
-@onready var texture_rect = $TextureRect
+@export var perk: ItemData:
+	set(value):
+		perk = value
+		if perk:
+			process_data(perk)
+		else:
+			reset_item_types()
+
+@onready var label: Label = $TextureRect/Label
+@onready var texture_rect: TextureRect = $TextureRect
+
+# item_type toggles
+var is_glow : bool = false
+var is_collectable : bool = false
+var is_food : bool = false
+var is_weapon: bool = false
+var is_wearable: bool = false
+var is_drag : bool = false
 
 @export_enum("NONE:0","HEAD:1","BODY:2","LEG:3","ARM:4", "ACTIVE:5") var slot_type : int
-
+var amount: int = 0
 var filled : bool = false
 
-func _get_drag_data(at_position):
-	
-	set_drag_preview(get_preview())
-	
-	return texture_rect
-
-func _can_drop_data(_pos, data):
-	return data is TextureRect
-
-func _drop_data(_pos, data):
-	var temp = texture_rect.property
-	texture_rect.property = data.property
-	data.property = temp
-
-func get_preview():
-	var preview_texture = TextureRect.new()
-	
-	preview_texture.texture = texture_rect.texture
-	preview_texture.expand_mode = 1
-	preview_texture.size = Vector2(30,30)
-	
-	var preview = Control.new()
-	preview.add_child(preview_texture)
-	
-	return preview
-
-func get_ATK():
-	return texture_rect.ATK
-
-func set_property(data):
-	texture_rect.property = data
-	
-	if data["TEXTURE"] == null:
-		filled = false
+func _ready() -> void:
+	if perk is ItemData:
+		visual_perk(perk, amount if amount > 0 else 1)
 	else:
-		filled = true
+		clear_slot()
+
+func add_to_stack(quantity: int = 1) -> void:
+	amount += quantity
+	update_slot_visuals()
+
+func visual_perk(new_perk: ItemData, starting_amount: int = 1) -> void:
+	if slot_type != 0 and filled and perk != null:
+		SignalBoot.equip_stat_removed.emit(perk)
+		
+	perk = new_perk
+	amount = starting_amount
+	filled = true
+	update_slot_visuals()
+	if perk:
+		process_data(perk)
+		if slot_type != 0:
+			SignalBoot.equip_stat_applied.emit(perk)
+
+func clear_slot() -> void:
+	if slot_type != 0 and filled and perk != null:
+		SignalBoot.equip_stat_removed.emit(perk)
+		
+	perk = null
+	amount = 0
+	label.text = ""
+	texture_rect.texture = null
+	filled = false
+	reset_item_types()
+
+func update_slot_visuals() -> void:
+	if perk == null:
+		clear_slot()
+		return
+		
+	texture_rect.texture = perk.texture
+	
+	if perk.is_stackable and amount > 1:
+		label.text = "x" + str(amount)
+	else:
+		label.text = "" 
+
+func reset_item_types() -> void:
+	is_weapon = false
+	is_collectable = false
+	is_wearable = false
+	is_food = false
+	is_drag = false
+
+func process_data(data: ItemData) -> void:
+	if not data:
+		return
+	reset_item_types()
+	match data.ItemType:
+		ItemData.item_type.WEAPON:
+			is_weapon = true
+		ItemData.item_type.FOOD:
+			is_food = true
+		ItemData.item_type.CLOTHES, ItemData.item_type.ARMOR:
+			is_wearable = true
+		ItemData.item_type.COLLECTABLE:
+			is_collectable = true
+
+# --- DRAG & DROP HANDLING ---
+
+func _get_drag_data(_at_position):
+	if not filled or perk == null:
+		return null 
+
+	set_drag_preview(get_preview())
+	is_drag = true
+	return self
+
+func _can_drop_data(_pos, data) -> bool:
+	if not data is Slot:
+		return false
+	if data.perk == null:
+		return false
+		
+	if self.slot_type != 0: 
+		if data.perk.target_equip_slot != self.slot_type:
+			return false
+			
+	if self.slot_type == 0 and data.slot_type != 0:
+		if self.perk != null:
+			if self.perk.target_equip_slot != data.slot_type:
+				return false
+
+	return true
+
+func _drop_data(_pos: Vector2, data: Variant) -> void:
+	var origin_slot = data as Slot
+	if not origin_slot: 
+		return 
+
+	if origin_slot == self:
+		is_drag = false
+		return
+
+	# 1. FIXED: RE-ADDED MISSING STACK MERGING MATH
+	if origin_slot.perk and self.perk and origin_slot.perk.resource_path == self.perk.resource_path and self.perk.is_stackable:
+		var total_items = self.amount + origin_slot.amount
+		var max_capacity = self.perk.max_stack_size
+		
+		if total_items <= max_capacity:
+			self.add_to_stack(origin_slot.amount)
+			origin_slot.clear_slot()
+		else:
+			var room_left = max_capacity - self.amount
+			self.amount = max_capacity
+			self.update_slot_visuals()
+			origin_slot.amount -= room_left
+			origin_slot.update_slot_visuals()
+		return
+
+	# 2. STANDARD ITEM SWAPPER
+	var temp_perk = self.perk
+	var temp_amount = self.amount 
+	if origin_slot.perk != null:
+		visual_perk(origin_slot.perk, origin_slot.amount)
+	else:
+		clear_slot()
+		
+	if temp_perk != null:
+		origin_slot.visual_perk(temp_perk, temp_amount)
+	else:
+		origin_slot.clear_slot()
+
+	origin_slot.is_drag = false
+	is_drag = false
+
+func get_preview() -> Control:
+	var preview_control = Control.new()
+	var preview_texture = TextureRect.new()
+	preview_texture.texture = texture_rect.texture
+	preview_texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview_texture.size = Vector2(40, 40)
+	preview_texture.position = -preview_texture.size / 2
+	preview_control.add_child(preview_texture)
+	return preview_control
+
+
+
+func _on_texture_rect_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		is_drag = false 
+		
+		# 1. Clear highlight glow textures across all scene slots
+		get_tree().call_group("inventory_slots", "set_selection_glow", false)
+		
+		if filled and perk != null:
+			
+			
+			SignalBoot.able_to_eat.emit(self)
+			
+			# FIXED: Added .emit() here
+			SignalBoot.item_selected_in_slot.emit(self)
+			
+			var is_interactable = is_food or is_collectable or is_weapon or is_wearable
+			SignalBoot.eatable.emit(is_interactable)
+		else:
+			SignalBoot.able_to_eat.emit(null)
+			
+			# FIXED: Added .emit() here
+			SignalBoot.item_selected_in_slot.emit(null)
+			
+			SignalBoot.eatable.emit(false)
+
+func _on_mouse_entered() -> void:
+
+
+	modulate = Color(1.4, 1.4, 1.4, 1.0)
+
+func _on_mouse_exited() -> void:
+	
+
+	modulate = Color(1.0, 1.0, 1.0, 1.0)

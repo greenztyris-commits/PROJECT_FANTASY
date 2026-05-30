@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b6jshoclb70ci"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_ovshq"]
+[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/meal_test.png" id="2_npvba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ovshq"]
+atlas = ExtResource("2_npvba")
+region = Rect2(65.914, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_ovshq")
+item_name = "meat"
+texture = SubResource("AtlasTexture_ovshq")
+target_equip_slot = 3
+ItemType = 4
+max_stack_size = 1
+WARM = 15
+EMCUM = 2
+STYLE = 100
+DEF = 150
+DEX = 200
+FIRE = 100
+FROST = 200
+ROT = 300
+DARK = 400
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

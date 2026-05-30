@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://desj81g0qjg4e"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_25eit"]
+[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/meal_test.png" id="2_wjvfw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_volrb"]
+atlas = ExtResource("2_wjvfw")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_25eit")
+item_name = "carrot soup"
+texture = SubResource("AtlasTexture_volrb")
+ItemType = 1
+is_stackable = true
+max_stack_size = 3
+HUNGER = 300
+THISRT = 200
+SANITY = 150
+SLEEPNESS = 90
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

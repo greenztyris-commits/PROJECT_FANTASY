@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://2vefkr7gxjc"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_gac45"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="2_ij0ii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_askky"]
+atlas = ExtResource("2_ij0ii")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_gac45")
+item_name = "steel sword"
+texture = SubResource("AtlasTexture_askky")
+target_equip_slot = 5
+ItemType = 2
+ATK = 250
+PIERCE = 150
+BLUNT = 130
+SLASH = 300
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

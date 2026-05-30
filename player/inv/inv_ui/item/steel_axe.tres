@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c3d3m5xcfbyul"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_fag1k"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="2_jak2s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fag1k"]
+atlas = ExtResource("2_jak2s")
+region = Rect2(65.465, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_fag1k")
+item_name = "steel axe"
+texture = SubResource("AtlasTexture_fag1k")
+target_equip_slot = 5
+ItemType = 2
+ATK = 200
+PIERCE = 80
+BLUNT = 240
+SLASH = 240
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"
