@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://cqqhauwqo0jvb"]
 
 [ext_resource type="Script" uid="uid://r6qmaxexvmsd" path="res://player/inv/inv_ui/slot/inv_slot.gd" id="1_ve5cp"]
+[ext_resource type="Texture2D" uid="uid://kkw6ge7aum30" path="res://asset/inv slot.png" id="2_7kvox"]
 [ext_resource type="LabelSettings" uid="uid://bttrko0tufrn5" path="res://main_system/small_text.tres" id="3_dnoaj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kvox"]
+texture = ExtResource("2_7kvox")
 
 [node name="InvSlot" type="PanelContainer" unique_id=1949889741]
 custom_minimum_size = Vector2(48, 48)
+theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 script = ExtResource("1_ve5cp")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1524300468]
