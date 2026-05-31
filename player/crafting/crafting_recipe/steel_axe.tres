@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="crafting" format=3 uid="uid://nhk8b5iie63m"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_r7b83"]
+[ext_resource type="Resource" uid="uid://c3d3m5xcfbyul" path="res://player/inv/inv_ui/item/steel_axe.tres" id="2_tpdwm"]
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="3_jbtwu"]
+[ext_resource type="Texture2D" uid="uid://dumvvuwksf5kp" path="res://asset/tool2.png" id="4_pdkir"]
+
+[resource]
+script = ExtResource("3_jbtwu")
+recipe_name = "axe"
+time = 10
+texture = ExtResource("4_pdkir")
+schema = Array[ExtResource("1_r7b83")]([ExtResource("2_tpdwm")])
+recipe_tyoe = 1
+metadata/_custom_type_script = "uid://ergjwxri53c3"

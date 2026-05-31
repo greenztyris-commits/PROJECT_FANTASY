@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bwuxqh22m6o01"]
+
+[ext_resource type="Script" uid="uid://s8fin6lkgqo0" path="res://player/crafting/crafting_ui/schematic_slot.gd" id="1_ui80m"]
+
+[node name="schematic_slot" type="PanelContainer" unique_id=1989352445]
+custom_minimum_size = Vector2(300, 50)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -852.0
+offset_bottom = -598.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ui80m")
+
+[node name="Panel" type="Panel" parent="." unique_id=621017934]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=1745849422]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 13.0
+offset_right = 300.0
+offset_bottom = 36.0
+
+[node name="Sprite2D" type="TextureRect" parent="Panel" unique_id=1992879837]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 46.0
+offset_bottom = 44.0
+expand_mode = 1
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

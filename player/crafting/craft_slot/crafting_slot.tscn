@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c3kkpamb0ctob"]
+
+[ext_resource type="Script" uid="uid://be0hxihcyckj4" path="res://player/crafting/craft_slot/crafting_slot.gd" id="1_fb0ot"]
+
+[node name="CraftingSlot" type="PanelContainer" unique_id=1358679075]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1112.0
+offset_bottom = -608.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fb0ot")
+
+[node name="Panel" type="Panel" parent="." unique_id=1970931035]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2017811313]
+layout_mode = 2
+expand_mode = 1

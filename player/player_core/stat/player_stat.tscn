@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dc7qbg4wqpwd3" path="res://debug/debug_menu.tscn" id="2_7cef3"]
 [ext_resource type="PackedScene" uid="uid://3etailsy7bn" path="res://main_system/clock_time.tscn" id="3_7cef3"]
 [ext_resource type="PackedScene" uid="uid://d15aols2xdjvw" path="res://player/inv/inv_ui/inventory/inv.tscn" id="4_d1g2f"]
+[ext_resource type="PackedScene" uid="uid://7yrwbadjgh77" path="res://player/crafting/crafting_ui/crafting_ui.tscn" id="5_2wycu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
@@ -153,5 +154,7 @@ offset_bottom = -227.0
 position = Vector2(1, 434)
 
 [node name="inv" parent="." unique_id=809584547 instance=ExtResource("4_d1g2f")]
+
+[node name="CraftingUi" parent="." unique_id=1248701414 instance=ExtResource("5_2wycu")]
 
 [connection signal="gui_input" from="Control" to="Control" method="_on_gui_input"]

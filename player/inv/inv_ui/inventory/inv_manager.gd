@@ -14,10 +14,12 @@ func _ready() -> void:
 	# Keep your signal connections
 	SignalBoot.item_selected_in_slot.connect(_on_any_item_selected)
 	SignalBoot.eatable.connect(ui_toggle)
+	SignalBoot.interactable.connect(ui_toggle)
 	
 	
 	SignalBoot.eatable.connect(ui_toggle)
 	SignalBoot.able_to_eat.connect(_on_food_item_received)
+	SignalBoot.able_to_press.connect(_on_food_item_received)
 	SignalBoot.equip_stat_applied.connect(_on_equip_applied)
 	SignalBoot.equip_stat_removed.connect(_on_equip_removed)
 	
@@ -76,10 +78,12 @@ func _on_food_item_received(item: Node) -> void:
 		current_item_node = null
 		item_data = null
 		hide_all_context_buttons() # Hide buttons if nothing is selected
+		hide_all_context_buttons() 
 		return
 		
 	current_item_node = item
 	item_data = item.perk if "perk" in item else item.get("data") # Support Slot style architectures
+	item_data = item.perk if "perk" in item else item.get("data") 
 	
 	if item_data:
 		update_context_menu_visibility(item_data)
@@ -177,8 +181,10 @@ func _on_drop_pressed() -> void:
 	
 	print("Dropping item onto the floor: ", item_data.item_name)
 	# 1. Tell inventory to discard it
+	#  Tell inventory to discard it
 	SignalBoot.remove_item.emit(current_item_node)
 	
 	# 2. Spawn a physical pickup node at the player's feet if desired
+	#  Spawn a physical pickup 
 	
 	_on_food_item_received(null)

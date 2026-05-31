@@ -8,6 +8,8 @@ enum equip_slot_type { NONE = 0, HEAD = 1, BODY = 2, LEG = 3, ARM = 4, ACTIVE = 
 @export var ItemType : item_type
 @export var is_stackable: bool = false
 @export var max_stack_size: int = 99
+@export var max_stack_size: int = 10
+@export var time : float
 @export_group("weapon")
 @export var ATK : int
 @export var PIERCE: int
@@ -37,6 +39,9 @@ enum equip_slot_type { NONE = 0, HEAD = 1, BODY = 2, LEG = 3, ARM = 4, ACTIVE = 
 @export var HEATLH: int
 @export var STAMINA: int
 
+@export_group("Crafting & Recipes")
+@export var craft_time: float 
+@export var recipe : Array[ItemData]
 func get_active_stats() -> Dictionary:
 	var stats: Dictionary = {}
 	

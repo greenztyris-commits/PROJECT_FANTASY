@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 StatManager="*uid://dxcjx2xl2rfeb"
 SignalBoot="*uid://36vfknlsrcq0"
+CraftingPop="*uid://d2n7waucky4a8"
 
 [display]
 

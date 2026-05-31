@@ -56,6 +56,7 @@ func clear_slot() -> void:
 	label.text = ""
 	texture_rect.texture = null
 	filled = false
+	set_selection_glow(false)
 	reset_item_types()
 
 func update_slot_visuals() -> void:
@@ -77,6 +78,7 @@ func reset_item_types() -> void:
 	is_food = false
 	is_drag = false
 
+
 func process_data(data: ItemData) -> void:
 	if not data:
 		return
@@ -93,10 +95,12 @@ func process_data(data: ItemData) -> void:
 
 # --- DRAG & DROP HANDLING ---
 
+
 func _get_drag_data(_at_position):
 	if not filled or perk == null:
 		return null 
 
+	set_selection_glow(false)
 	set_drag_preview(get_preview())
 	is_drag = true
 	return self
@@ -128,6 +132,7 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 		return
 
 	# 1. FIXED: RE-ADDED MISSING STACK MERGING MATH
+	
 	if origin_slot.perk and self.perk and origin_slot.perk.resource_path == self.perk.resource_path and self.perk.is_stackable:
 		var total_items = self.amount + origin_slot.amount
 		var max_capacity = self.perk.max_stack_size
@@ -144,6 +149,7 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 		return
 
 	# 2. STANDARD ITEM SWAPPER
+	
 	var temp_perk = self.perk
 	var temp_amount = self.amount 
 	if origin_slot.perk != null:
@@ -158,6 +164,14 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 
 	origin_slot.is_drag = false
 	is_drag = false
+
+
+func set_selection_glow(glow_on: bool) -> void:
+	is_glow = glow_on
+	if is_glow:
+		modulate = Color(2.0, 2.0, 2.0, 1.0) # Bright Selection Highlight
+	else:
+		modulate = Color(1.0, 1.0, 1.0, 1.0) # Standard White
 
 func get_preview() -> Control:
 	var preview_control = Control.new()
@@ -176,32 +190,42 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 		is_drag = false 
 		
 		# 1. Clear highlight glow textures across all scene slots
+		
 		get_tree().call_group("inventory_slots", "set_selection_glow", false)
 		
 		if filled and perk != null:
+			set_selection_glow(true)
+			
+			SignalBoot.able_to_press.emit(self)
 			
 			
-			SignalBoot.able_to_eat.emit(self)
-			
-			# FIXED: Added .emit() here
 			SignalBoot.item_selected_in_slot.emit(self)
 			
 			var is_interactable = is_food or is_collectable or is_weapon or is_wearable
 			SignalBoot.eatable.emit(is_interactable)
+			SignalBoot.interactable.emit(is_interactable)
 		else:
 			SignalBoot.able_to_eat.emit(null)
+			SignalBoot.able_to_press.emit(null)
+			
 			
 			# FIXED: Added .emit() here
 			SignalBoot.item_selected_in_slot.emit(null)
 			
 			SignalBoot.eatable.emit(false)
+			SignalBoot.interactable.emit(false)
+			
+		
+
 
 func _on_mouse_entered() -> void:
 
 	
 	modulate = Color(0.31, 0.31, 0.31, 1.0)
+	if not is_glow:
+		modulate = Color(1.4, 1.4, 1.4, 1.0)
 
 func _on_mouse_exited() -> void:
 	
-
-	modulate = Color(1.0, 1.0, 1.0, 1.0)
+	if not is_glow:
+		modulate = Color(1.0, 1.0, 1.0, 1.0)

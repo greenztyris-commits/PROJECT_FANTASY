@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c3d3m5xcfbyul"]
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_fag1k"]
+[ext_resource type="Resource" uid="uid://b6jshoclb70ci" path="res://player/inv/inv_ui/item/meat_cook.tres" id="2_0f2ra"]
 [ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="2_jak2s"]
+[ext_resource type="Resource" uid="uid://daac1fqi3ooyb" path="res://player/inv/inv_ui/item/steel_pick.tres" id="3_4vpkn"]
+[ext_resource type="Resource" uid="uid://2vefkr7gxjc" path="res://player/inv/inv_ui/item/steel_sword.tres" id="4_yjntv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fag1k"]
 atlas = ExtResource("2_jak2s")
@@ -17,4 +20,6 @@ ATK = 200
 PIERCE = 80
 BLUNT = 240
 SLASH = 240
+craft_time = 10.0
+recipe = Array[ExtResource("1_fag1k")]([ExtResource("3_4vpkn"), ExtResource("4_yjntv"), ExtResource("2_0f2ra")])
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

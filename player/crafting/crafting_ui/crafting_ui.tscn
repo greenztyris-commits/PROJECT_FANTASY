@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://7yrwbadjgh77"]
+
+[ext_resource type="Script" uid="uid://dd6qieksjmm72" path="res://player/crafting/crafting_ui/crafting_ui.gd" id="1_1orno"]
+[ext_resource type="Script" uid="uid://ckvvrsvvivi8c" path="res://player/crafting/crafting_ui/crafting_recipe.gd" id="2_ry1ft"]
+[ext_resource type="PackedScene" uid="uid://b7iy4jes1gajn" path="res://player/crafting/craft_slot/recipe_slot.tscn" id="3_xkxci"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="4_dq4wq"]
+[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/meal_test.png" id="5_bx5er"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f75ld"]
+atlas = ExtResource("4_dq4wq")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kncgf"]
+atlas = ExtResource("4_dq4wq")
+region = Rect2(61.619, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfv6m"]
+atlas = ExtResource("4_dq4wq")
+region = Rect2(128.181, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15mdd"]
+atlas = ExtResource("5_bx5er")
+region = Rect2(127.544, 0, 64, 64)
+
+[node name="CraftingUi" type="Control" unique_id=1248701414]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 801.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = -304.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_1orno")
+
+[node name="Panel" type="Panel" parent="." unique_id=1572015428]
+custom_minimum_size = Vector2(350, 340)
+layout_mode = 0
+offset_right = 350.0
+offset_bottom = 340.0
+
+[node name="crafting_scroll" type="ScrollContainer" parent="Panel" unique_id=814467103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -50.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/crafting_scroll" unique_id=778357316]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=693084393]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -174.0
+offset_top = -90.0
+offset_right = 126.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="crafting_recipe" type="VBoxContainer" parent="Panel/Panel" unique_id=864999112]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 2.0
+offset_bottom = 1.0
+script = ExtResource("2_ry1ft")
+
+[node name="RecipeSlot" parent="Panel/Panel/crafting_recipe" unique_id=1710131754 instance=ExtResource("3_xkxci")]
+layout_mode = 2
+
+[node name="quick_sort" type="Panel" parent="Panel" unique_id=123827902]
+custom_minimum_size = Vector2(50, 340)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -170.0
+offset_bottom = 170.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/quick_sort" unique_id=374506207]
+custom_minimum_size = Vector2(50, 340)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="armory" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=342395866]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_f75ld")
+expand_mode = 1
+
+[node name="tool" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=1949235031]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_kncgf")
+expand_mode = 1
+
+[node name="building" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=1048062504]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_mfv6m")
+expand_mode = 1
+
+[node name="food" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=422721318]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_15mdd")
+expand_mode = 1
+
+[connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/armory" to="." method="_on_armory_gui_input"]
+[connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/tool" to="." method="_on_tool_gui_input"]
+[connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/building" to="." method="_on_building_gui_input"]
+[connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/food" to="." method="_on_food_gui_input"]

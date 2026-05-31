@@ -75,6 +75,8 @@ func prepare_for_scene_change():
 func process_command(cmd: String):
 	match cmd:
 		#npc
+		"add_schematic":
+			SignalBoot._add_recipe.emit()
 		"add_carrot":
 			SignalBoot.add_items_by_name.emit(["carrot_soup"])
 		"sdent":

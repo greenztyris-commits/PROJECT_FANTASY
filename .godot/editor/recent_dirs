@@ -1,4 +1,10 @@
+<<<<<<< Updated upstream
 res://asset/
+=======
+res://player/crafting/crafting_recipe/
+res://player/crafting/craft_slot/
+res://player/crafting/crafting_ui/
+>>>>>>> Stashed changes
 res://player/inv/inv_ui/item/
 res://player/inv/inv_ui/slot/
 res://main_system/

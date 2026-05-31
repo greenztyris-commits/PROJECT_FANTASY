@@ -14,7 +14,7 @@ extends CharacterBody2D
 
 @onready var weapon_hand: Sprite2D = $weapon_holder
 
-
+var stamina_spend : float = 50.0
 @export var base_damage: int = 5
 var weapon_damage: int = 0
 var is_attacking: bool = false
@@ -133,6 +133,7 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("run")
 			var move_speed = get_contextual_speed(input_dir) * 1.5 
 			velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
+			StatManager.spend_resource("stamina",stamina_spend*delta)
 		else:
 			animation_player.play("walk")
 			var move_speed = get_contextual_speed(input_dir)

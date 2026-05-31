@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://b7iy4jes1gajn"]
+
+[ext_resource type="Script" uid="uid://h0hbqdtk3o25" path="res://player/crafting/craft_slot/recipe_slot.gd" id="1_rllmy"]
+[ext_resource type="PackedScene" uid="uid://c3kkpamb0ctob" path="res://player/crafting/craft_slot/crafting_slot.tscn" id="2_87ch5"]
+
+[node name="RecipeSlot" type="Control" unique_id=1710131754]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rllmy")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=509273074]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1971653905]
+layout_mode = 2
+
+[node name="CraftingSlot" parent="PanelContainer/HBoxContainer" unique_id=1358679075 instance=ExtResource("2_87ch5")]
+layout_mode = 2
+
+[node name="CraftingSlot2" parent="PanelContainer/HBoxContainer" unique_id=1136920655 instance=ExtResource("2_87ch5")]
+layout_mode = 2
+
+[node name="CraftingSlot3" parent="PanelContainer/HBoxContainer" unique_id=2129191250 instance=ExtResource("2_87ch5")]
+layout_mode = 2
+
+[node name="CraftingSlot4" parent="PanelContainer/HBoxContainer" unique_id=406944417 instance=ExtResource("2_87ch5")]
+layout_mode = 2
+
+[node name="CraftingSlot5" parent="PanelContainer/HBoxContainer" unique_id=1401198134 instance=ExtResource("2_87ch5")]
+layout_mode = 2
+
+[node name="craft" type="Button" parent="PanelContainer/HBoxContainer" unique_id=1717228339]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/craft" unique_id=648049245]
+layout_mode = 0
+offset_left = 21.0
+offset_right = 61.0
+offset_bottom = 40.0
+expand_mode = 1
+
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/craft" unique_id=965124100]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 17.0
+offset_right = 79.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="PanelContainer/HBoxContainer/craft" to="." method="_on_craft_pressed"]

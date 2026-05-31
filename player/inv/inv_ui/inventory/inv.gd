@@ -96,6 +96,7 @@ func load_and_add_item(item_name: String) -> void:
 			
 			
 			#SignalBoot.item_change.emit()
+			SignalBoot.item_change.emit()
 			
 			break
 			
@@ -152,6 +153,8 @@ func _on_auto_equip_requested(origin_slot: Node) -> void:
 		
 	print("SUCCESS! Auto-equipped ", item_to_equip.item_name, " into ", destination_slot.name)
 	#SignalBoot.item_change.emit()
+	SignalBoot.item_change.emit()
+
 
 # Dynamic recursive helper to find slots even if they aren't in the group yet!
 func _find_slot_by_type_recursive(current_node: Node, type_to_find: int) -> Node:
@@ -194,12 +197,14 @@ func _perform_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 			slot_node.update_slot_visuals()
 			print("Subtracted ", amount_to_remove, " from slot. Remaining: ", slot_node.amount)
 			#SignalBoot.item_change.emit()
+			SignalBoot.item_change.emit()
 			get_tree().call_group("inventory_slots", "check")
 			return 
 
 	
 	slot_node.clear_slot()
 	#SignalBoot.item_change.emit()
+	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
 
 
@@ -214,11 +219,13 @@ func _crafting_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 		if slot_node.amount > 0:
 			slot_node.update_slot_visuals()
 			#SignalBoot.item_change.emit()
+			SignalBoot.item_change.emit()
 			get_tree().call_group("inventory_slots", "check")
 			return
 
 	slot_node.clear_slot()
 	#SignalBoot.item_change.emit()
+	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
 
 func is_available(target_name: String) -> bool:
