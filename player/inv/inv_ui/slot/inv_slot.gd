@@ -210,14 +210,8 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 
 
 func _on_mouse_entered() -> void:
-<<<<<<< Updated upstream
-
-	
-	modulate = Color(0.31, 0.31, 0.31, 1.0)
-=======
 	if not is_glow:
 		modulate = Color(1.4, 1.4, 1.4, 1.0)
->>>>>>> Stashed changes
 
 func _on_mouse_exited() -> void:
 	
