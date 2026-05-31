@@ -93,13 +93,11 @@ func process_data(data: ItemData) -> void:
 		ItemData.item_type.COLLECTABLE:
 			is_collectable = true
 
-# --- DRAG & DROP HANDLING ---
 
 
 func _get_drag_data(_at_position):
 	if not filled or perk == null:
 		return null 
-
 	set_selection_glow(false)
 	set_drag_preview(get_preview())
 	is_drag = true
@@ -131,7 +129,6 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 		is_drag = false
 		return
 
-	# 1. FIXED: RE-ADDED MISSING STACK MERGING MATH
 	
 	if origin_slot.perk and self.perk and origin_slot.perk.resource_path == self.perk.resource_path and self.perk.is_stackable:
 		var total_items = self.amount + origin_slot.amount
@@ -148,7 +145,6 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 			origin_slot.update_slot_visuals()
 		return
 
-	# 2. STANDARD ITEM SWAPPER
 	
 	var temp_perk = self.perk
 	var temp_amount = self.amount 
@@ -189,7 +185,6 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		is_drag = false 
 		
-		# 1. Clear highlight glow textures across all scene slots
 		
 		get_tree().call_group("inventory_slots", "set_selection_glow", false)
 		
@@ -202,28 +197,27 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 			SignalBoot.item_selected_in_slot.emit(self)
 			
 			var is_interactable = is_food or is_collectable or is_weapon or is_wearable
-			SignalBoot.eatable.emit(is_interactable)
 			SignalBoot.interactable.emit(is_interactable)
 		else:
-			SignalBoot.able_to_eat.emit(null)
 			SignalBoot.able_to_press.emit(null)
 			
 			
-			# FIXED: Added .emit() here
 			SignalBoot.item_selected_in_slot.emit(null)
 			
-			SignalBoot.eatable.emit(false)
 			SignalBoot.interactable.emit(false)
 			
 		
 
 
 func _on_mouse_entered() -> void:
+<<<<<<< Updated upstream
 
 	
 	modulate = Color(0.31, 0.31, 0.31, 1.0)
+=======
 	if not is_glow:
 		modulate = Color(1.4, 1.4, 1.4, 1.0)
+>>>>>>> Stashed changes
 
 func _on_mouse_exited() -> void:
 	

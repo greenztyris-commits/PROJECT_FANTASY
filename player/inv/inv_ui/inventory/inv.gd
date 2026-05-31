@@ -95,7 +95,6 @@ func load_and_add_item(item_name: String) -> void:
 			found_empty_slot = true
 			
 			
-			#SignalBoot.item_change.emit()
 			SignalBoot.item_change.emit()
 			
 			break
@@ -152,11 +151,9 @@ func _on_auto_equip_requested(origin_slot: Node) -> void:
 		origin_slot.clear_slot()
 		
 	print("SUCCESS! Auto-equipped ", item_to_equip.item_name, " into ", destination_slot.name)
-	#SignalBoot.item_change.emit()
 	SignalBoot.item_change.emit()
 
 
-# Dynamic recursive helper to find slots even if they aren't in the group yet!
 func _find_slot_by_type_recursive(current_node: Node, type_to_find: int) -> Node:
 	if "slot_type" in current_node and current_node.slot_type == type_to_find:
 		return current_node
@@ -196,19 +193,16 @@ func _perform_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 		if slot_node.amount > 0:
 			slot_node.update_slot_visuals()
 			print("Subtracted ", amount_to_remove, " from slot. Remaining: ", slot_node.amount)
-			#SignalBoot.item_change.emit()
 			SignalBoot.item_change.emit()
 			get_tree().call_group("inventory_slots", "check")
 			return 
 
 	
 	slot_node.clear_slot()
-	#SignalBoot.item_change.emit()
 	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
 
 
-# Update your crafting function signature with the exact same option
 func _crafting_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 	var item_data = slot_node.perk
 	if current_inventory_data and item_data:
@@ -218,13 +212,11 @@ func _crafting_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 		slot_node.amount -= amount_to_remove
 		if slot_node.amount > 0:
 			slot_node.update_slot_visuals()
-			#SignalBoot.item_change.emit()
 			SignalBoot.item_change.emit()
 			get_tree().call_group("inventory_slots", "check")
 			return
 
 	slot_node.clear_slot()
-	#SignalBoot.item_change.emit()
 	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
 
