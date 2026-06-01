@@ -7,7 +7,7 @@
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kvox"]
 texture = ExtResource("2_7kvox")
 
-[node name="InvSlot" type="PanelContainer" unique_id=1949889741]
+[node name="InvSlot" type="PanelContainer" unique_id=1949889741 groups=["inventory_slots", "player"]]
 custom_minimum_size = Vector2(48, 48)
 theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 script = ExtResource("1_ve5cp")

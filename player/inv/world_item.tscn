@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bodlxy1w7b8d6"]
+
+[ext_resource type="Script" uid="uid://gk206v4t52br" path="res://player/inv/world_item.gd" id="1_mi4bm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p3knq"]
+radius = 35.128338
+
+[node name="world_item" type="Area2D" unique_id=726601395 groups=["inventory_slots", "player"]]
+script = ExtResource("1_mi4bm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=682849252]
+shape = SubResource("CircleShape2D_p3knq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1209379928]

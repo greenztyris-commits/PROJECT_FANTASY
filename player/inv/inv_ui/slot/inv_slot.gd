@@ -189,23 +189,21 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 		get_tree().call_group("inventory_slots", "set_selection_glow", false)
 		
 		if filled and perk != null:
+			
 			set_selection_glow(true)
 			
 			SignalBoot.able_to_press.emit(self)
-			
-			
 			SignalBoot.item_selected_in_slot.emit(self)
 			
 			var is_interactable = is_food or is_collectable or is_weapon or is_wearable
 			SignalBoot.interactable.emit(is_interactable)
 		else:
+			
+			set_selection_glow(false)
+			
 			SignalBoot.able_to_press.emit(null)
-			
-			
 			SignalBoot.item_selected_in_slot.emit(null)
-			
 			SignalBoot.interactable.emit(false)
-			
 		
 
 

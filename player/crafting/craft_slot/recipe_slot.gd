@@ -68,7 +68,12 @@ func update_ui() -> void:
 		rep = []
 		return
 	
-	rep = item.recipe
+	rep.clear()
+	if item.recipe and item.recipe is Array:
+		for ingredient in item.recipe:
+			if ingredient is ItemData:
+				rep.append(ingredient)
+				
 	texture_rect.texture = item.texture
 	
 	if ingredients_container:

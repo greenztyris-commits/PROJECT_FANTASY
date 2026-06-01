@@ -11,5 +11,5 @@ recipe_name = "axe"
 time = 10
 texture = ExtResource("4_pdkir")
 schema = Array[ExtResource("1_r7b83")]([ExtResource("2_tpdwm")])
-recipe_tyoe = 1
+recipe_type = 3
 metadata/_custom_type_script = "uid://ergjwxri53c3"

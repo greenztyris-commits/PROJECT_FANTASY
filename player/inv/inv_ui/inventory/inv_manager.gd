@@ -6,26 +6,27 @@ extends Control
 @onready var drop: Button = $Panel/Panel2/VBoxContainer/drop
 @onready var panel_2: Panel = $Panel/Panel2
 
+# 📦 PRELOAD SCENE FROM STEP 1
+const DROPPED_ITEM_SCENE = preload("res://player/inv/world_item.tscn")
+
 var current_item_node: Node = null
 var item_data: ItemData = null
 
 func _ready() -> void:
 	hide_all_context_buttons()
-	# Keep your signal connections
+	
+	# Signal bindings
 	SignalBoot.item_selected_in_slot.connect(_on_any_item_selected)
 	SignalBoot.interactable.connect(ui_toggle)
-	
 	SignalBoot.able_to_press.connect(_on_food_item_received)
 	SignalBoot.equip_stat_applied.connect(_on_equip_applied)
 	SignalBoot.equip_stat_removed.connect(_on_equip_removed)
 	
-	# Connect your UI button pressed signals locally
+	# UI element action bindings
 	eat.pressed.connect(_on_eat_pressed)
 	wear.pressed.connect(_on_wear_pressed)
 	inspect.pressed.connect(_on_inspect_pressed)
 	drop.pressed.connect(_on_drop_pressed)
-
-
 
 func _on_any_item_selected(slot_node: Node) -> void:
 	if slot_node == null or slot_node.perk == null:
@@ -37,37 +38,32 @@ func _on_any_item_selected(slot_node: Node) -> void:
 	current_item_node = slot_node
 	item_data = slot_node.perk
 	
-	
 	inspect.visible = true
 	drop.visible = true
-	
+	panel_2.visible = true
 	
 	match item_data.ItemType:
 		ItemData.item_type.FOOD:
 			eat.visible = true
 			wear.visible = false
 			
-			
 		ItemData.item_type.WEAPON:
 			eat.visible = false
 			wear.visible = true
-			
 			
 		ItemData.item_type.CLOTHES, ItemData.item_type.ARMOR:
 			eat.visible = false
 			wear.visible = true
 			
-			
 		ItemData.item_type.COLLECTABLE:
-			
 			eat.visible = false
 			wear.visible = false
 
 func ui_toggle(value: bool) -> void:
 	eat.disabled = !value
-	wear.disabled = ! value
+	wear.disabled = !value
 	inspect.disabled = !value
-	drop.disabled = ! value
+	drop.disabled = !value
 
 func _on_food_item_received(item: Node) -> void:
 	if item == null:
@@ -82,45 +78,38 @@ func _on_food_item_received(item: Node) -> void:
 	if item_data:
 		update_context_menu_visibility(item_data)
 
-
-
 func _on_equip_applied(item: ItemData) -> void:
-	StatManager.add_resource("def",item.DEF)
-	StatManager.add_resource("fire",item.FIRE)
-	StatManager.add_resource("frost",item.FROST)
-	StatManager.add_resource("rot",item.ROT)
-	StatManager.add_resource("dex",item.DEX)
-	StatManager.add_resource("dark",item.DARK)
-	StatManager.add_resource("warm",item.WARM)
-	StatManager.add_resource("encum",item.EMCUM)
-	pass
+	StatManager.add_resource("def", item.DEF)
+	StatManager.add_resource("fire", item.FIRE)
+	StatManager.add_resource("frost", item.FROST)
+	StatManager.add_resource("rot", item.ROT)
+	StatManager.add_resource("dex", item.DEX)
+	StatManager.add_resource("dark", item.DARK)
+	StatManager.add_resource("warm", item.WARM)
+	StatManager.add_resource("encum", item.EMCUM)
 
 func _on_equip_removed(item: ItemData) -> void:
-	StatManager.spend_resource("def",item.DEF)
-	StatManager.spend_resource("fire",item.FIRE)
-	StatManager.spend_resource("frost",item.FROST)
-	StatManager.spend_resource("rot",item.ROT)
-	StatManager.spend_resource("dex",item.DEX)
-	StatManager.spend_resource("dark",item.DARK)
-	StatManager.spend_resource("warm",item.WARM)
-	StatManager.spend_resource("encum",item.EMCUM)
-	pass
-func food_effect_terminal(item : ItemData):
-	if not item : return
+	StatManager.spend_resource("def", item.DEF)
+	StatManager.spend_resource("fire", item.FIRE)
+	StatManager.spend_resource("frost", item.FROST)
+	StatManager.spend_resource("rot", item.ROT)
+	StatManager.spend_resource("dex", item.DEX)
+	StatManager.spend_resource("dark", item.DARK)
+	StatManager.spend_resource("warm", item.WARM)
+	StatManager.spend_resource("encum", item.EMCUM)
+
+func food_effect_terminal(item: ItemData):
+	if not item: return
 	StatManager.add_resource("hunger", item.HUNGER)
-	StatManager.add_resource("thirst",item.THISRT)
+	StatManager.add_resource("thirst", item.THISRT)
 	StatManager.add_resource("stamina", item.STAMINA)
-	StatManager.add_resource("sanity",item.SANITY)
+	StatManager.add_resource("sanity", item.SANITY)
 	StatManager.add_resource("sleepness", item.SLEEPNESS)
 
-
-
 func update_context_menu_visibility(data: ItemData) -> void:
-
 	inspect.visible = true
 	drop.visible = true
 	
-
 	match data.ItemType:
 		ItemData.item_type.FOOD:
 			eat.visible = true
@@ -139,6 +128,36 @@ func hide_all_context_buttons() -> void:
 	drop.visible = false
 
 
+
+
+func _on_drop_pressed() -> void:
+	if not current_item_node or not item_data: return
+	
+	print("Dropping item onto the floor: ", item_data.item_name)
+	
+
+	var world_item = DROPPED_ITEM_SCENE.instantiate()
+
+	world_item.item_data = item_data
+	
+
+	var player = get_tree().get_first_node_in_group("player") 
+	if player:
+		world_item.global_position = player.global_position
+	else:
+		world_item.global_position = global_position 
+	
+
+	get_tree().current_scene.add_child(world_item)
+	
+	SignalBoot.remove_item.emit(current_item_node, 1)
+	
+	
+	_on_food_item_received(null)
+
+
+# --- GENERAL ACTIONS ---
+
 func _on_eat_pressed() -> void:
 	if not current_item_node or not item_data:
 		print("No valid item node or data found to eat!")
@@ -152,31 +171,15 @@ func _on_eat_pressed() -> void:
 		update_context_menu_visibility(saved_food_stats)
 	else:
 		_on_food_item_received(null)
+
 func _on_wear_pressed() -> void:
 	if not current_item_node or not item_data:
 		return
 		
 	print("Auto-equipping item: ", item_data.item_name)
-	
-	
 	SignalBoot.equip_item_from_slot.emit(current_item_node)
-	
-	
 	_on_food_item_received(null)
 
 func _on_inspect_pressed() -> void:
 	if not item_data: return
 	print("Item Name: ", item_data.item_name)
-	# If your ItemData has a description field:
-	# $Panel/DescriptionLabel.text = item_data.description
-
-func _on_drop_pressed() -> void:
-	if not current_item_node or not item_data: return
-	
-	print("Dropping item onto the floor: ", item_data.item_name)
-	#  Tell inventory to discard it
-	SignalBoot.remove_item.emit(current_item_node)
-	
-	#  Spawn a physical pickup 
-	
-	_on_food_item_received(null)

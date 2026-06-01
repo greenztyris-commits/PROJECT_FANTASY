@@ -21,29 +21,22 @@ var is_attacking: bool = false
 var attack_cooldown: float = 0.35
 var cooldown_timer: float = 0.0
 
-@export var base_weapon_angle_offset: float = deg_to_rad(-90) 
 @export var weapon_orbit_distance: float = 20
 
-var current_aim_angle: float = 0.0
+# 🛠️ ADJUST THESE IN THE INSPECTOR TO MATCH YOUR WEAPON'S DEFAULT HAND POSITION
+@export var base_weapon_angle_offset: float = deg_to_rad(0) 
+@export var weapon_texture_rotation_fix: float = deg_to_rad(0)
 
-
-@export var weapon_texture_rotation_fix: float = deg_to_rad(90)
-
-@export var flip_deadzone: float = 4.0 # Tiny safety buffer for micro-movements
+@export var flip_deadzone: float = 4.0 
 var is_facing_right: bool = true
 
-func look_at_aim_target() -> void:
-	var mouse_pos = get_global_mouse_position()
+
+func update_weapon_fixed_position() -> void:
+
+	var torso_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
+	weapon_hand.position = torso_dir * weapon_orbit_distance
 	
-	var direction_vector = (mouse_pos - global_position).normalized()
-	current_aim_angle = direction_vector.angle()
-	weapon_hand.position = direction_vector * weapon_orbit_distance
-	var distance_x = mouse_pos.x - global_position.x
-	
-	if is_facing_right and distance_x < -flip_deadzone:
-		is_facing_right = false
-	elif not is_facing_right and distance_x > flip_deadzone:
-		is_facing_right = true
+	weapon_hand.rotation = torso_sprite.global_rotation + base_weapon_angle_offset + weapon_texture_rotation_fix
 
 func _ready() -> void:
 	SignalBoot.equip_stat_applied.connect(_on_item_equipped)
@@ -55,10 +48,8 @@ func _process(delta: float) -> void:
 	if cooldown_timer > 0:
 		cooldown_timer -= delta
 
-
 	if weapon_hand.texture != null and not is_attacking:
-		look_at_aim_target()
-
+		update_weapon_fixed_position()
 
 	if Input.is_action_just_pressed("attack") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		if cooldown_timer <= 0 and not is_combat_ui_focused():
@@ -72,17 +63,17 @@ func perform_attack() -> void:
 	var total_damage = base_damage + weapon_damage
 	var tween = create_tween().set_parallel(false)
 	
-
-	var modifier = weapon_texture_rotation_fix * weapon_hand.scale.y
-	var base_angle = current_aim_angle + base_weapon_angle_offset + modifier
+	var current_torso_angle = torso_sprite.global_rotation
+	var base_angle = current_torso_angle + base_weapon_angle_offset + weapon_texture_rotation_fix
 	
 
-	var slash_arc = deg_to_rad(-90)
+	var slash_arc = deg_to_rad(75)
 	var start_rotation = base_angle - slash_arc
 	var end_rotation = base_angle + slash_arc
 	
-	tween.tween_property(weapon_hand, "rotation", end_rotation, 0.5).from(start_rotation)
-	tween.tween_property(weapon_hand, "rotation", base_angle, 0.12)
+	tween.tween_property(weapon_hand, "rotation", end_rotation, 0.15).from(start_rotation).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	
+	tween.tween_property(weapon_hand, "rotation", base_angle, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	tween.tween_callback(func(): 
 		is_attacking = false
@@ -91,13 +82,33 @@ func perform_attack() -> void:
 	_deal_damage_to_enemies(total_damage)
 
 func _deal_damage_to_enemies(damage_amount: int) -> void:
-	# This is where your RayCast2D or Area2D checks for enemies and applies the damage value!
-	pass
+	var attack_box = Area2D.new()
+	attack_box.name = "combat_attack_box" 
+	
+	var collision_shape = CollisionShape2D.new()
+	var circle_shape = CircleShape2D.new()
+	circle_shape.radius = 60
+	collision_shape.shape = circle_shape
+	
+	attack_box.add_child(collision_shape)
+	add_child(attack_box)
+	
+	var strike_vector = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
+	attack_box.position = strike_vector * (weapon_orbit_distance + 15.0)
+	
+	await get_tree().physics_frame
+	
+	var targets = attack_box.get_overlapping_bodies()
+	for target in targets:
+		if target != self and target.has_method("take_damage"):
+			target.take_damage(damage_amount)
+			print("Dealt ", damage_amount, " damage to: ", target.name)
+			
+	attack_box.queue_free()
 
 func is_combat_ui_focused() -> bool:
 	var inv = get_parent().get_node_or_null("InventoryMenu")
 	return inv.visible if inv else false
-
 
 func _on_item_equipped(item: ItemData) -> void:
 	if item.ItemType == ItemData.item_type.WEAPON:
@@ -105,7 +116,7 @@ func _on_item_equipped(item: ItemData) -> void:
 		weapon_hand.show()
 		
 		weapon_hand.offset = Vector2(item.texture.get_size().x / 3, 0)
-		look_at_aim_target()
+		update_weapon_fixed_position()
 		
 		var stats = item.get_active_stats()
 		if stats.has("ATK"):
@@ -116,16 +127,14 @@ func _on_item_unequipped(item: ItemData) -> void:
 		weapon_hand.texture = null
 		weapon_hand.hide()
 		weapon_damage = 0
+
 func _physics_process(delta: float) -> void:
-	
 	var target_torso_rot = global_position.direction_to(get_global_mouse_position()).angle()
 	torso_sprite.global_rotation = rotate_toward(torso_sprite.global_rotation, target_torso_rot, torso_rotation_speed * delta)
-	
 	
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	
 	if input_dir != Vector2.ZERO:
-		
 		var target_legs_rot = input_dir.angle()
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, target_legs_rot, legs_rotation_speed * delta)
 		
@@ -133,14 +142,13 @@ func _physics_process(delta: float) -> void:
 			animation_player.play("run")
 			var move_speed = get_contextual_speed(input_dir) * 1.5 
 			velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
-			StatManager.spend_resource("stamina",stamina_spend*delta)
+			StatManager.spend_resource("stamina", stamina_spend * delta)
 		else:
 			animation_player.play("walk")
 			var move_speed = get_contextual_speed(input_dir)
 			velocity = velocity.move_toward(input_dir * move_speed, acceleration)
 			
 	else:
-		
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, torso_sprite.global_rotation, legs_rotation_speed * delta)
 		animation_player.play("idle")
 		velocity = velocity.move_toward(Vector2.ZERO, friction)
@@ -148,7 +156,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func get_contextual_speed(input_dir: Vector2) -> float:
-	
 	var facing_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
 	var dot = facing_dir.dot(input_dir.normalized())
 	

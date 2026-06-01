@@ -27,10 +27,9 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 801.0
-offset_top = 3.0
-offset_right = -3.0
-offset_bottom = -304.0
+offset_left = 803.0
+offset_right = -1.0
+offset_bottom = -307.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -102,6 +101,20 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="all" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=857164957]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Panel/quick_sort/VBoxContainer/all" unique_id=290204519]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 50.0
+offset_bottom = 52.0
+text = "all"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="armory" type="TextureRect" parent="Panel/quick_sort/VBoxContainer" unique_id=342395866]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
@@ -126,6 +139,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_15mdd")
 expand_mode = 1
 
+[connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/all" to="." method="_on_all_gui_input"]
 [connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/armory" to="." method="_on_armory_gui_input"]
 [connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/tool" to="." method="_on_tool_gui_input"]
 [connection signal="gui_input" from="Panel/quick_sort/VBoxContainer/building" to="." method="_on_building_gui_input"]
