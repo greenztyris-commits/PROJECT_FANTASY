@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b036ywjscjr7g"]
+
+[ext_resource type="Script" uid="uid://b4ip7q04tw3y0" path="res://player/skill/skill_ui/skill_control.gd" id="1_1kufs"]
+
+[node name="SkillUi" type="CanvasLayer" unique_id=1749112941]
+
+[node name="skill_control" type="Control" parent="." unique_id=1932032429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_1kufs")
+
+[node name="Panel" type="Panel" parent="skill_control" unique_id=1872510482]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="skill_control/Panel" unique_id=1045913806]
+layout_mode = 0
+offset_right = 306.0
+offset_bottom = 350.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="skill_control/Panel/PanelContainer" unique_id=1562613732]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="skill_control/Panel/PanelContainer/ScrollContainer" unique_id=1918097467]
+layout_mode = 2
+
+[node name="point_level" type="Panel" parent="skill_control" unique_id=647808794]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 355.0
+offset_right = 302.0
+offset_bottom = 395.0
+
+[node name="Label" type="Label" parent="skill_control/point_level" unique_id=1155093993]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "point:"
+
+[node name="point" type="Label" parent="skill_control/point_level/Label" unique_id=1675016675]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label2" type="Label" parent="skill_control/point_level" unique_id=1106442928]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 158.0
+offset_bottom = 24.0
+text = "level:"
+
+[node name="level" type="Label" parent="skill_control/point_level/Label2" unique_id=1473222557]
+layout_mode = 0
+offset_left = 44.0
+offset_right = 84.0
+offset_bottom = 23.0
+text = "0"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cond6xjev1dgu" path="res://icon.svg" id="1_w7xrl"]
 [ext_resource type="PackedScene" uid="uid://b2vjj58ctiaq5" path="res://player/player_core/player.tscn" id="2_6tbvo"]
+[ext_resource type="PackedScene" uid="uid://cq5gljf8cadv6" path="res://enemy/enemy_core/enemy.tscn" id="3_6tbvo"]
 
 [node name="world" type="Node2D" unique_id=1558969780]
 
@@ -11,3 +12,6 @@ scale = Vector2(16.882813, 16.085938)
 texture = ExtResource("1_w7xrl")
 
 [node name="player" parent="." unique_id=632749972 instance=ExtResource("2_6tbvo")]
+
+[node name="Enemy" parent="." unique_id=73368989 instance=ExtResource("3_6tbvo")]
+position = Vector2(145, -206)

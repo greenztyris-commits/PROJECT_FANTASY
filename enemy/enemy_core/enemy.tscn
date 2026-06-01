@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cq5gljf8cadv6"]
+
+[ext_resource type="Script" uid="uid://lx5duxv0xetu" path="res://enemy/enemy_core/enemy_1.gd" id="1_dkl25"]
+[ext_resource type="Texture2D" uid="uid://cond6xjev1dgu" path="res://icon.svg" id="2_yop3h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ki4e2"]
+radius = 82.006096
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xdwkq"]
+radius = 184.69975
+
+[node name="Enemy" type="Node2D" unique_id=73368989]
+
+[node name="enemy_1" type="CharacterBody2D" parent="." unique_id=475021765]
+script = ExtResource("1_dkl25")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_1" unique_id=1814902047]
+shape = SubResource("CircleShape2D_ki4e2")
+
+[node name="Sprite2D" type="Sprite2D" parent="enemy_1" unique_id=894697994]
+texture = ExtResource("2_yop3h")
+
+[node name="ProgressBar" type="ProgressBar" parent="enemy_1" unique_id=448451118]
+offset_left = -53.0
+offset_top = 64.0
+offset_right = 54.0
+offset_bottom = 91.0
+max_value = 2000.0
+
+[node name="detect" type="Area2D" parent="enemy_1" unique_id=1504754919]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_1/detect" unique_id=1206846154]
+shape = SubResource("CircleShape2D_xdwkq")

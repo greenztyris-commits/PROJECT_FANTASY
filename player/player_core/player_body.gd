@@ -23,7 +23,6 @@ var cooldown_timer: float = 0.0
 
 @export var weapon_orbit_distance: float = 20
 
-# 🛠️ ADJUST THESE IN THE INSPECTOR TO MATCH YOUR WEAPON'S DEFAULT HAND POSITION
 @export var base_weapon_angle_offset: float = deg_to_rad(0) 
 @export var weapon_texture_rotation_fix: float = deg_to_rad(0)
 
@@ -39,6 +38,7 @@ func update_weapon_fixed_position() -> void:
 	weapon_hand.rotation = torso_sprite.global_rotation + base_weapon_angle_offset + weapon_texture_rotation_fix
 
 func _ready() -> void:
+	StatManager.resource_changed.connect(level_up)
 	SignalBoot.equip_stat_applied.connect(_on_item_equipped)
 	SignalBoot.equip_stat_removed.connect(_on_item_unequipped)
 	weapon_hand.texture = null
@@ -82,29 +82,26 @@ func perform_attack() -> void:
 	_deal_damage_to_enemies(total_damage)
 
 func _deal_damage_to_enemies(damage_amount: int) -> void:
-	var attack_box = Area2D.new()
-	attack_box.name = "combat_attack_box" 
+
+	var query = PhysicsShapeQueryParameters2D.new()
 	
-	var collision_shape = CollisionShape2D.new()
-	var circle_shape = CircleShape2D.new()
-	circle_shape.radius = 60
-	collision_shape.shape = circle_shape
-	
-	attack_box.add_child(collision_shape)
-	add_child(attack_box)
-	
+	var circle = CircleShape2D.new()
+	circle.radius = 55.0 
+	query.shape = circle
 	var strike_vector = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
-	attack_box.position = strike_vector * (weapon_orbit_distance + 15.0)
+	var strike_position = global_position + (strike_vector * (weapon_orbit_distance + 20.0))
 	
-	await get_tree().physics_frame
+	query.transform = Transform2D(0, strike_position)
 	
-	var targets = attack_box.get_overlapping_bodies()
-	for target in targets:
+	var space_state = get_world_2d().direct_space_state
+	var results = space_state.intersect_shape(query)
+	
+	for result in results:
+		var target = result["collider"]
+		
+		
 		if target != self and target.has_method("take_damage"):
 			target.take_damage(damage_amount)
-			print("Dealt ", damage_amount, " damage to: ", target.name)
-			
-	attack_box.queue_free()
 
 func is_combat_ui_focused() -> bool:
 	var inv = get_parent().get_node_or_null("InventoryMenu")
@@ -127,6 +124,13 @@ func _on_item_unequipped(item: ItemData) -> void:
 		weapon_hand.texture = null
 		weapon_hand.hide()
 		weapon_damage = 0
+
+func level_up(_type :String, _amount: float):
+	var expirence = StatManager.get_amount("exp")
+	if expirence >= 1000:
+		StatManager.spend_resource("exp",1000)
+		SkillManager.add_resource("level",1)
+		SkillManager.add_resource("point",10)
 
 func _physics_process(delta: float) -> void:
 	var target_torso_rot = global_position.direction_to(get_global_mouse_position()).angle()

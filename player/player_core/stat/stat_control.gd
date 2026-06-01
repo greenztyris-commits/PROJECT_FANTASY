@@ -15,6 +15,7 @@ extends Control
 #display
 @onready var inv: Control = $"../inv"
 @onready var crafting_ui: Control = $"../CraftingUi"
+@onready var skill_ui: CanvasLayer = $"../SkillUi"
 
 #stat add
 var stamina_rate : float = 30.0
@@ -24,6 +25,7 @@ var thirst_rate : float = 3.0
 var sanity_rate : float = 1.0
 var sleepness_rate: float = 3.0
 func _ready() -> void:
+	skill_ui.visible = false
 	crafting_ui.visible = false
 	inv.visible = false
 	on_start()
@@ -93,6 +95,10 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inv"):
 		crafting_ui.visible = true
 		inv.visible = true
+	if event.is_action_pressed("skill"):
+		skill_ui.visible = true
+		inv.visible = false
+		crafting_ui.visible = false
 
 
 
@@ -121,4 +127,5 @@ func _on_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		inv.visible = false
 		crafting_ui.visible = false
+		skill_ui.visible = false
 	pass # Replace with function body.
