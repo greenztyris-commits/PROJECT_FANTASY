@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b036ywjscjr7g"]
 
 [ext_resource type="Script" uid="uid://b4ip7q04tw3y0" path="res://player/skill/skill_ui/skill_control.gd" id="1_1kufs"]
+[ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="2_i1dab"]
 
 [node name="SkillUi" type="CanvasLayer" unique_id=1749112941]
 
@@ -107,12 +108,16 @@ offset_bottom = 635.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="skill_control/Panel/stat" unique_id=1349797472]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 8.0
+offset_right = 91.0
+offset_bottom = 221.0
+theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=693700841]
 layout_mode = 2
-text = "str:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Str:"
 
 [node name="str" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label" unique_id=613736595]
 layout_mode = 0
@@ -133,7 +138,9 @@ text = "+"
 
 [node name="Label2" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1939574859]
 layout_mode = 2
-text = "dex:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Dex:"
 
 [node name="dex" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label2" unique_id=1791193086]
 layout_mode = 0
@@ -154,7 +161,9 @@ text = "+"
 
 [node name="Label3" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1475397629]
 layout_mode = 2
-text = "int:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Int:"
 
 [node name="int" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label3" unique_id=1071223171]
 layout_mode = 0
@@ -175,7 +184,9 @@ text = "+"
 
 [node name="Label4" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=862481783]
 layout_mode = 2
-text = "per:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Per:"
 
 [node name="per" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label4" unique_id=1508817196]
 layout_mode = 0
@@ -196,7 +207,9 @@ text = "+"
 
 [node name="Label5" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1540726730]
 layout_mode = 2
-text = "loot:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Loot:"
 
 [node name="loot" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label5" unique_id=224845190]
 layout_mode = 0
@@ -217,7 +230,9 @@ text = "+"
 
 [node name="Label6" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1083034200]
 layout_mode = 2
-text = "lock:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Lock:"
 
 [node name="lock" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label6" unique_id=671958274]
 layout_mode = 0
@@ -238,7 +253,9 @@ text = "+"
 
 [node name="Label7" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=305799757]
 layout_mode = 2
-text = "stl:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Stl:"
 
 [node name="stl" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label7" unique_id=927201816]
 layout_mode = 0
@@ -271,110 +288,120 @@ offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1243826776]
 layout_mode = 2
-text = "health:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Health:"
 
 [node name="health" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label" unique_id=1898454117]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label8" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=280922895]
 layout_mode = 2
-text = "def:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Def:"
 
 [node name="defense" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label8" unique_id=1522426176]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label2" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1575965381]
 layout_mode = 2
-text = "stamina:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Stamina:"
 
 [node name="stamina" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label2" unique_id=1146832050]
 layout_mode = 0
-offset_left = 74.0
-offset_top = 1.0
-offset_right = 114.0
-offset_bottom = 24.0
+offset_left = 76.0
+offset_right = 116.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label3" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=930658500]
 layout_mode = 2
-text = "fire:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Fire:"
 
 [node name="fire" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label3" unique_id=1575934701]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label4" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1043722001]
 layout_mode = 2
-text = "frost:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Frost:"
 
 [node name="frost" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label4" unique_id=28733304]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label5" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=961622931]
 layout_mode = 2
-text = "rot:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Rot:"
 
 [node name="rot" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label5" unique_id=1395681156]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label6" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=480350208]
 layout_mode = 2
-text = "dark:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Dark:"
 
 [node name="dark" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label6" unique_id=587000117]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="Label7" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1599412920]
 layout_mode = 2
-text = "dexisty:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Dexisty:"
 
 [node name="dexity" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label7" unique_id=863443058]
 layout_mode = 0
-offset_left = 68.0
-offset_top = 1.0
-offset_right = 108.0
-offset_bottom = 24.0
+offset_left = 75.0
+offset_right = 115.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="resitant" type="VBoxContainer" parent="skill_control/Panel/stat/display" unique_id=323308351]
 layout_mode = 0
-offset_left = 141.0
-offset_top = -1.0
-offset_right = 196.0
-offset_bottom = 39.0
+offset_left = 165.0
+offset_top = 2.0
+offset_right = 257.0
+offset_bottom = 208.0
 
 [node name="Label" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=194997818]
 layout_mode = 2
-text = "pierce:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Pierce:"
 
 [node name="pierce" type="Label" parent="skill_control/Panel/stat/display/resitant/Label" unique_id=2141886615]
 layout_mode = 0
@@ -386,7 +413,9 @@ text = "0"
 
 [node name="Label2" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=840331811]
 layout_mode = 2
-text = "slash:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Slash:"
 
 [node name="slash" type="Label" parent="skill_control/Panel/stat/display/resitant/Label2" unique_id=1124354160]
 layout_mode = 0
@@ -398,7 +427,9 @@ text = "0"
 
 [node name="Label3" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1167751284]
 layout_mode = 2
-text = "blunt:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Blunt:"
 
 [node name="blunt" type="Label" parent="skill_control/Panel/stat/display/resitant/Label3" unique_id=867854735]
 layout_mode = 0
@@ -410,7 +441,9 @@ text = "0"
 
 [node name="Label5" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=66632890]
 layout_mode = 2
-text = "encum"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Encum"
 
 [node name="encum" type="Label" parent="skill_control/Panel/stat/display/resitant/Label5" unique_id=2100073504]
 layout_mode = 0
@@ -422,7 +455,9 @@ text = "0"
 
 [node name="Label6" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1904319351]
 layout_mode = 2
-text = "warm:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Warm:"
 
 [node name="warm" type="Label" parent="skill_control/Panel/stat/display/resitant/Label6" unique_id=1953509211]
 layout_mode = 0
@@ -434,7 +469,9 @@ text = "0"
 
 [node name="Label7" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=821926977]
 layout_mode = 2
-text = "posion:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Posion:"
 
 [node name="posion" type="Label" parent="skill_control/Panel/stat/display/resitant/Label7" unique_id=399360787]
 layout_mode = 0
@@ -446,7 +483,9 @@ text = "0"
 
 [node name="Label8" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1034206677]
 layout_mode = 2
-text = "atk:"
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 25
+text = "Atk:"
 
 [node name="atack" type="Label" parent="skill_control/Panel/stat/display/resitant/Label8" unique_id=981174704]
 layout_mode = 0
@@ -458,21 +497,26 @@ text = "0"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="skill_control/Panel/stat" unique_id=169701432]
 layout_mode = 0
-offset_left = 109.0
+offset_left = 132.0
 offset_top = 4.0
-offset_right = 149.0
-offset_bottom = 44.0
+offset_right = 276.0
+offset_bottom = 105.0
+theme_override_constants/separation = 10
 
 [node name="Label4" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=1584360190]
 layout_mode = 2
-text = "crt:"
+size_flags_horizontal = 0
+tooltip_text = "Increases crit change"
+mouse_filter = 1
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Crt% :"
 
 [node name="crt_change" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label4" unique_id=520683593]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 1.0
-offset_right = 81.0
-offset_bottom = 24.0
+offset_left = 47.0
+offset_right = 87.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="add_crt_change" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label4" unique_id=715900842]
@@ -486,14 +530,16 @@ text = "+"
 
 [node name="Label5" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=468384300]
 layout_mode = 2
-text = "spell:"
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Spell:"
 
 [node name="spell" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label5" unique_id=1537264410]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 1.0
-offset_right = 81.0
-offset_bottom = 24.0
+offset_left = 47.0
+offset_right = 87.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="add_spell_casting" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label5" unique_id=2064118213]
@@ -507,14 +553,18 @@ text = "+"
 
 [node name="Label7" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=972379956]
 layout_mode = 2
-text = "crt damage:"
+size_flags_horizontal = 0
+tooltip_text = "Increases the damage multplier when a crit is activates"
+mouse_filter = 0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 20
+text = "Crt damage:"
 
 [node name="crt_damage" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label7" unique_id=243136882]
 layout_mode = 0
-offset_left = 97.0
-offset_top = 3.0
-offset_right = 137.0
-offset_bottom = 26.0
+offset_left = 99.0
+offset_right = 139.0
+offset_bottom = 23.0
 text = "0"
 
 [node name="add_crt_damage" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label7" unique_id=1875035660]
@@ -531,13 +581,17 @@ layout_mode = 0
 offset_left = 1.0
 offset_top = 355.0
 offset_right = 302.0
-offset_bottom = 395.0
+offset_bottom = 417.0
 
 [node name="Label" type="Label" parent="skill_control/point_level" unique_id=1155093993]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "point:"
+offset_left = 3.0
+offset_top = 12.0
+offset_right = 58.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
+text = "Point:"
 
 [node name="point" type="Label" parent="skill_control/point_level/Label" unique_id=1675016675]
 layout_mode = 0
@@ -545,29 +599,39 @@ offset_left = 55.0
 offset_top = 1.0
 offset_right = 95.0
 offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
 text = "0"
 
 [node name="Label2" type="Label" parent="skill_control/point_level" unique_id=1106442928]
 layout_mode = 0
-offset_left = 118.0
-offset_top = 1.0
-offset_right = 158.0
-offset_bottom = 24.0
-text = "level:"
+offset_left = 98.0
+offset_top = 13.0
+offset_right = 149.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
+text = "Level:"
 
 [node name="level" type="Label" parent="skill_control/point_level/Label2" unique_id=1473222557]
 layout_mode = 0
-offset_left = 44.0
-offset_right = 84.0
-offset_bottom = 23.0
+offset_left = 58.0
+offset_top = 3.0
+offset_right = 98.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
 text = "0"
 
 [node name="Label3" type="Label" parent="skill_control/point_level" unique_id=920583987]
 layout_mode = 0
-offset_left = 204.0
-offset_right = 250.0
-offset_bottom = 23.0
-text = "perk:"
+offset_left = 189.0
+offset_top = 14.0
+offset_right = 235.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
+text = "Perk:"
 
 [node name="perk" type="Label" parent="skill_control/point_level/Label3" unique_id=1743963478]
 layout_mode = 0
@@ -575,6 +639,8 @@ offset_left = 55.0
 offset_top = 1.0
 offset_right = 95.0
 offset_bottom = 24.0
+theme_override_fonts/font = ExtResource("2_i1dab")
+theme_override_font_sizes/font_size = 30
 text = "0"
 
 [connection signal="pressed" from="skill_control/Panel/skill_panel/skill" to="skill_control" method="_on_skill_pressed"]
