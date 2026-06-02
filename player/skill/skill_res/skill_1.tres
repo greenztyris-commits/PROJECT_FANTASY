@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="skillResource" format=3 uid="uid://dp1xmbx0e8dev"]
+
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="1_21kqa"]
+[ext_resource type="Resource" uid="uid://nhk8b5iie63m" path="res://player/crafting/crafting_recipe/steel_axe.tres" id="2_21kqa"]
+[ext_resource type="Script" uid="uid://c86j35dl4r8yw" path="res://player/skill/skill_data/skill_data.gd" id="3_ib3si"]
+[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/meal_test.png" id="4_q12an"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fi1em"]
+atlas = ExtResource("4_q12an")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("3_ib3si")
+skill_name = "skill tree"
+description = "a begin "
+texture = SubResource("AtlasTexture_fi1em")
+cost = 2
+crafting_arr = Array[ExtResource("1_21kqa")]([ExtResource("2_21kqa")])
+SLASH = 30
+PIERCE = 40
+BLUNT = 50
+FIRE = 12
+FROST = 24
+DARK = 50
+ROT = 24
+POS = 100
+PERCEPTION = 10
+LOOT = 10
+LOCK = 10
+STEALTH = 10
+metadata/_custom_type_script = "uid://c86j35dl4r8yw"

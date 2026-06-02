@@ -129,6 +129,7 @@ func level_up(_type :String, _amount: float):
 	var expirence = StatManager.get_amount("exp")
 	if expirence >= 1000:
 		StatManager.spend_resource("exp",1000)
+		SkillManager.add_resource("perk",3)
 		SkillManager.add_resource("level",1)
 		SkillManager.add_resource("point",10)
 

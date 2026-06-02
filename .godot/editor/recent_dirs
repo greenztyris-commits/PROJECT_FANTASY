@@ -1,3 +1,5 @@
+res://
+res://player/skill/skill_ui/
 res://player/skill/skill_data/
 res://player/inv/
 res://player/crafting/crafting_recipe/
@@ -14,4 +16,3 @@ res://debug/
 res://autoload/
 res://player/player_core/
 res://player/inv/inv_ui/
-res://

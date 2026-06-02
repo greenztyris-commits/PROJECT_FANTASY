@@ -10,10 +10,10 @@ enum equip_slot_type { NONE = 0, HEAD = 1, BODY = 2, LEG = 3, ARM = 4, ACTIVE = 
 @export var max_stack_size: int = 10
 @export var time : float
 @export_group("weapon")
-@export var ATK : int
-@export var PIERCE: int
-@export var BLUNT: int
-@export var SLASH: int
+@export var ATK : float
+@export var PIERCE: float
+@export var BLUNT: float
+@export var SLASH: float
 
 @export_group("food")
 @export var HUNGER: int

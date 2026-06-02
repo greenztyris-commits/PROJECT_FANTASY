@@ -87,6 +87,14 @@ func _on_equip_applied(item: ItemData) -> void:
 	StatManager.add_resource("dark", item.DARK)
 	StatManager.add_resource("warm", item.WARM)
 	StatManager.add_resource("encum", item.EMCUM)
+	StatManager.add_resource("atk",item.ATK)
+	StatManager.add_resource("slash", item.SLASH)
+	StatManager.add_resource("pierce", item.PIERCE)
+	StatManager.add_resource("blunt", item.BLUNT)
+	
+
+	
+	
 
 func _on_equip_removed(item: ItemData) -> void:
 	StatManager.spend_resource("def", item.DEF)
@@ -97,6 +105,10 @@ func _on_equip_removed(item: ItemData) -> void:
 	StatManager.spend_resource("dark", item.DARK)
 	StatManager.spend_resource("warm", item.WARM)
 	StatManager.spend_resource("encum", item.EMCUM)
+	StatManager.spend_resource("atk",item.ATK)
+	StatManager.spend_resource("slash", item.SLASH)
+	StatManager.spend_resource("pierce", item.PIERCE)
+	StatManager.spend_resource("blunt", item.BLUNT)
 
 func food_effect_terminal(item: ItemData):
 	if not item: return
@@ -156,7 +168,6 @@ func _on_drop_pressed() -> void:
 	_on_food_item_received(null)
 
 
-# --- GENERAL ACTIONS ---
 
 func _on_eat_pressed() -> void:
 	if not current_item_node or not item_data:

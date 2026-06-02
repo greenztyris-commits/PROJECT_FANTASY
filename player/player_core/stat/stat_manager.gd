@@ -10,6 +10,7 @@ var stats = {
 	"sanity":300,
 	"exp":0,
 	#armor_stat
+	"atk":0.0,
 	"def": 0.0,
 	"dex":0.0,
 	"encum":0.0,
@@ -17,7 +18,12 @@ var stats = {
 	"fire":0.0,
 	"frost":0.0,
 	"rot":0.0,
-	"dark":0.0
+	"dark":0.0,
+	"slash":0.0,
+	"pierce":0.0,
+	"blunt": 0.0,
+	
+	
 }
 
 var stat_limits = {

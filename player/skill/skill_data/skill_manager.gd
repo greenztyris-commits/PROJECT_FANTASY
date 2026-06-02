@@ -8,13 +8,13 @@ var stats = {
 	#player_statistic
 	"LIFE": 2000 , "STAM":1000,
 	#COMBAT
-	"SPELL": 0.0 ,"CRT_CH":0.0, " CRT_DM": 0.0, "EVA": 0.0,
+	"SPELL": 0.0 ,"CRT_CH":0.0, " CRT_DM": 0.0,
 	# RESIT
-	#"SLA": 0.0 , "PRC":0.0, "BLU":0.0,"FIRE":0.0,"FROST":0.0,"DARK":0.0,"ROT":0.0
+	#"SLA": 0.0 , "PRC":0.0, "BLU":0.0,"FIRE":0.0,"FROST":0.0,"DARK":0.0,"ROT":0.0,
 	#"ability_utility
-	"PER": 0.0,"LOOT":0.0, "LOCK":0.0,"STL":0.0,
+	"PER": 0.0,"LOOT":0.0, "LOCK":0.0,"STL":0.0,"POS": 0.0,
 	
-	"level": 0.0,"point": 0.0, 
+	"level": 0.0,"point": 0.0, "perk": 0.0
 	
 	
 	}

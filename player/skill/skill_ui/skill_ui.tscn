@@ -32,8 +32,499 @@ offset_bottom = 350.0
 [node name="ScrollContainer" type="ScrollContainer" parent="skill_control/Panel/PanelContainer" unique_id=1562613732]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="skill_control/Panel/PanelContainer/ScrollContainer" unique_id=1918097467]
+[node name="VBoxContainer" type="GridContainer" parent="skill_control/Panel/PanelContainer/ScrollContainer" unique_id=1795280213]
 layout_mode = 2
+columns = 6
+
+[node name="skill_panel" type="Panel" parent="skill_control/Panel" unique_id=1104625329]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 1.0
+offset_right = 1138.0
+offset_bottom = 361.0
+
+[node name="skill" type="Button" parent="skill_control/Panel/skill_panel" unique_id=1939479485]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 157.0
+offset_right = 67.0
+offset_bottom = 188.0
+disabled = true
+text = "skill "
+
+[node name="survival" type="Button" parent="skill_control/Panel/skill_panel" unique_id=838886300]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 72.0
+offset_right = 137.0
+offset_bottom = 99.0
+disabled = true
+text = "survival1"
+
+[node name="fight" type="Button" parent="skill_control/Panel/skill_panel" unique_id=494787551]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 152.0
+offset_right = 148.0
+offset_bottom = 183.0
+disabled = true
+text = "fighting 1"
+
+[node name="crafting" type="Button" parent="skill_control/Panel/skill_panel" unique_id=876680547]
+layout_mode = 0
+offset_left = 93.0
+offset_top = 222.0
+offset_right = 145.0
+offset_bottom = 253.0
+disabled = true
+text = "crafting 1"
+
+[node name="Button5" type="Button" parent="skill_control/Panel/skill_panel" unique_id=1413210409]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 53.0
+offset_right = 289.0
+offset_bottom = 84.0
+disabled = true
+text = "survival 2"
+
+[node name="Button6" type="Button" parent="skill_control/Panel/skill_panel" unique_id=905060111]
+layout_mode = 0
+offset_left = 208.0
+offset_top = 128.0
+offset_right = 289.0
+offset_bottom = 159.0
+disabled = true
+text = "fighting 2
+"
+
+[node name="stat" type="Panel" parent="skill_control/Panel" unique_id=1244919021]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 379.0
+offset_right = 1142.0
+offset_bottom = 635.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="skill_control/Panel/stat" unique_id=1349797472]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=693700841]
+layout_mode = 2
+text = "str:"
+
+[node name="str" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label" unique_id=613736595]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 1.0
+offset_right = 79.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_str" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label" unique_id=1045195631]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label2" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1939574859]
+layout_mode = 2
+text = "dex:"
+
+[node name="dex" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label2" unique_id=1791193086]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_dex" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label2" unique_id=1454609233]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label3" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1475397629]
+layout_mode = 2
+text = "int:"
+
+[node name="int" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label3" unique_id=1071223171]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_int" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label3" unique_id=385415235]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label4" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=862481783]
+layout_mode = 2
+text = "per:"
+
+[node name="per" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label4" unique_id=1508817196]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_perc" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label4" unique_id=426252633]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label5" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1540726730]
+layout_mode = 2
+text = "loot:"
+
+[node name="loot" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label5" unique_id=224845190]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_looting" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label5" unique_id=958417971]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label6" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=1083034200]
+layout_mode = 2
+text = "lock:"
+
+[node name="lock" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label6" unique_id=671958274]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_lock_pick" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label6" unique_id=1646022858]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label7" type="Label" parent="skill_control/Panel/stat/VBoxContainer" unique_id=305799757]
+layout_mode = 2
+text = "stl:"
+
+[node name="stl" type="Label" parent="skill_control/Panel/stat/VBoxContainer/Label7" unique_id=927201816]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_stealth" type="Button" parent="skill_control/Panel/stat/VBoxContainer/Label7" unique_id=935418344]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="display" type="Panel" parent="skill_control/Panel/stat" unique_id=1438667598]
+layout_mode = 0
+offset_left = 507.0
+offset_top = 2.0
+offset_right = 818.0
+offset_bottom = 254.0
+
+[node name="resitance_and_stat" type="VBoxContainer" parent="skill_control/Panel/stat/display" unique_id=834156962]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1243826776]
+layout_mode = 2
+text = "health:"
+
+[node name="health" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label" unique_id=1898454117]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label8" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=280922895]
+layout_mode = 2
+text = "def:"
+
+[node name="defense" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label8" unique_id=1522426176]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label2" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1575965381]
+layout_mode = 2
+text = "stamina:"
+
+[node name="stamina" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label2" unique_id=1146832050]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 1.0
+offset_right = 114.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label3" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=930658500]
+layout_mode = 2
+text = "fire:"
+
+[node name="fire" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label3" unique_id=1575934701]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label4" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1043722001]
+layout_mode = 2
+text = "frost:"
+
+[node name="frost" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label4" unique_id=28733304]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label5" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=961622931]
+layout_mode = 2
+text = "rot:"
+
+[node name="rot" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label5" unique_id=1395681156]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label6" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=480350208]
+layout_mode = 2
+text = "dark:"
+
+[node name="dark" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label6" unique_id=587000117]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label7" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat" unique_id=1599412920]
+layout_mode = 2
+text = "dexisty:"
+
+[node name="dexity" type="Label" parent="skill_control/Panel/stat/display/resitance_and_stat/Label7" unique_id=863443058]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="resitant" type="VBoxContainer" parent="skill_control/Panel/stat/display" unique_id=323308351]
+layout_mode = 0
+offset_left = 141.0
+offset_top = -1.0
+offset_right = 196.0
+offset_bottom = 39.0
+
+[node name="Label" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=194997818]
+layout_mode = 2
+text = "pierce:"
+
+[node name="pierce" type="Label" parent="skill_control/Panel/stat/display/resitant/Label" unique_id=2141886615]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label2" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=840331811]
+layout_mode = 2
+text = "slash:"
+
+[node name="slash" type="Label" parent="skill_control/Panel/stat/display/resitant/Label2" unique_id=1124354160]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label3" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1167751284]
+layout_mode = 2
+text = "blunt:"
+
+[node name="blunt" type="Label" parent="skill_control/Panel/stat/display/resitant/Label3" unique_id=867854735]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label5" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=66632890]
+layout_mode = 2
+text = "encum"
+
+[node name="encum" type="Label" parent="skill_control/Panel/stat/display/resitant/Label5" unique_id=2100073504]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label6" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1904319351]
+layout_mode = 2
+text = "warm:"
+
+[node name="warm" type="Label" parent="skill_control/Panel/stat/display/resitant/Label6" unique_id=1953509211]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label7" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=821926977]
+layout_mode = 2
+text = "posion:"
+
+[node name="posion" type="Label" parent="skill_control/Panel/stat/display/resitant/Label7" unique_id=399360787]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="Label8" type="Label" parent="skill_control/Panel/stat/display/resitant" unique_id=1034206677]
+layout_mode = 2
+text = "atk:"
+
+[node name="atack" type="Label" parent="skill_control/Panel/stat/display/resitant/Label8" unique_id=981174704]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 1.0
+offset_right = 108.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="skill_control/Panel/stat" unique_id=169701432]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 4.0
+offset_right = 149.0
+offset_bottom = 44.0
+
+[node name="Label4" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=1584360190]
+layout_mode = 2
+text = "crt:"
+
+[node name="crt_change" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label4" unique_id=520683593]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_crt_change" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label4" unique_id=715900842]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label5" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=468384300]
+layout_mode = 2
+text = "spell:"
+
+[node name="spell" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label5" unique_id=1537264410]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 1.0
+offset_right = 81.0
+offset_bottom = 24.0
+text = "0"
+
+[node name="add_spell_casting" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label5" unique_id=2064118213]
+layout_mode = 0
+offset_left = 57.0
+offset_top = -2.0
+offset_right = 75.0
+offset_bottom = 29.0
+disabled = true
+text = "+"
+
+[node name="Label7" type="Label" parent="skill_control/Panel/stat/VBoxContainer2" unique_id=972379956]
+layout_mode = 2
+text = "crt damage:"
+
+[node name="crt_damage" type="Label" parent="skill_control/Panel/stat/VBoxContainer2/Label7" unique_id=243136882]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 3.0
+offset_right = 137.0
+offset_bottom = 26.0
+text = "0"
+
+[node name="add_crt_damage" type="Button" parent="skill_control/Panel/stat/VBoxContainer2/Label7" unique_id=1875035660]
+layout_mode = 0
+offset_left = 113.0
+offset_top = -1.0
+offset_right = 131.0
+offset_bottom = 30.0
+disabled = true
+text = "+"
 
 [node name="point_level" type="Panel" parent="skill_control" unique_id=647808794]
 layout_mode = 0
@@ -70,3 +561,33 @@ offset_left = 44.0
 offset_right = 84.0
 offset_bottom = 23.0
 text = "0"
+
+[node name="Label3" type="Label" parent="skill_control/point_level" unique_id=920583987]
+layout_mode = 0
+offset_left = 204.0
+offset_right = 250.0
+offset_bottom = 23.0
+text = "perk:"
+
+[node name="perk" type="Label" parent="skill_control/point_level/Label3" unique_id=1743963478]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 1.0
+offset_right = 95.0
+offset_bottom = 24.0
+text = "0"
+
+[connection signal="pressed" from="skill_control/Panel/skill_panel/skill" to="skill_control" method="_on_skill_pressed"]
+[connection signal="pressed" from="skill_control/Panel/skill_panel/survival" to="skill_control" method="_on_survival_pressed"]
+[connection signal="pressed" from="skill_control/Panel/skill_panel/fight" to="skill_control" method="_on_fight_pressed"]
+[connection signal="pressed" from="skill_control/Panel/skill_panel/crafting" to="skill_control" method="_on_crafting_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label/add_str" to="skill_control" method="_on_add_str_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label2/add_dex" to="skill_control" method="_on_add_dex_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label3/add_int" to="skill_control" method="_on_add_int_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label4/add_perc" to="skill_control" method="_on_add_perc_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label5/add_looting" to="skill_control" method="_on_add_looting_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label6/add_lock_pick" to="skill_control" method="_on_add_lock_pick_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer/Label7/add_stealth" to="skill_control" method="_on_add_stealth_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer2/Label4/add_crt_change" to="skill_control" method="_on_add_crt_change_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer2/Label5/add_spell_casting" to="skill_control" method="_on_add_spell_casting_pressed"]
+[connection signal="pressed" from="skill_control/Panel/stat/VBoxContainer2/Label7/add_crt_damage" to="skill_control" method="_on_add_crt_damage_pressed"]

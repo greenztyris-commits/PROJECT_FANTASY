@@ -20,3 +20,16 @@ signal equip_item_from_slot(slot_node: Node)
 signal item_change
 #add recipe
 signal _add_recipe
+# Inside SignalBoot.gd
+signal recipe_unlocked(recipe_id: String)
+
+var master_unlocked_recipes: Array[String] = [] 
+
+func unlock_recipe_permanently(recipe_id: String) -> void:
+	print("SignalBoot received global request to register: ", recipe_id)
+	if not master_unlocked_recipes.has(recipe_id):
+		master_unlocked_recipes.append(recipe_id)
+		print("SignalBoot successfully appended recipe to cache. Current master list: ", master_unlocked_recipes)
+		recipe_unlocked.emit(recipe_id)
+	else:
+		print("SignalBoot Note: ", recipe_id, " was already unlocked previously. Skipping registration.")

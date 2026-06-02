@@ -8,11 +8,19 @@ const CRAFTING_PERK_SCENE = preload("res://player/crafting/craft_slot/schematic_
 @onready var tool: TextureRect = $Panel/quick_sort/VBoxContainer/tool
 @onready var building: TextureRect = $Panel/quick_sort/VBoxContainer/building
 @onready var food: TextureRect = $Panel/quick_sort/VBoxContainer/food
+var unlocked_recipes: Array[String] 
 
 func _ready() -> void:
 	SignalBoot._add_recipe.connect(mass_spawn)
-	# Optional: highlight the "all" tab by default at startup
+	SignalBoot.recipe_unlocked.connect(_on_recipe_unlocked)
+
 	all.modulate = Color(1.4, 1.4, 1.4, 1.4)
+
+
+func _on_recipe_unlocked(recipe_id: String) -> void:
+	if not unlocked_recipes.has(recipe_id):
+		unlocked_recipes.append(recipe_id)
+		add_recipe(recipe_id)
 
 func mass_spawn():
 	add_recipe("steel_axe")
@@ -22,6 +30,7 @@ func mass_spawn():
 func add_recipe(resource_name: String):
 	if v_box_container == null: return
 	
+	# Prevent duplication if the schematic UI slot is already drawn on screen
 	for existing_perk in get_tree().get_nodes_in_group("active_perks"):
 		if existing_perk.get_meta("crafting_id") == resource_name:
 			return 

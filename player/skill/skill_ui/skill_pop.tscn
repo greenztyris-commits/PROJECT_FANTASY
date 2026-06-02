@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dfo687shh7d50"]
+
+[ext_resource type="Script" uid="uid://d2ghsqvyb3uiq" path="res://player/skill/skill_ui/skill_pop.gd" id="1_8oi0u"]
+
+[node name="skill_pop" type="Control" unique_id=1384424062]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8oi0u")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2135896652]
+layout_mode = 1
+
+[node name="mes_pop" type="PopupPanel" parent="PanelContainer" unique_id=1128834747]
+unique_name_in_owner = true
+oversampling_override = 1.0
+size = Vector2i(200, 100)
+visible = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/mes_pop" unique_id=1134444019]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 196.0
+offset_bottom = 96.0
+
+[node name="name" type="Label" parent="PanelContainer/mes_pop/VBoxContainer" unique_id=688163336]
+layout_mode = 2
+
+[node name="description" type="Label" parent="PanelContainer/mes_pop/VBoxContainer" unique_id=1479890236]
+layout_mode = 2

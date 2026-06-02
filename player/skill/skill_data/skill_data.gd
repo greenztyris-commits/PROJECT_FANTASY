@@ -5,6 +5,9 @@ class_name skillResource
 @export var skill_name : String
 @export var description : String
 @export var texture : Texture2D
+@export var cost : int
+@export_group("unlock")
+@export var crafting_arr: Array[crafting] 
 @export_group("player_attribute")
 @export var STR : int
 @export var DEX : int
