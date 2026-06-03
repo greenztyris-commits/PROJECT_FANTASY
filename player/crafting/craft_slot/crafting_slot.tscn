@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://c3kkpamb0ctob"]
 
 [ext_resource type="Script" uid="uid://be0hxihcyckj4" path="res://player/crafting/craft_slot/crafting_slot.gd" id="1_fb0ot"]
+[ext_resource type="Texture2D" uid="uid://bypni0kxkeytl" path="res://asset/wood slot.png" id="2_0qouk"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s0u23"]
+texture = ExtResource("2_0qouk")
 
 [node name="CraftingSlot" type="PanelContainer" unique_id=1358679075]
 custom_minimum_size = Vector2(40, 40)
@@ -15,6 +19,7 @@ script = ExtResource("1_fb0ot")
 
 [node name="Panel" type="Panel" parent="." unique_id=1970931035]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_s0u23")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2017811313]
 layout_mode = 2

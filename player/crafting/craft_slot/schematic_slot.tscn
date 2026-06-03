@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://s8fin6lkgqo0" path="res://player/crafting/crafting_ui/schematic_slot.gd" id="1_ui80m"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h4wco"]
+
 [node name="schematic_slot" type="PanelContainer" unique_id=1989352445]
 custom_minimum_size = Vector2(300, 50)
 anchors_preset = 15
@@ -16,6 +18,7 @@ script = ExtResource("1_ui80m")
 [node name="Panel" type="Panel" parent="." unique_id=621017934]
 layout_mode = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_h4wco")
 
 [node name="Label" type="Label" parent="Panel" unique_id=1745849422]
 layout_mode = 0
