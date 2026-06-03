@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://barlcrmv7ae6m"]
+
+[ext_resource type="Script" uid="uid://btmammr5503ga" path="res://main_system/building/slot/tool_slot.gd" id="1_jg10m"]
+
+[node name="tool_slot" type="PanelContainer" unique_id=1093269402]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_jg10m")
+
+[node name="Panel" type="Panel" parent="." unique_id=1395707990]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=953100918]
+layout_mode = 2
+expand_mode = 1

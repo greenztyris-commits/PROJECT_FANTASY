@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ba6ccbie20jse"]
+
+[ext_resource type="Script" uid="uid://350tnucxmbp6" path="res://main_system/building/slot/building_recipe.gd" id="1_jm4gt"]
+[ext_resource type="PackedScene" uid="uid://barlcrmv7ae6m" path="res://main_system/building/slot/tool_slot.tscn" id="1_s2ech"]
+
+[node name="Control" type="Control" unique_id=1771553350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -852.0
+offset_bottom = -598.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jm4gt")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1639833400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=2028717908]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/Panel" unique_id=763217522]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="tool_slot" parent="PanelContainer/Panel/HBoxContainer" unique_id=1093269402 instance=ExtResource("1_s2ech")]
+layout_mode = 2
+
+[node name="tool_slot2" parent="PanelContainer/Panel/HBoxContainer" unique_id=1942344420 instance=ExtResource("1_s2ech")]
+layout_mode = 2
+
+[node name="tool_slot3" parent="PanelContainer/Panel/HBoxContainer" unique_id=374402168 instance=ExtResource("1_s2ech")]
+layout_mode = 2
+
+[node name="tool_slot4" parent="PanelContainer/Panel/HBoxContainer" unique_id=1836530114 instance=ExtResource("1_s2ech")]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="PanelContainer/Panel/HBoxContainer" unique_id=1878068036]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "build"

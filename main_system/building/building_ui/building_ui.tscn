@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cqsjgqsal3eyp"]
+
+[ext_resource type="Script" uid="uid://delshy5agjdvi" path="res://main_system/building/building_ui/building_ui.gd" id="1_jt7q6"]
+[ext_resource type="PackedScene" uid="uid://ba6ccbie20jse" path="res://main_system/building/slot/building_recipe.tscn" id="2_138u8"]
+
+[node name="BuildingUi" type="Control" unique_id=681904102]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_jt7q6")
+
+[node name="Panel" type="Panel" parent="." unique_id=1951093323]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -368.0
+offset_bottom = 406.0
+grow_horizontal = 0
+
+[node name="selection_panel" type="Panel" parent="Panel" unique_id=904282706]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -202.0
+offset_bottom = 200.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/selection_panel" unique_id=416998729]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hamer" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=483327867]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="hamer2" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=498360141]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="hamer3" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1510010836]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="hamer4" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1405929134]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="building_panel" type="Panel" parent="Panel" unique_id=535859455]
+layout_mode = 0
+offset_right = 297.0
+offset_bottom = 277.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/building_panel" unique_id=74805918]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/building_panel/PanelContainer" unique_id=1794503415]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/building_panel/PanelContainer/ScrollContainer" unique_id=1131050791]
+layout_mode = 2
+
+[node name="tool_requirement" type="Panel" parent="Panel" unique_id=251754440]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 295.0
+offset_right = 295.0
+offset_bottom = 345.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/tool_requirement" unique_id=43056103]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hamer" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=1110159058]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="saw" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=809885389]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="shovel" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=2106232221]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="axe" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=202726685]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="resources_requirement" type="Panel" parent="Panel" unique_id=444006394]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 353.0
+offset_right = 297.0
+offset_bottom = 403.0
+
+[node name="Control" parent="Panel/resources_requirement" unique_id=1771553350 instance=ExtResource("2_138u8")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = -3.0
+offset_bottom = 52.0
+grow_horizontal = 1
+grow_vertical = 1

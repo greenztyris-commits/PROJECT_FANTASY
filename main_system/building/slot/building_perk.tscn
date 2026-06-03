@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cwmxykg3h8dse"]
+
+[ext_resource type="Script" uid="uid://ythydmpt4i48" path="res://main_system/building/slot/building_perk.gd" id="1_5b7mn"]
+
+[node name="BuildingPerk" type="PanelContainer" unique_id=1192242380]
+offset_right = 290.0
+offset_bottom = 50.0
+script = ExtResource("1_5b7mn")
+
+[node name="Panel" type="Panel" parent="." unique_id=882263284]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=396002520]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 13.0
+offset_right = 65.0
+offset_bottom = 36.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=936204593]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 4.0
+offset_right = 167.0
+offset_bottom = 44.0
+expand_mode = 1

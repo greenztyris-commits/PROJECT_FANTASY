@@ -30,7 +30,6 @@ func mass_spawn():
 func add_recipe(resource_name: String):
 	if v_box_container == null: return
 	
-	# Prevent duplication if the schematic UI slot is already drawn on screen
 	for existing_perk in get_tree().get_nodes_in_group("active_perks"):
 		if existing_perk.get_meta("crafting_id") == resource_name:
 			return 
@@ -73,7 +72,7 @@ func filter_crafting_menu(category: String) -> void:
 		else:
 			child.show()
 
-# Resets everything back to the normal base look (white/unhighlighted)
+
 func cancel_glow_up():
 	all.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	armory.modulate = Color(1.0, 1.0, 1.0, 1.0)

@@ -15,3 +15,5 @@ texture = ExtResource("1_w7xrl")
 
 [node name="Enemy" parent="." unique_id=73368989 instance=ExtResource("3_6tbvo")]
 position = Vector2(145, -206)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1622769886]
