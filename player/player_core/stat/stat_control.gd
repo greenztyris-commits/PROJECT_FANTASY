@@ -16,6 +16,7 @@ extends Control
 @onready var inv: Control = $"../inv"
 @onready var crafting_ui: Control = $"../CraftingUi"
 @onready var skill_ui: CanvasLayer = $"../SkillUi"
+@onready var building_ui: Control = $"../BuildingUi"
 
 #stat add
 var stamina_rate : float = 30.0
@@ -25,6 +26,7 @@ var thirst_rate : float = 3.0
 var sanity_rate : float = 1.0
 var sleepness_rate: float = 3.0
 func _ready() -> void:
+	building_ui.visible = false
 	skill_ui.visible = false
 	crafting_ui.visible = false
 	inv.visible = false
@@ -95,10 +97,19 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inv"):
 		crafting_ui.visible = true
 		inv.visible = true
+		skill_ui.visible = false
+		building_ui.visible= false
 	if event.is_action_pressed("skill"):
 		skill_ui.visible = true
 		inv.visible = false
 		crafting_ui.visible = false
+		building_ui.visible= false
+	if event.is_action("building"):
+		building_ui.visible= true
+		skill_ui.visible = false
+		inv.visible = false
+		crafting_ui.visible = false
+		SignalBoot.request_ui_check.emit()
 
 
 

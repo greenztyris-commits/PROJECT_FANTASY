@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://delshy5agjdvi" path="res://main_system/building/building_ui/building_ui.gd" id="1_jt7q6"]
 [ext_resource type="PackedScene" uid="uid://ba6ccbie20jse" path="res://main_system/building/slot/building_recipe.tscn" id="2_138u8"]
+[ext_resource type="Texture2D" uid="uid://dg3qjy853mgyk" path="res://asset/tool_building_test.png" id="2_tdddr"]
+[ext_resource type="Script" uid="uid://c3sug42dkagc7" path="res://main_system/building/building_ui/tool_require.gd" id="2_yapbp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yapbp"]
+font_size = 22
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hqbp"]
+atlas = ExtResource("2_tdddr")
+region = Rect2(127.67081, 0, 64.32919, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5otna"]
+atlas = ExtResource("2_tdddr")
+region = Rect2(67.43762, 0, 64.575806, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6e6is"]
+atlas = ExtResource("2_tdddr")
+region = Rect2(0, 0, 64.95395, 64)
 
 [node name="BuildingUi" type="Control" unique_id=681904102]
 custom_minimum_size = Vector2(1152, 648)
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("1_jt7q6")
 
 [node name="Panel" type="Panel" parent="." unique_id=1951093323]
@@ -36,21 +54,39 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="hamer" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=483327867]
+[node name="all" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=483327867]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+expand_mode = 1
 
-[node name="hamer2" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=498360141]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
+[node name="Label" type="Label" parent="Panel/selection_panel/VBoxContainer/all" unique_id=301129876]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 11.0
+offset_right = 47.0
+offset_bottom = 42.0
+text = "all"
+label_settings = SubResource("LabelSettings_yapbp")
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="hamer3" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1510010836]
+[node name="house" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=498360141]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+texture = SubResource("AtlasTexture_6hqbp")
+expand_mode = 1
 
-[node name="hamer4" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1405929134]
+[node name="furniture" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1510010836]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
+texture = SubResource("AtlasTexture_5otna")
+expand_mode = 1
+
+[node name="work_shop" type="TextureRect" parent="Panel/selection_panel/VBoxContainer" unique_id=1405929134]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_6e6is")
+expand_mode = 1
 
 [node name="building_panel" type="Panel" parent="Panel" unique_id=535859455]
 layout_mode = 0
@@ -71,35 +107,6 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel/building_panel/PanelContainer/ScrollContainer" unique_id=1131050791]
 layout_mode = 2
 
-[node name="tool_requirement" type="Panel" parent="Panel" unique_id=251754440]
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 0
-offset_left = 80.0
-offset_top = 295.0
-offset_right = 295.0
-offset_bottom = 345.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/tool_requirement" unique_id=43056103]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="hamer" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=1110159058]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="saw" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=809885389]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="shovel" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=2106232221]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
-[node name="axe" type="TextureRect" parent="Panel/tool_requirement/HBoxContainer" unique_id=202726685]
-custom_minimum_size = Vector2(50, 50)
-layout_mode = 2
-
 [node name="resources_requirement" type="Panel" parent="Panel" unique_id=444006394]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 0
@@ -108,14 +115,64 @@ offset_top = 353.0
 offset_right = 297.0
 offset_bottom = 403.0
 
-[node name="Control" parent="Panel/resources_requirement" unique_id=1771553350 instance=ExtResource("2_138u8")]
+[node name="tool_require" type="VBoxContainer" parent="Panel/resources_requirement" unique_id=802623391]
 layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = -3.0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_yapbp")
+
+[node name="Control" parent="Panel/resources_requirement/tool_require" unique_id=1771553350 instance=ExtResource("2_138u8")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel" unique_id=1269287611]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 285.0
+offset_right = 45.0
+offset_bottom = 308.0
+text = "wood:"
+
+[node name="wood" type="Label" parent="Panel/Label" unique_id=598012133]
+layout_mode = 0
+offset_left = 55.0
 offset_top = 2.0
-offset_right = -3.0
-offset_bottom = 52.0
-grow_horizontal = 1
-grow_vertical = 1
+offset_right = 95.0
+offset_bottom = 25.0
+text = "0"
+
+[node name="Label2" type="Label" parent="Panel" unique_id=1467240198]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 287.0
+offset_right = 137.0
+offset_bottom = 310.0
+text = "stone:"
+
+[node name="stone" type="Label" parent="Panel/Label2" unique_id=1019481588]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 2.0
+offset_right = 95.0
+offset_bottom = 25.0
+text = "0"
+
+[node name="Label3" type="Label" parent="Panel" unique_id=1503384778]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 287.0
+offset_right = 231.0
+offset_bottom = 310.0
+text = "scrap:"
+
+[node name="scrap" type="Label" parent="Panel/Label3" unique_id=44434584]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 2.0
+offset_right = 95.0
+offset_bottom = 25.0
+text = "0"
+
+[connection signal="gui_input" from="Panel/selection_panel/VBoxContainer/all" to="." method="_on_all_gui_input"]
+[connection signal="gui_input" from="Panel/selection_panel/VBoxContainer/house" to="." method="_on_house_gui_input"]
+[connection signal="gui_input" from="Panel/selection_panel/VBoxContainer/furniture" to="." method="_on_furniture_gui_input"]
+[connection signal="gui_input" from="Panel/selection_panel/VBoxContainer/work_shop" to="." method="_on_work_shop_gui_input"]

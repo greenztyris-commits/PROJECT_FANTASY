@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b1rjopyf344us"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_t5i72"]
+[ext_resource type="Texture2D" uid="uid://dg3qjy853mgyk" path="res://asset/tool_building_test.png" id="2_is5wq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o14pf"]
+atlas = ExtResource("2_is5wq")
+region = Rect2(0, 0, 64.95395, 64)
+
+[resource]
+script = ExtResource("1_t5i72")
+item_name = "hamer"
+texture = SubResource("AtlasTexture_o14pf")
+target_equip_slot = 5
+ItemType = 2
+ATK = 160.0
+BLUNT = 200.0
+SLASH = 130.0
+craft_time = 10.0
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

@@ -2,13 +2,18 @@
 
 [ext_resource type="Script" uid="uid://ythydmpt4i48" path="res://main_system/building/slot/building_perk.gd" id="1_5b7mn"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5b7mn"]
+
 [node name="BuildingPerk" type="PanelContainer" unique_id=1192242380]
+custom_minimum_size = Vector2(290, 50)
 offset_right = 290.0
 offset_bottom = 50.0
 script = ExtResource("1_5b7mn")
 
 [node name="Panel" type="Panel" parent="." unique_id=882263284]
 layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5b7mn")
 
 [node name="Label" type="Label" parent="Panel" unique_id=396002520]
 layout_mode = 0
@@ -24,3 +29,6 @@ offset_top = 4.0
 offset_right = 167.0
 offset_bottom = 44.0
 expand_mode = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

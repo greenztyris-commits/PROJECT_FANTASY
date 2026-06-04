@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dqj4k428yladl"]
+
+[ext_resource type="PackedScene" uid="uid://biwwosrtfgydd" path="res://main_system/building/building_res/born_fire.tscn" id="1_qalfn"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="2_ii3wg"]
+[ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/born_fire_test1.png" id="3_qubbq"]
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="4_qubbq"]
+[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="5_8q0hu"]
+[ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="6_1wl84"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8q0hu"]
+atlas = ExtResource("3_qubbq")
+region = Rect2(0, 0, 64.15929, 64)
+
+[resource]
+script = ExtResource("2_ii3wg")
+name = "born fire"
+scene_to_place = ExtResource("1_qalfn")
+texture = SubResource("AtlasTexture_8q0hu")
+required_tools = Array[ExtResource("4_qubbq")]([ExtResource("5_8q0hu"), ExtResource("6_1wl84")])
+building_type = 1
+stone = 10
+wood = 10
+scrap = 20
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"

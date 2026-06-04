@@ -17,7 +17,9 @@ script = ExtResource("2_1qagf")
 texture = ExtResource("2_uqcva")
 hframes = 6
 
-[node name="ProgressBar" type="ProgressBar" parent="BornFire" unique_id=896160847]
+[node name="maintainer" type="Timer" parent="." unique_id=1354937896]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=896160847]
 offset_left = 22.0
 offset_top = -12.0
 offset_right = 29.0
@@ -25,9 +27,9 @@ offset_bottom = 27.0
 theme_override_font_sizes/font_size = 6
 fill_mode = 3
 
-[node name="maintainer" type="Timer" parent="." unique_id=1354937896]
-
 [node name="Area2D" type="Area2D" parent="." unique_id=218575752]
+collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=717328526]
 shape = SubResource("CircleShape2D_1qagf")

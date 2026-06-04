@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://de42ngfu6k0n0"]
+
+[ext_resource type="PackedScene" uid="uid://dkcscgyo124d8" path="res://main_system/building/building_res/test_2.tscn" id="1_rnw18"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="1_vqgb5"]
+[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="2_7bt71"]
+[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/wood_panal_2.png" id="2_rnw18"]
+[ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="3_djg14"]
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="3_grngu"]
+
+[resource]
+script = ExtResource("1_vqgb5")
+name = "Structure2"
+scene_to_place = ExtResource("1_rnw18")
+texture = ExtResource("2_rnw18")
+required_tools = Array[ExtResource("3_grngu")]([ExtResource("2_7bt71"), ExtResource("3_djg14")])
+building_type = 2
+stone = 30
+wood = 30
+scrap = 20
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"

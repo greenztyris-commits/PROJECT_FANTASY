@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d15aols2xdjvw" path="res://player/inv/inv_ui/inventory/inv.tscn" id="4_d1g2f"]
 [ext_resource type="PackedScene" uid="uid://7yrwbadjgh77" path="res://player/crafting/crafting_ui/crafting_ui.tscn" id="5_2wycu"]
 [ext_resource type="PackedScene" uid="uid://b036ywjscjr7g" path="res://player/skill/skill_ui/skill_ui.tscn" id="6_5a5ce"]
+[ext_resource type="PackedScene" uid="uid://cqsjgqsal3eyp" path="res://main_system/building/building_ui/building_ui.tscn" id="7_vwrq7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
@@ -159,5 +160,7 @@ position = Vector2(1, 434)
 [node name="CraftingUi" parent="." unique_id=1248701414 instance=ExtResource("5_2wycu")]
 
 [node name="SkillUi" parent="." unique_id=1749112941 instance=ExtResource("6_5a5ce")]
+
+[node name="BuildingUi" parent="." unique_id=681904102 instance=ExtResource("7_vwrq7")]
 
 [connection signal="gui_input" from="Control" to="Control" method="_on_gui_input"]

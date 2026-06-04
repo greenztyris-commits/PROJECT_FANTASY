@@ -1,12 +1,12 @@
 extends Control
-
+class_name resmanager
 signal resource_changed(type: String, amount: float)
 signal resource_added(type: String, amount_gained: float)
 var stats = {
 	#player_attribute
-	"wood": 0.0,
-	"stone":0.0,
-	"scrap":0.0,
+	"wood": 100,
+	"stone":100,
+	"scrap":100,
 	
 	}
 

@@ -114,8 +114,6 @@ func start_crafting() -> void:
 	is_crafting = true
 	craft.disabled = true 
 	
-	# 🛠️ SAFE RUNTIME FALLBACK CHECK:
-	# Checks item data for 'craft_time'. If missing, defaults cleanly to 2.0s without crashing!
 	var craft_duration: float = 2.0
 	if item and "craft_time" in item:
 		craft_duration = item.craft_time

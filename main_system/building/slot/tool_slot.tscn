@@ -10,6 +10,7 @@ script = ExtResource("1_jg10m")
 
 [node name="Panel" type="Panel" parent="." unique_id=1395707990]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=953100918]
 layout_mode = 2
