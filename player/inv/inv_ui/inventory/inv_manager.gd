@@ -23,10 +23,7 @@ func _ready() -> void:
 	SignalBoot.equip_stat_removed.connect(_on_equip_removed)
 	
 	# UI element action bindings
-	eat.pressed.connect(_on_eat_pressed)
-	wear.pressed.connect(_on_wear_pressed)
-	inspect.pressed.connect(_on_inspect_pressed)
-	drop.pressed.connect(_on_drop_pressed)
+	
 
 func _on_any_item_selected(slot_node: Node) -> void:
 	if slot_node == null or slot_node.perk == null:

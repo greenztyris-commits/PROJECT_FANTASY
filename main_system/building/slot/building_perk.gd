@@ -1,6 +1,6 @@
 extends PanelContainer
 
-@onready var texture_rect: TextureRect = $TextureRect
+@onready var texture: TextureRect = $TextureRect
 @onready var highlight_panel: Panel = $Panel
 
 @export var perk: BuildingData = null
@@ -25,7 +25,7 @@ func visual_perk(new_perk: BuildingData) -> void:
 	
 
 	var name_label = get_node_or_null("Panel/Label") if has_node("Panel/Label") else get_node_or_null("Label")
-	var tex_rect = get_node_or_null("Panel/TextureRect") if has_node("Panel/TextureRect") else texture_rect
+	var tex_rect = get_node_or_null("Panel/TextureRect") if has_node("Panel/TextureRect") else texture
 	
 	if name_label and perk.name != "":
 		name_label.text = perk.name

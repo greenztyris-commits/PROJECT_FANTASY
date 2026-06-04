@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FarmingData" format=3 uid="uid://wd3wljhrkggp"]
+
+[ext_resource type="Texture2D" uid="uid://cc1klkndyl52o" path="res://asset/farming_asset/carrot/farming_carrot1.png" id="1_nm3u0"]
+[ext_resource type="Texture2D" uid="uid://dxjo3i8bkfld8" path="res://asset/farming_asset/carrot/farming_carrot2.png" id="2_yrf4u"]
+[ext_resource type="Texture2D" uid="uid://ccogoq08hcuve" path="res://asset/farming_asset/carrot/farming_carrot3.png" id="3_odd3g"]
+[ext_resource type="Script" uid="uid://dn4ltoup0yxd" path="res://main_system/farming/crop_data/farming_data.gd" id="4_lptxg"]
+
+[resource]
+script = ExtResource("4_lptxg")
+crop_name = "carrot"
+growth_textures = Array[Texture2D]([ExtResource("1_nm3u0"), ExtResource("2_yrf4u"), ExtResource("3_odd3g")])
+reward_item_name = "carrot"
+min_reward_amount = 8
+max_reward_amount = 12
+metadata/_custom_type_script = "uid://dn4ltoup0yxd"

@@ -139,4 +139,5 @@ func _on_gui_input(event: InputEvent) -> void:
 		inv.visible = false
 		crafting_ui.visible = false
 		skill_ui.visible = false
+		building_ui.visible= false
 	pass # Replace with function body.

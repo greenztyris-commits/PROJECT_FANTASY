@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://0eb6yce61moe"]
+
+[ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_cui5x"]
+[ext_resource type="Script" uid="uid://bt58dyivp3btn" path="res://main_system/building/building_res/building/building_scene/farming_plot.gd" id="2_ll0k7"]
+[ext_resource type="Texture2D" uid="uid://xao1afpb44xm" path="res://asset/farm_pot.png" id="3_kppah"]
+[ext_resource type="PackedScene" uid="uid://drim3fl6ksl82" path="res://main_system/farming/farming_ui/farming_ui.tscn" id="4_ll0k7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k02ib"]
+size = Vector2(126, 197)
+
+[node name="Node2D" type="Node2D" unique_id=1201993045]
+script = ExtResource("1_cui5x")
+
+[node name="FarmingPlot" type="Node2D" parent="." unique_id=858003569]
+script = ExtResource("2_ll0k7")
+
+[node name="plot_of_land" type="Sprite2D" parent="FarmingPlot" unique_id=2142571159]
+texture = ExtResource("3_kppah")
+hframes = 2
+
+[node name="plant" type="Sprite2D" parent="FarmingPlot" unique_id=143238477]
+
+[node name="FarmingUi" parent="FarmingPlot" unique_id=1102721238 instance=ExtResource("4_ll0k7")]
+
+[node name="maintainer" type="Timer" parent="." unique_id=908589468]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1033429314]
+offset_left = 65.0
+offset_top = 1.0
+offset_right = 72.0
+offset_bottom = 40.0
+theme_override_font_sizes/font_size = 6
+fill_mode = 3
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1561955075]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=714351617]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_k02ib")
+
+[connection signal="input_event" from="Area2D" to="FarmingPlot" method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="Area2D" to="FarmingPlot" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="FarmingPlot" method="_on_area_2d_mouse_exited"]

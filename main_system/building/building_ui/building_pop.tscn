@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3ficcv24u0ta"]
 
-[ext_resource type="Script" uid="uid://cie4n3fhe1x54" path="res://building_pop.gd" id="1_dsl8s"]
+[ext_resource type="Script" uid="uid://cie4n3fhe1x54" path="res://main_system/building/slot/building_pop.gd" id="1_dsl8s"]
 
 [node name="building_pop" type="Control" unique_id=1238553596]
 layout_mode = 3

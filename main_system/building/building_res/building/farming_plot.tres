@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://osgln8td1hkl"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_ulkib"]
+[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="2_qn0qb"]
+[ext_resource type="PackedScene" uid="uid://0eb6yce61moe" path="res://main_system/building/building_res/building/building_scene/farming_plot.tscn" id="3_0qcr7"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="4_n2tyx"]
+[ext_resource type="Texture2D" uid="uid://xao1afpb44xm" path="res://asset/farm_pot.png" id="5_vjgxh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvjnn"]
+atlas = ExtResource("5_vjgxh")
+region = Rect2(0, 0, 128.66324, 200)
+
+[resource]
+script = ExtResource("4_n2tyx")
+name = "farming plot"
+scene_to_place = ExtResource("3_0qcr7")
+texture = SubResource("AtlasTexture_cvjnn")
+required_tools = Array[ExtResource("1_ulkib")]([ExtResource("2_qn0qb")])
+building_type = 1
+stone = 40
+wood = 30
+scrap = 10
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"

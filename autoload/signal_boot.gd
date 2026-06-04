@@ -1,30 +1,47 @@
 extends Node
+@warning_ignore("unused_signal")
 signal on_run 
+@warning_ignore("unused_signal")
 signal hour_pass
 #item signal
+@warning_ignore("unused_signal")
 signal item_removed(item_node: Node, source_inventory_data: InventoryData)
+@warning_ignore("unused_signal")
 signal add_recipe_by_name(item_names: Array)
+@warning_ignore("unused_signal")
 signal add_items_by_name(item_names: Array)
+@warning_ignore("unused_signal")
 signal remove_item(item_node: Node)
+@warning_ignore("unused_signal")
 signal building(items_name: Array)
 #item type signal
+@warning_ignore("unused_signal")
 signal interactable(value : bool)
 #item node signal
+@warning_ignore("unused_signal")
 signal able_to_press(item: ItemData)
 
 	# Global trigger for full UI force updates
 #armor stst
+@warning_ignore("unused_signal")
 signal equip_stat_applied(item_data: ItemData)
+@warning_ignore("unused_signal")
 signal equip_stat_removed(item_data: ItemData)
+@warning_ignore("unused_signal")
 signal item_selected_in_slot(slot_node: Node)
+@warning_ignore("unused_signal")
 signal equip_item_from_slot(slot_node: Node)
 # crafting signal
+@warning_ignore("unused_signal")
 signal item_change
+@warning_ignore("unused_signal")
 signal request_ui_check
 #add recipe
+@warning_ignore("unused_signal")
 signal _add_recipe
 
 signal recipe_unlocked(recipe_id: String)
+@warning_ignore("unused_signal")
 signal building_selected(data: BuildingData)
 var master_unlocked_recipes: Array[String] = [] 
 

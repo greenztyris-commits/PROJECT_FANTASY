@@ -11,7 +11,7 @@ var is_constructed: bool = false
 @onready var build_timer: Timer = $maintainer
 @onready var progress_bar: ProgressBar = $ProgressBar
 var toggle : bool = false
-signal on_fininsh(cons: bool)
+signal on_fininsh
 
 func _ready():
 	if is_preview:
@@ -24,7 +24,7 @@ func _ready():
 
 func _input(event):
 
-	if is_preview and event.is_action_pressed("left_mouse"): 
+	if is_preview and event.is_action_pressed("moues_left"): 
 		if can_place():
 			start_construction()
 
@@ -55,7 +55,7 @@ func _on_build_finished():
 	progress_bar.hide()
 	modulate = Color(1, 1, 1, 1.0)
 	set_process(false) 
-	on_fininsh.emit(true)
+	on_fininsh.emit()
 	
 
 

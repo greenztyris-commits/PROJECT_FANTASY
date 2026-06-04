@@ -7,7 +7,7 @@ var stats = {
 	"wood": 100,
 	"stone":100,
 	"scrap":100,
-	
+	"carrot_seed":10
 	}
 
 

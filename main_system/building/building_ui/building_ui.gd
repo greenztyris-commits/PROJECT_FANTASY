@@ -21,8 +21,9 @@ func _ready() -> void:
 	# Link selection brokers
 	SignalBoot.building_selected.connect(building_cost_display)
 	_clear_cost_display()
-	add_recipe("born_fire_")
+	add_recipe("bonfire")
 	add_recipe("test2")
+	add_recipe("farming_plot")
 
 func building_cost_display(data: BuildingData):
 	if data == null:
