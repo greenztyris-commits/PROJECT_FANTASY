@@ -1,3 +1,4 @@
+res://autoload/
 res://player/inv/inv_ui/item/
 res://
 res://main_system/building/building_res/
@@ -5,7 +6,6 @@ res://player/inv/inv_ui/
 res://main_system/building/building_res/building/
 res://main_system/building/building_data/
 res://main_system/building/building_ui/
-C:/Users/user/OneDrive/Documents/project-fantasy/
 res://main_system/building/slot/
 res://player/skill/skill_ui/
 res://player/skill/skill_data/
@@ -19,5 +19,4 @@ res://player/crafting/crafting_ui/
 res://main_system/
 res://player/inv/inv_ui/inventory/
 res://debug/
-res://autoload/
 res://player/player_core/

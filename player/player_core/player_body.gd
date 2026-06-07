@@ -1,32 +1,34 @@
 extends CharacterBody2D
-
+@export_category('physics')
 @export var forward_speed: float = 150.0
 @export var strafe_speed: float = 90.0
 @export var backward_speed: float = 75.0
 @export var acceleration: float = 15.0
 @export var friction: float = 20.0
 
+@export_category('Body')
 @export var torso_rotation_speed: float = 10.0
 @export var legs_rotation_speed: float = 12.0
+
+@export_category("Damage")
+@export var base_damage: int = 5
+@export var weapon_orbit_distance: float = 20
+@export var base_weapon_angle_offset: float = deg_to_rad(0) 
+@export var weapon_texture_rotation_fix: float = deg_to_rad(0)
+@export var flip_deadzone: float = 4.0 
+
 @onready var torso_sprite: Sprite2D = $torso
 @onready var legs_sprite: Sprite2D = $leg
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-
 @onready var weapon_hand: Sprite2D = $weapon_holder
 
-var stamina_spend : float = 50.0
-@export var base_damage: int = 5
 var weapon_damage: int = 0
 var is_attacking: bool = false
 var attack_cooldown: float = 0.35
 var cooldown_timer: float = 0.0
+var stamina_spend : float = 50.0
 
-@export var weapon_orbit_distance: float = 20
 
-@export var base_weapon_angle_offset: float = deg_to_rad(0) 
-@export var weapon_texture_rotation_fix: float = deg_to_rad(0)
-
-@export var flip_deadzone: float = 4.0 
 var is_facing_right: bool = true
 
 

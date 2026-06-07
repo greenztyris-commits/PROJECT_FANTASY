@@ -4,4 +4,6 @@
 [ext_resource type="Script" uid="uid://d3k57k6vof7h7" path="res://player/inv/inv_ui/slot/passive_slot.gd" id="2_f6e4q"]
 
 [node name="passive_slot" unique_id=1949889741 instance=ExtResource("1_68k2y")]
+offset_right = 56.0
+offset_bottom = 57.0
 script = ExtResource("2_f6e4q")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dqdjrk2cntfja"]
+
+[ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="1_hkjp1"]
+[ext_resource type="Script" uid="uid://bmkrlrsgxj1ai" path="res://main_game/who are you.gd" id="1_pr7xk"]
+
+[node name="IntroLevel" type="Node2D" unique_id=718100755]
+script = ExtResource("1_pr7xk")
+
+[node name="Story" type="Label" parent="." unique_id=1518121212]
+offset_left = 203.0
+offset_top = 157.0
+offset_right = 1011.0
+offset_bottom = 293.0
+theme_override_fonts/font = ExtResource("1_hkjp1")
+theme_override_font_sizes/font_size = 50
+text = "WHo are you?
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Input" type="LineEdit" parent="." unique_id=406849533]
+offset_left = 476.0
+offset_top = 237.0
+offset_right = 743.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("1_hkjp1")
+theme_override_font_sizes/font_size = 30
+placeholder_text = "Name"
+alignment = 1
