@@ -1,4 +1,4 @@
-C:/Users/user/OneDrive/Documents/project-fantasy/
+res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
 res://main_system/building/slot/
 res://player/skill/skill_ui/
@@ -13,7 +13,6 @@ res://
 res://main_system/building/building_res/
 res://main_system/chest/chest_scene/
 res://main_system/building/building_res/building/
-res://asset/sprite_sheet/tilemap/
 res://enemy/component/
 res://player/inv/inv_ui/item/
 res://

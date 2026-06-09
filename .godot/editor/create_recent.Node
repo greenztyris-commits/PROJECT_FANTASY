@@ -1,3 +1,7 @@
+PointLight2D
+LightOccluder2D
+TileMapLayer
+Node2D
 Control
 Button
 Label
@@ -6,10 +10,5 @@ CanvasLayer
 CollisionShape2D
 Area2D
 Sprite2D
-Node2D
 GridContainer
 StaticBody2D
-PanelContainer
-TileMapLayer
-TileMap
-Node
