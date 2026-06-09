@@ -29,7 +29,7 @@ func _ready():
 
 func _input(event):
 	if is_preview:
-		if event.is_action_pressed("moues_left"): 
+		if event.is_action_pressed("mouse_left"): 
 			if can_place():
 				start_construction()
 		

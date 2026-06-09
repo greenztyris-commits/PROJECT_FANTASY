@@ -15,7 +15,7 @@ func set_draw_mode(active: bool):
 
 
 func _input(event):
-	if event.is_action_pressed("moues_left") and current_preview and is_placing:
+	if event.is_action_pressed("mouse_left") and current_preview and is_placing:
 		if current_preview.has_method("can_place") and current_preview.can_place():
 			place_building()
 		elif not current_preview.has_method("can_place"):

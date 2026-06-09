@@ -27,6 +27,7 @@ signal open_chest(chest_node: Node2D)
 @warning_ignore("unused_signal")
 signal close_chest
 #on player_dies
+@warning_ignore("unused_signal")
 signal player_dies
 	# Global trigger for full UI force updates
 #armor stst

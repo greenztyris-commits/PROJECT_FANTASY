@@ -20,34 +20,23 @@ config/icon="res://icon.svg"
 StatManager="*uid://dxcjx2xl2rfeb"
 SignalBoot="*uid://36vfknlsrcq0"
 CraftingPop="*uid://d2n7waucky4a8"
-SkillManager="*uid://c2x6e6jdk7tjs"
-SkillPop="*uid://dfo687shh7d50"
-BuildingPop="*uid://b3ficcv24u0ta"
-BuildingManager="*uid://dndeypqgk1g0f"
-<<<<<<< HEAD
-ResManager="*uid://cvlee2w5fngpd"
 ReManager="*uid://cbedmefa1hsdp"
-=======
-Data="*uid://dnp650iiv7lvf"
->>>>>>> dd626c79fcbe9ca29ebfc24389b0616895f770fd
+BuildingManager="*uid://dndeypqgk1g0f"
+ResManager="*uid://cvlee2w5fngpd"
+SkillManager="*uid://c2x6e6jdk7tjs"
+SkillPop="*uid://d2ghsqvyb3uiq"
+BuildingPop="*uid://b3ficcv24u0ta"
 
 [display]
 
 window/stretch/mode="viewport"
 
-[file_customization]
-
-folder_colors={
-"res://enemy/component/": "red"
-}
-
 [global_group]
 
 inventory_slots=""
-player=""
-enemy=""
 player_ui=""
 player_inventory=""
+player=""
 
 [input]
 
@@ -106,24 +95,24 @@ skill={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"location":0,"echo":false,"script":null)
 ]
 }
-mouse_right={
-"deadzone": 0.2,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(469, 16),"global_position":Vector2(478, 64),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
-]
-}
-moues_left={
-"deadzone": 0.2,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(322, 23),"global_position":Vector2(331, 71),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
-]
-}
 building={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":74,"key_label":0,"unicode":106,"location":0,"echo":false,"script":null)
 ]
 }
+mouse_left={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(206, 14),"global_position":Vector2(215, 62),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+mouse_right={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(251, 18),"global_position":Vector2(260, 66),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
 rotate={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":114,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":113,"location":0,"echo":false,"script":null)
 ]
 }
 

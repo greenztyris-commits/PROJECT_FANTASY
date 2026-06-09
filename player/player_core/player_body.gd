@@ -23,17 +23,16 @@ extends CharacterBody2D
 @onready var weapon_hand: Sprite2D = $weapon_holder
 var ground_item_scene = preload("res://player/inv/world_item.tscn") 
 
-<<<<<<< HEAD
+
 var is_exhausted: bool = false
 var stamina_spend : float = 80.0
-@export var base_damage: int = 5
-=======
->>>>>>> dd626c79fcbe9ca29ebfc24389b0616895f770fd
+
+
 var weapon_damage: int = 0
 var is_attacking: bool = false
 var attack_cooldown: float = 0.35
 var cooldown_timer: float = 0.0
-var stamina_spend : float = 50.0
+
 
 
 var is_facing_right: bool = true
@@ -168,20 +167,18 @@ func on_recieve_damage() -> void:
 func stamina_check():
 	var current_stamina = StatManager.get_amount("stamina")
 	
-	# 1. If stamina drops to 0 or below, trigger exhaustion lock
 	if current_stamina <= 0:
 		is_exhausted = true
 		stam_status = false
 		
-	# 2. If the player is exhausted, they MUST wait until it hits 100 to break the lock
+	
 	elif is_exhausted:
 		if current_stamina >= 100:
 			is_exhausted = false
 			stam_status = true
 		else:
-			stam_status = false # Still recovering...
+			stam_status = false 
 			
-	# 3. Normal state (Not exhausted, plenty of stamina)
 	else:
 		stam_status = true
 	
@@ -241,42 +238,49 @@ func get_contextual_speed(input_dir: Vector2) -> float:
 func _on_player_died() -> void:
 	print("💀 Death sequence initiated...")
 	
-	if not ground_item_scene:
-		push_error("❌ CRITICAL: ground_item_scene is NULL! Check your preload path at the top of the player script!")
+	# Look directly inside the player node tree (NOT the global tree)
+	var player_inv_node: Node = null
 	
-	var player_inv_node = get_node_or_null("Inventory")
-	
+	# node attached to your player character body scene!
+	if has_node("PlayerInventory"):
+		player_inv_node = get_node("PlayerInventory")
+	elif has_node("Inventory"):
+		var test_node = get_node("Inventory")
+		# Safety check: Ensure this node doesn't belong to the StorageBoxUI
+		if not test_node.get_parent() is Panel or not test_node.is_in_group("storage_box_ui_layer"):
+			player_inv_node = test_node
+			
+	if player_inv_node == null:
+		for child in get_children():
+			if "current_inventory_data" in child and not child.get_parent().name.contains("Storage"):
+				player_inv_node = child
+				break
+
 	if player_inv_node and player_inv_node.current_inventory_data:
 		var backpack_data = player_inv_node.current_inventory_data
-		print("🎒 Found player inventory data. Total slots to check: ", backpack_data.items.size())
+		print("🎒 Verified Player Inventory Found! Dropping backpack items: ", backpack_data.items.size())
 		
 		for i in range(backpack_data.items.size()):
 			var current_item = backpack_data.items[i]
 			
 			if current_item != null:
-				var item_name = current_item.resource_path.get_file().get_basename()
-				print("📦 Attempting to drop item: ", item_name)
+				print("📦 Dropping item out of player slot index: ", i)
 				
 				if ground_item_scene:
 					var drop = ground_item_scene.instantiate()
-					
 					drop.global_position = global_position
 					
 					if "item_data" in drop:
 						drop.item_data = current_item
-						print("✅ Successfully assigned item_data to drop scene.")
-					else:
-						push_error("⚠️ Drop scene does not have an 'item_data' variable! It won't know what texture to display.")
-					
+						
 					get_tree().current_scene.add_child(drop)
-					print("🌍 Drop scene added to current world scene at position: ", drop.global_position)
 				
 				backpack_data.items[i] = null
-		
+				
 		if player_inv_node.has_method("populate_grid"):
 			player_inv_node.populate_grid()
 	else:
-		push_error("❌ Could not find the player inventory node or its data registry!")
+		push_error("❌ CRITICAL: Player death sequence could not isolate the player's backpack node!")
 
 	if ReManager.has_method("show_death_screen"):
 		ReManager.show_death_screen()
