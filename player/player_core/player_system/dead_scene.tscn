@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://i1du2rnxv56y"]
 
 [ext_resource type="Script" uid="uid://cvoh2qvljkbfh" path="res://player/player_core/player_system/dead_scene.gd" id="1_4fh0a"]
+[ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="2_u4cfv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4cfv"]
 bg_color = Color(1, 0, 0, 0.039215688)
@@ -34,16 +35,35 @@ offset_bottom = 354.0
 
 [node name="Label" type="Label" parent="Control/Panel" unique_id=1961567302]
 layout_mode = 0
-offset_left = 107.0
-offset_top = 6.0
-offset_right = 164.0
-offset_bottom = 29.0
-text = "you die:"
+offset_left = 52.0
+offset_top = 27.0
+offset_right = 229.0
+offset_bottom = 57.0
+theme_override_fonts/font = ExtResource("2_u4cfv")
+theme_override_font_sizes/font_size = 30
+text = "You are no more...."
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Control/Panel" unique_id=1938839410]
 layout_mode = 0
-offset_left = 102.0
-offset_top = 102.0
-offset_right = 177.0
-offset_bottom = 133.0
-text = "respawn"
+offset_left = 104.0
+offset_top = 76.0
+offset_right = 182.0
+offset_bottom = 107.0
+theme_override_colors/font_hover_color = Color(0.59607846, 0.14901961, 0.011764706, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.59607846, 0.14901961, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("2_u4cfv")
+theme_override_font_sizes/font_size = 20
+text = "Respawn"
+
+[node name="Button2" type="Button" parent="Control/Panel" unique_id=656074178]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 114.0
+offset_right = 178.0
+offset_bottom = 145.0
+theme_override_colors/font_hover_color = Color(0.59607846, 0.14901961, 0.011764706, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.59607846, 0.14901961, 0.011764706, 1)
+theme_override_fonts/font = ExtResource("2_u4cfv")
+theme_override_font_sizes/font_size = 20
+text = "Give Up"
