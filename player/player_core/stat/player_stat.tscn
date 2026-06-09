@@ -7,11 +7,12 @@
 [ext_resource type="PackedScene" uid="uid://7yrwbadjgh77" path="res://player/crafting/crafting_ui/crafting_ui.tscn" id="5_2wycu"]
 [ext_resource type="PackedScene" uid="uid://b036ywjscjr7g" path="res://player/skill/skill_ui/skill_ui.tscn" id="6_5a5ce"]
 [ext_resource type="PackedScene" uid="uid://cqsjgqsal3eyp" path="res://main_system/building/building_ui/building_ui.tscn" id="7_vwrq7"]
+[ext_resource type="PackedScene" uid="uid://c316rhxbsdcfk" path="res://main_system/chest/chest_scene/storage_ui.tscn" id="8_agt62"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
 
-[node name="player_stat" type="CanvasLayer" unique_id=83034936]
+[node name="player_stat" type="CanvasLayer" unique_id=83034936 groups=["player_ui"]]
 
 [node name="Control" type="Control" parent="." unique_id=946999195]
 layout_mode = 3
@@ -163,5 +164,7 @@ position = Vector2(1, 434)
 [node name="SkillUi" parent="." unique_id=1749112941 instance=ExtResource("6_5a5ce")]
 
 [node name="BuildingUi" parent="." unique_id=681904102 instance=ExtResource("7_vwrq7")]
+
+[node name="storage_ui" parent="." unique_id=1969008893 instance=ExtResource("8_agt62")]
 
 [connection signal="gui_input" from="Control" to="Control" method="_on_gui_input"]

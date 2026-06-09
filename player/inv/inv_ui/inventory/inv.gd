@@ -2,11 +2,12 @@ extends PanelContainer
 class_name Inventory
 
 @export_dir var item_folder_path: String = "res://player/inv/inv_ui/item/"
-@onready var item_grid =%GridContainer
-
+@onready var item_grid:GridContainer = %GridContainer
+@export var is_chest: bool = false
 var current_inventory_data: InventoryData
 
 func _ready() -> void:
+	
 	if current_inventory_data == null:
 		current_inventory_data = InventoryData.new()
 	
@@ -19,14 +20,19 @@ func _ready() -> void:
 func set_inventory_data(data: InventoryData) -> void:
 	current_inventory_data = data
 	populate_grid()
-
 func populate_grid() -> void:
-	if current_inventory_data == null:
+	
+	if not is_node_ready():
+		await ready
+
+	if item_grid == null:
+		print("⚠️ Warning: populate_grid() aborted because item_grid is still null!")
 		return
 		
+	if current_inventory_data == null:
+		return
 	var slots = item_grid.get_children()
 	
-
 	for slot in slots:
 		if slot.has_method("clear_slot"):
 			slot.clear_slot()
@@ -34,14 +40,12 @@ func populate_grid() -> void:
 	for i in range(current_inventory_data.items.size()):
 		var item_data = current_inventory_data.items[i]
 		
-
 		if i < slots.size():
 			var target_slot = slots[i]
 			if target_slot.has_method("visual_perk") and item_data != null:
 				target_slot.visual_perk(item_data)
 				
 	get_tree().call_group("inventory_slots", "check")
-
 func item_remove(item_names: Array) -> void:
 	for item_name in item_names:
 		remove_item_by_name(item_name)
@@ -202,6 +206,36 @@ func _perform_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
 
+
+func is_inventory_full(incoming_item_name: String) -> bool:
+	if item_grid == null:
+		return true
+
+
+	var full_path = item_folder_path + incoming_item_name + ".tres"
+	
+	
+	if not ResourceLoader.exists(full_path):
+		return true
+		
+	var item_data = load(full_path) as ItemData
+	if not item_data:
+		return true
+
+
+	if item_data.is_stackable:
+		for slot in item_grid.get_children():
+			if "filled" in slot and slot.filled and slot.perk:
+				if slot.perk.resource_path == item_data.resource_path:
+					if slot.amount < slot.perk.max_stack_size:
+						return false
+
+	for slot in item_grid.get_children():
+		if "filled" in slot and not slot.filled:
+			return false 
+
+	
+	return true
 
 func _crafting_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
 	var item_data = slot_node.perk

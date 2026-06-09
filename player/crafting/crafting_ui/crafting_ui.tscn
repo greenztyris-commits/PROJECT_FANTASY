@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://7yrwbadjgh77"]
 
 [ext_resource type="Script" uid="uid://dd6qieksjmm72" path="res://player/crafting/crafting_ui/crafting_ui.gd" id="1_1orno"]
-[ext_resource type="Texture2D" uid="uid://bsxy25e0dm46i" path="res://asset/wood table.png" id="2_dq4wq"]
+[ext_resource type="Texture2D" uid="uid://bsxy25e0dm46i" path="res://asset/sprite_sheet/wood table.png" id="2_dq4wq"]
 [ext_resource type="Script" uid="uid://ckvvrsvvivi8c" path="res://player/crafting/crafting_ui/crafting_recipe.gd" id="2_ry1ft"]
-[ext_resource type="Texture2D" uid="uid://danr34b5d1ylt" path="res://asset/wood_panal.png" id="3_bx5er"]
+[ext_resource type="Texture2D" uid="uid://danr34b5d1ylt" path="res://asset/sprite_sheet/wood_panal.png" id="3_bx5er"]
 [ext_resource type="PackedScene" uid="uid://b7iy4jes1gajn" path="res://player/crafting/craft_slot/recipe_slot.tscn" id="3_xkxci"]
-[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool_test.png" id="4_dq4wq"]
-[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/meal_test.png" id="5_bx5er"]
-[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/wood_panal_2.png" id="6_f75ld"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool/tool_test.png" id="4_dq4wq"]
+[ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/food/meal_test.png" id="5_bx5er"]
+[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/sprite_sheet/wood_panal_2.png" id="6_f75ld"]
 [ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="7_bx5er"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kncgf"]

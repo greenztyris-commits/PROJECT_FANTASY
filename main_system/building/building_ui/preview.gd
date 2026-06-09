@@ -1,12 +1,17 @@
 extends Node2D
 
-
 @export var build_data: Resource = null 
 @export var build_time = 8.0
 @export var energy_usage_per_tick: int = 1
 
 var is_preview: bool = true
 var is_constructed: bool = false
+
+var rotation_step: float = 90.0
+
+# 📏 NEW GRID CONFIGURATION
+# Set this to match the width and height of your wall/floor tiles (e.g., 32, 64, or 128)
+@export var grid_size: int = 64
 
 @onready var build_timer: Timer = $maintainer
 @onready var progress_bar: ProgressBar = $ProgressBar
@@ -23,14 +28,26 @@ func _ready():
 	
 
 func _input(event):
-
-	if is_preview and event.is_action_pressed("moues_left"): 
-		if can_place():
-			start_construction()
+	if is_preview:
+		if event.is_action_pressed("moues_left"): 
+			if can_place():
+				start_construction()
+		
+		elif event.is_action_pressed("rotate"):
+			rotation_degrees += rotation_step
+			print("🔄 Rotated building preview to: ", rotation_degrees, "°")
 
 func _process(_delta):
 	if is_preview:
-		global_position = get_global_mouse_position()
+		var mouse_pos = get_global_mouse_position()
+		
+		var snapped_x = floor(mouse_pos.x / grid_size) * grid_size
+		var snapped_y = floor(mouse_pos.y / grid_size) * grid_size
+		
+		
+		global_position.x = snapped_x + (grid_size / 2.0)
+		global_position.y = snapped_y + (grid_size / 2.0)
+		
 		modulate = Color(0, 1, 0, 0.5) if can_place() else Color(1, 0, 0, 0.5)
 	
 	elif not is_constructed:
@@ -39,7 +56,6 @@ func _process(_delta):
 
 func start_construction():
 	is_preview = false
-	
 	is_constructed = false 
 	
 	progress_bar.show()
@@ -48,17 +64,13 @@ func start_construction():
 	build_timer.wait_time = build_time
 	build_timer.start()
 	
-	modulate = Color(1, 1, 1, 0.7)
+	modulate = Color(1, 1, 1, 1.0) # Set opacity back to full
 
 func _on_build_finished():
 	is_constructed = true 
 	progress_bar.hide()
-	modulate = Color(1, 1, 1, 1.0)
 	set_process(false) 
 	on_fininsh.emit()
-	
-
-
 
 func can_place() -> bool:
 	var placement_area = $Area2D
@@ -68,7 +80,10 @@ func can_place() -> bool:
 	for area in overlapping_areas:
 		if area.is_in_group("build_able"):
 			is_on_valid_ground = true
+		
+		
 		if area.get_parent() != self and not area.is_in_group("build_able"):
+			
 			return false 
 			
 	if placement_area.get_overlapping_bodies().size() > 0:

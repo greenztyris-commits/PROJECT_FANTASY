@@ -22,7 +22,8 @@ var stats = {
 	"slash":0.0,
 	"pierce":0.0,
 	"blunt": 0.0,
-	
+	#health
+	"health":0.0
 	
 }
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3etailsy7bn"]
 
 [ext_resource type="Script" uid="uid://bqiif8uub8tad" path="res://main_system/clock_time.gd" id="1_nptxi"]
-[ext_resource type="Texture2D" uid="uid://bwxlt4uv5oopc" path="res://asset/time_circle.png" id="2_lpp2g"]
+[ext_resource type="Texture2D" uid="uid://bwxlt4uv5oopc" path="res://asset/sprite_sheet/time_circle.png" id="2_lpp2g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nptxi"]
 atlas = ExtResource("2_lpp2g")

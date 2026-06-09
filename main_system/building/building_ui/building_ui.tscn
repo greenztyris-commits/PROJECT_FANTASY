@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://delshy5agjdvi" path="res://main_system/building/building_ui/building_ui.gd" id="1_jt7q6"]
 [ext_resource type="PackedScene" uid="uid://ba6ccbie20jse" path="res://main_system/building/slot/building_recipe.tscn" id="2_138u8"]
-[ext_resource type="Texture2D" uid="uid://dg3qjy853mgyk" path="res://asset/tool_building_test.png" id="2_tdddr"]
+[ext_resource type="Texture2D" uid="uid://dg3qjy853mgyk" path="res://asset/tool/tool_building_test.png" id="2_tdddr"]
 [ext_resource type="Script" uid="uid://c3sug42dkagc7" path="res://main_system/building/building_ui/tool_require.gd" id="2_yapbp"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yapbp"]

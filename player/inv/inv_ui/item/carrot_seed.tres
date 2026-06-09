@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dypq73kuetbyh"]
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_4dsrs"]
-[ext_resource type="Texture2D" uid="uid://csdswbm5kbagl" path="res://asset/seed.png" id="2_jsrbq"]
+[ext_resource type="Texture2D" uid="uid://csdswbm5kbagl" path="res://asset/sprite_sheet/seed.png" id="2_jsrbq"]
 
 [resource]
 script = ExtResource("1_4dsrs")
-item_name = "carrot_seed"
+item_name = "carrot seed"
 texture = ExtResource("2_jsrbq")
 is_stackable = true
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

@@ -1,23 +1,39 @@
+<<<<<<< HEAD
+res://player/player_core/player_system/
+res://player/player_core/autoload/
+res://player/inv/inv_ui/slot/
+=======
+res://autoload/
 res://player/inv/inv_ui/item/
 res://
+>>>>>>> dd626c79fcbe9ca29ebfc24389b0616895f770fd
 res://main_system/building/building_res/
-res://player/inv/inv_ui/
+res://main_system/chest/chest_scene/
 res://main_system/building/building_res/building/
 res://main_system/building/building_data/
-res://main_system/building/building_ui/
+<<<<<<< HEAD
+res://asset/sprite_sheet/tilemap/
 C:/Users/user/OneDrive/Documents/project-fantasy/
+res://enemy/component/
+res://player/inv/inv_ui/item/
+res://
+res://player/inv/inv_ui/
+=======
+>>>>>>> dd626c79fcbe9ca29ebfc24389b0616895f770fd
+res://main_system/building/building_ui/
 res://main_system/building/slot/
 res://player/skill/skill_ui/
 res://player/skill/skill_data/
 res://player/inv/
 res://player/crafting/crafting_recipe/
 res://player/player_core/stat/
-res://player/inv/inv_ui/slot/
 res://asset/
 res://player/crafting/craft_slot/
 res://player/crafting/crafting_ui/
+<<<<<<< HEAD
+=======
 res://main_system/
 res://player/inv/inv_ui/inventory/
 res://debug/
-res://autoload/
 res://player/player_core/
+>>>>>>> dd626c79fcbe9ca29ebfc24389b0616895f770fd

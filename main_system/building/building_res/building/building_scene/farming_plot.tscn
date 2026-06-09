@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_cui5x"]
 [ext_resource type="Script" uid="uid://bt58dyivp3btn" path="res://main_system/building/building_res/building/building_scene/farming_plot.gd" id="2_ll0k7"]
-[ext_resource type="Texture2D" uid="uid://xao1afpb44xm" path="res://asset/farm_pot.png" id="3_kppah"]
+[ext_resource type="Texture2D" uid="uid://xao1afpb44xm" path="res://asset/structure/farm_pot.png" id="3_kppah"]
 [ext_resource type="PackedScene" uid="uid://drim3fl6ksl82" path="res://main_system/farming/farming_ui/farming_ui.tscn" id="4_ll0k7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k02ib"]

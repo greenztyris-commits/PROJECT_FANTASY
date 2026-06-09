@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_dtn84"]
 [ext_resource type="Script" uid="uid://dhbxdl603y38q" path="res://main_system/building/building_res/born_fire.gd" id="2_1qagf"]
-[ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/born_fire_test1.png" id="2_uqcva"]
+[ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/furniture/born_fire_test1.png" id="2_uqcva"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qagf"]
 radius = 102.01961

@@ -24,6 +24,7 @@ func _ready() -> void:
 	add_recipe("bonfire")
 	add_recipe("test2")
 	add_recipe("farming_plot")
+	add_recipe("wooden_box")
 
 func building_cost_display(data: BuildingData):
 	if data == null:

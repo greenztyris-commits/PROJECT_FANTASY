@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkcscgyo124d8"]
 
 [ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_4pmdm"]
-[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/wood_panal_2.png" id="2_4pmdm"]
+[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/sprite_sheet/wood_panal_2.png" id="2_4pmdm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1654m"]
 radius = 102.01961

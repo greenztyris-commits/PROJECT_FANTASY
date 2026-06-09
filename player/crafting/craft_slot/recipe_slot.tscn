@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://h0hbqdtk3o25" path="res://player/crafting/craft_slot/recipe_slot.gd" id="1_rllmy"]
 [ext_resource type="PackedScene" uid="uid://c3kkpamb0ctob" path="res://player/crafting/craft_slot/crafting_slot.tscn" id="2_87ch5"]
-[ext_resource type="Texture2D" uid="uid://bsxy25e0dm46i" path="res://asset/wood table.png" id="2_l837o"]
+[ext_resource type="Texture2D" uid="uid://bsxy25e0dm46i" path="res://asset/sprite_sheet/wood table.png" id="2_l837o"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rllmy"]
 texture = ExtResource("2_l837o")

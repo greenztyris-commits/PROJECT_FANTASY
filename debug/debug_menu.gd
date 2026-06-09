@@ -77,6 +77,9 @@ func process_command(cmd: String):
 		#npc
 		"add_schematic":
 			SignalBoot._add_recipe.emit()
+		"dies":
+			
+			SignalBoot.player_dies.emit()
 		"add_carrot":
 			SignalBoot.add_items_by_name.emit(["carrot_soup"])
 		"sdent":

@@ -12,7 +12,8 @@ class_name DroppedItem
 var player_is_hovering: bool = false
 
 func _ready() -> void:
-	_update_visuals()
+	
+	_update_visuals() 
 	_play_drop_animation()
 
 	body_entered.connect(_on_body_entered)
@@ -51,8 +52,16 @@ func _on_body_exited(body: Node2D) -> void:
 func _pick_up_item() -> void:
 	if item_data == null: return
 	
-	var file_name: String = item_data.resource_path.get_file().get_basename()
-	print("Player manually picked up: ", file_name)
+	var file_name: String = item_data.resource_path.get_file().get_basename()	
+	var main_inventory = get_tree().get_first_node_in_group("inventory_main") as Inventory
 	
+	if main_inventory:
+	
+		if main_inventory.is_inventory_full(file_name):
+			print("🎒 Your backpack is completely full! Cannot pick up: ", file_name)
+			return 
+			
+	
+	print("Player manually picked up: ", file_name)
 	SignalBoot.add_items_by_name.emit([file_name])
 	queue_free()

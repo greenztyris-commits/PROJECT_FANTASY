@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cqqhauwqo0jvb"]
 
 [ext_resource type="Script" uid="uid://r6qmaxexvmsd" path="res://player/inv/inv_ui/slot/inv_slot.gd" id="1_ve5cp"]
-[ext_resource type="Texture2D" uid="uid://kkw6ge7aum30" path="res://asset/inv slot.png" id="2_7kvox"]
+[ext_resource type="Texture2D" uid="uid://kkw6ge7aum30" path="res://asset/sprite_sheet/inv slot.png" id="2_7kvox"]
 [ext_resource type="LabelSettings" uid="uid://bttrko0tufrn5" path="res://main_system/small_text.tres" id="3_dnoaj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kvox"]
@@ -18,9 +18,10 @@ expand_mode = 1
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=812024458]
 layout_mode = 0
+offset_left = 7.0
 offset_top = 34.0
-offset_right = 48.0
-offset_bottom = 47.0
+offset_right = 43.0
+offset_bottom = 45.0
 label_settings = ExtResource("3_dnoaj")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

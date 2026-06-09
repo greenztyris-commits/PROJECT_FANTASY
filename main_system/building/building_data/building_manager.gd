@@ -13,6 +13,7 @@ signal placement(value: bool)
 func set_draw_mode(active: bool):
 	toggle_draw_mode.emit(active)
 
+
 func _input(event):
 	if event.is_action_pressed("moues_left") and current_preview and is_placing:
 		if current_preview.has_method("can_place") and current_preview.can_place():

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://drim3fl6ksl82"]
 
 [ext_resource type="Script" uid="uid://fl087qaxka1u" path="res://main_system/farming/farming_ui/seed_selection.gd" id="1_iy7ok"]
-[ext_resource type="Texture2D" uid="uid://2fup6wy5dpgj" path="res://asset/carrot_food.png" id="2_kbehv"]
+[ext_resource type="Texture2D" uid="uid://2fup6wy5dpgj" path="res://asset/food/carrot_food.png" id="2_kbehv"]
 
 [node name="FarmingUi" type="CanvasLayer" unique_id=1102721238]
 script = ExtResource("1_iy7ok")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dxm3ewdgv0buw"]
+
+[ext_resource type="Script" uid="uid://1yfyw0tojqgt" path="res://main_system/building/building_res/building/building_scene/building_visual.gd" id="1_g7t8h"]
+
+[node name="CornerLeft" type="Node2D" unique_id=1525143587]
+
+[node name="building_visual" type="Node2D" parent="." unique_id=738781328]
+script = ExtResource("1_g7t8h")
+
+[node name="Sprite2D" type="Sprite2D" parent="building_visual" unique_id=624510518]
+hframes = 6
+
+[node name="maintainer" type="Timer" parent="." unique_id=259707423]

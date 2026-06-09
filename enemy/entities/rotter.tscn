@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://chr71ffajj4w8"]
+
+[ext_resource type="Script" uid="uid://6vhvowlj7hj8" path="res://enemy/entities/rotter.gd" id="1_jatd0"]
+[ext_resource type="Texture2D" uid="uid://bea53usowgwiy" path="res://asset/entities/rat.png" id="2_yskqa"]
+[ext_resource type="PackedScene" uid="uid://brtwjw6apk7kr" path="res://enemy/component/attack/attack_component.tscn" id="3_xpsq6"]
+[ext_resource type="PackedScene" uid="uid://dtmwglpjogf34" path="res://enemy/component/hearing/hearing_component.tscn" id="4_ibw73"]
+[ext_resource type="PackedScene" uid="uid://7vq54e638l8x" path="res://enemy/component/health/health_component.tscn" id="5_gsy7i"]
+[ext_resource type="PackedScene" uid="uid://2ag5d06n61de" path="res://enemy/component/movement/movement_component.tscn" id="6_y71kh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ywoit"]
+radius = 15.994392
+height = 44.01648
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ghnfk"]
+radius = 134.0597
+
+[node name="state_boot" type="Node2D" unique_id=1264283291]
+
+[node name="Rotter" type="CharacterBody2D" parent="." unique_id=1600580617 groups=["enemy"]]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_jatd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotter" unique_id=660917207]
+rotation = 1.5735703
+shape = SubResource("CapsuleShape2D_ywoit")
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotter" unique_id=533150640]
+position = Vector2(0, 4.7683716e-07)
+texture = ExtResource("2_yskqa")
+
+[node name="detection" type="Area2D" parent="Rotter" unique_id=131713614]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotter/detection" unique_id=555345583]
+shape = SubResource("CircleShape2D_ghnfk")
+
+[node name="AttackComponent" parent="Rotter" unique_id=770596941 instance=ExtResource("3_xpsq6")]
+
+[node name="HearingComponent" parent="Rotter" unique_id=1740718495 instance=ExtResource("4_ibw73")]
+
+[node name="health_component" parent="Rotter" unique_id=534672335 instance=ExtResource("5_gsy7i")]
+
+[node name="MovementComponent" parent="Rotter" unique_id=1497411474 instance=ExtResource("6_y71kh")]
+
+[node name="RayCast2D" type="RayCast2D" parent="Rotter" unique_id=1532474144]
+target_position = Vector2(106, 0)
+
+[node name="agent" type="NavigationAgent2D" parent="Rotter" unique_id=1848484011]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=808485074]
+root_node = NodePath("../Rotter")

@@ -19,7 +19,7 @@ extends Control
 		if is_node_ready():
 			update_ui()
 
-# --- CRAFTING TIMER SYSTEM VARIABLES ---
+
 var current_craft_timer: float = 0.0
 var is_crafting: bool = false
 var rep: Array = []

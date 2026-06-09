@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dkcscgyo124d8" path="res://main_system/building/building_res/building/building_scene/test_2.tscn" id="1_rnw18"]
 [ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="1_vqgb5"]
 [ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="2_7bt71"]
-[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/wood_panal_2.png" id="2_rnw18"]
+[ext_resource type="Texture2D" uid="uid://ldjkfqswppit" path="res://asset/sprite_sheet/wood_panal_2.png" id="2_rnw18"]
 [ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="3_djg14"]
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="3_grngu"]
 

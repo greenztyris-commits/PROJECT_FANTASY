@@ -1,6 +1,13 @@
 extends CharacterBody2D
+class_name Enemy
 
-var enemy_heatlh: float = 2000
+@export_category("Stats")
+@export var enemy_heatlh: float = 2000
+@export var base_damage: float 
+@export  var movement_speed:float
+@export var type: Array = ["Range","Malae"]
+@export var state = Data.Enemy_state
+
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var detect: Area2D = $detect

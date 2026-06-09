@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://y46m02wvtlre"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_qxoy8"]
+[ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="2_4vhkr"]
+[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="3_cj8be"]
+[ext_resource type="PackedScene" uid="uid://cjvgsqeatbxxy" path="res://main_system/chest/chest_scene/storage_box.tscn" id="4_q64xl"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="5_w4678"]
+[ext_resource type="Texture2D" uid="uid://c5t8qif54vd0y" path="res://asset/furniture/wooden_box.png" id="6_y7m5m"]
+
+[resource]
+script = ExtResource("5_w4678")
+name = "wooden box"
+scene_to_place = ExtResource("4_q64xl")
+texture = ExtResource("6_y7m5m")
+required_tools = Array[ExtResource("1_qxoy8")]([ExtResource("2_4vhkr"), ExtResource("3_cj8be")])
+building_type = 2
+stone = 5
+wood = 10
+scrap = 20
+health = 200
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"

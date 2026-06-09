@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="crafting" format=3 uid="uid://cago7hbgon1k"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_8ss06"]
+[ext_resource type="Resource" uid="uid://2vefkr7gxjc" path="res://player/inv/inv_ui/item/steel_sword.tres" id="2_ygwef"]
+[ext_resource type="Resource" uid="uid://desj81g0qjg4e" path="res://player/inv/inv_ui/item/carrot_soup.tres" id="3_akvlv"]
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="4_i77nt"]
+
+[resource]
+script = ExtResource("4_i77nt")
+recipe_name = "bean stew"
+description = "a stew made from bean"
+schema = Array[ExtResource("1_8ss06")]([ExtResource("2_ygwef"), ExtResource("3_akvlv")])
+recipe_type = 2
+metadata/_custom_type_script = "uid://ergjwxri53c3"

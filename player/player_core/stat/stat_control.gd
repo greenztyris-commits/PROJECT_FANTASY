@@ -17,7 +17,10 @@ extends Control
 @onready var crafting_ui: Control = $"../CraftingUi"
 @onready var skill_ui: CanvasLayer = $"../SkillUi"
 @onready var building_ui: Control = $"../BuildingUi"
+@onready var storage_ui: CanvasLayer = $"../storage_ui"
 
+#togg
+var is_box : bool = false
 #stat add
 var stamina_rate : float = 30.0
 #stat spend
@@ -26,10 +29,23 @@ var thirst_rate : float = 3.0
 var sanity_rate : float = 1.0
 var sleepness_rate: float = 3.0
 func _ready() -> void:
+	SignalBoot.open_chest.connect(func(_chest_node): 
+		is_box = true
+		inv.visible = true 
+		storage_ui.visible = true
+	)
+	SignalBoot.close_chest.connect(func(): 
+		is_box = false
+		storage_ui.visible = false
+		inv.visible = false
+	)
+	
 	building_ui.visible = false
 	skill_ui.visible = false
 	crafting_ui.visible = false
 	inv.visible = false
+	storage_ui.visible = false 
+	
 	on_start()
 	StatManager.resource_changed.connect(update_ui)
 
@@ -94,22 +110,45 @@ func stat_change():
 	update_stat_color(stamina_bar,stamina)
 
 func _input(event: InputEvent) -> void:
+	# 🎒 INVENTORY MENU TOGGLE
 	if event.is_action_pressed("inv"):
-		crafting_ui.visible = true
-		inv.visible = true
+		var current_state = inv.visible
+		inv.visible = not current_state
+		crafting_ui.visible = not current_state
+		
 		skill_ui.visible = false
-		building_ui.visible= false
-	if event.is_action_pressed("skill"):
-		skill_ui.visible = true
+		building_ui.visible = false
+		storage_ui.visible = false
+		
+
+	elif event.is_action_pressed("skill"):
+		var current_state = skill_ui.visible
+		skill_ui.visible = not current_state
 		inv.visible = false
 		crafting_ui.visible = false
-		building_ui.visible= false
-	if event.is_action("building"):
-		building_ui.visible= true
+		building_ui.visible = false
+		storage_ui.visible = false
+		if is_box: SignalBoot.close_chest.emit()
+
+
+	elif event.is_action_pressed("building"):
+		var current_state = building_ui.visible
+		building_ui.visible = not current_state
 		skill_ui.visible = false
 		inv.visible = false
 		crafting_ui.visible = false
-		SignalBoot.request_ui_check.emit()
+		storage_ui.visible = false
+		if is_box: SignalBoot.close_chest.emit()
+		
+		if building_ui.visible:
+			SignalBoot.request_ui_check.emit()
+
+
+	elif event.is_action_pressed("interact"):
+		
+		if is_box and storage_ui.visible:
+			SignalBoot.close_chest.emit()
+			print("🔒 Storage Box closed via master control input key.")
 
 
 

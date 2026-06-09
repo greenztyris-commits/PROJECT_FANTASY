@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://kintdaj7t0ny" path="res://player/inv/inv_ui/slot/passive_slot.tscn" id="3_ig8p1"]
 [ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="4_rgged"]
 [ext_resource type="Texture2D" uid="uid://0sc7weum7cuq" path="res://inv.png" id="5_rgged"]
-[ext_resource type="Texture2D" uid="uid://b3kcs6ppwvxrn" path="res://asset/inside.png" id="8_8dp8n"]
+[ext_resource type="Texture2D" uid="uid://b3kcs6ppwvxrn" path="res://asset/sprite_sheet/inside.png" id="8_8dp8n"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8dp8n"]
 texture = ExtResource("2_cs37v")
@@ -17,15 +17,13 @@ texture = ExtResource("2_cs37v")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e0lmb"]
 texture = ExtResource("5_rgged")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7kvox"]
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t2mc4"]
 texture = ExtResource("8_8dp8n")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dp8n"]
 bg_color = Color(0.13, 0.0559, 0.031200001, 1)
 
-[node name="inv" type="Control" unique_id=809584547]
+[node name="inv" type="Control" unique_id=809584547 groups=["player_inventory"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -119,49 +117,44 @@ offset_right = 247.0
 offset_bottom = 484.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_e0lmb")
 
-[node name="passive_slot" parent="Panel" unique_id=960583815 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+[node name="passive_slot" parent="Panel" unique_id=960583815 instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 79.0
 offset_top = 30.0
 offset_right = 127.0
 offset_bottom = 78.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 slot_type = 1
 
-[node name="passive_slot2" parent="Panel" unique_id=2115258026 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+[node name="passive_slot2" parent="Panel" unique_id=2115258026 instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 109.0
 offset_right = 125.0
 offset_bottom = 157.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 slot_type = 2
 
-[node name="passive_slot3" parent="Panel" unique_id=1827930289 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+[node name="passive_slot3" parent="Panel" unique_id=1827930289 instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 77.0
 offset_top = 234.0
 offset_right = 125.0
 offset_bottom = 282.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 slot_type = 3
 
-[node name="passive_slot4" parent="Panel" unique_id=1233837161 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+[node name="passive_slot4" parent="Panel" unique_id=1233837161 instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 150.0
 offset_top = 80.0
 offset_right = 198.0
 offset_bottom = 128.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 slot_type = 4
 
-[node name="passive_slot5" parent="Panel" unique_id=1757888955 groups=["inventory_slots"] instance=ExtResource("3_ig8p1")]
+[node name="passive_slot5" parent="Panel" unique_id=1757888955 instance=ExtResource("3_ig8p1")]
 layout_mode = 0
 offset_left = 151.0
 offset_top = 146.0
 offset_right = 199.0
 offset_bottom = 194.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_7kvox")
 slot_type = 5
 
 [node name="Panel2" type="Panel" parent="Panel" unique_id=69634532]

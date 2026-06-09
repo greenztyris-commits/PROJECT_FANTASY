@@ -128,8 +128,9 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 	if origin_slot == self:
 		is_drag = false
 		return
+	var my_inventory = get_parent().get_parent() as Inventory
+	var origin_inventory = origin_slot.get_parent().get_parent() as Inventory
 
-	
 	if origin_slot.perk and self.perk and origin_slot.perk.resource_path == self.perk.resource_path and self.perk.is_stackable:
 		var total_items = self.amount + origin_slot.amount
 		var max_capacity = self.perk.max_stack_size
@@ -137,37 +138,52 @@ func _drop_data(_pos: Vector2, data: Variant) -> void:
 		if total_items <= max_capacity:
 			self.add_to_stack(origin_slot.amount)
 			origin_slot.clear_slot()
+			
+			if origin_inventory and origin_inventory.current_inventory_data:
+				origin_inventory.current_inventory_data.items[origin_slot.get_index()] = null
 		else:
 			var room_left = max_capacity - self.amount
 			self.amount = max_capacity
 			self.update_slot_visuals()
 			origin_slot.amount -= room_left
 			origin_slot.update_slot_visuals()
+		
+		if my_inventory and my_inventory.current_inventory_data:
+			my_inventory.current_inventory_data.items[self.get_index()] = self.perk
 		return
 
-	
+
 	var temp_perk = self.perk
 	var temp_amount = self.amount 
+	
+
 	if origin_slot.perk != null:
 		visual_perk(origin_slot.perk, origin_slot.amount)
 	else:
 		clear_slot()
-		
+
 	if temp_perk != null:
 		origin_slot.visual_perk(temp_perk, temp_amount)
 	else:
 		origin_slot.clear_slot()
 
+
+	if my_inventory and my_inventory.current_inventory_data:
+		my_inventory.current_inventory_data.items[self.get_index()] = self.perk
+		
+	if origin_inventory and origin_inventory.current_inventory_data:
+		origin_inventory.current_inventory_data.items[origin_slot.get_index()] = origin_slot.perk
+
 	origin_slot.is_drag = false
 	is_drag = false
-
+	print("💾 Grid data synchronized between panels.")
 
 func set_selection_glow(glow_on: bool) -> void:
 	is_glow = glow_on
 	if is_glow:
-		modulate = Color(2.0, 2.0, 2.0, 1.0) # Bright Selection Highlight
+		modulate = Color(2.0, 2.0, 2.0, 1.0) 
 	else:
-		modulate = Color(1.0, 1.0, 1.0, 1.0) # Standard White
+		modulate = Color(1.0, 1.0, 1.0, 1.0) 
 
 func get_preview() -> Control:
 	var preview_control = Control.new()

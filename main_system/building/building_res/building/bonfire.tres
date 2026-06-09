@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="3_le853"]
 [ext_resource type="PackedScene" uid="uid://biwwosrtfgydd" path="res://main_system/building/building_res/bonfire.tscn" id="4_jtodd"]
 [ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="5_tukow"]
-[ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/born_fire_test1.png" id="6_7gwmy"]
+[ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/furniture/born_fire_test1.png" id="6_7gwmy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8q0hu"]
 atlas = ExtResource("6_7gwmy")

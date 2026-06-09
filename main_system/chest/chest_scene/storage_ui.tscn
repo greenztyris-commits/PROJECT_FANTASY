@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c316rhxbsdcfk"]
+
+[ext_resource type="Script" uid="uid://ddp787lsjctwk" path="res://main_system/chest/chest_scene/storage_ui.gd" id="1_jgd15"]
+[ext_resource type="Script" uid="uid://dnkios1rwpi61" path="res://player/inv/inv_ui/inventory/inv.gd" id="2_wnwgg"]
+[ext_resource type="PackedScene" uid="uid://cqqhauwqo0jvb" path="res://player/inv/inv_ui/slot/inv_slot.tscn" id="3_wnwgg"]
+
+[node name="storage_ui" type="CanvasLayer" unique_id=1969008893]
+script = ExtResource("1_jgd15")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=149725026]
+custom_minimum_size = Vector2(210, 300)
+offset_left = 565.0
+offset_top = 1.0
+offset_right = 765.0
+offset_bottom = 301.0
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1527618318]
+layout_mode = 2
+
+[node name="Inventory" type="PanelContainer" parent="PanelContainer/Panel" unique_id=864226882]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_wnwgg")
+is_chest = true
+metadata/_custom_type_script = "uid://dnkios1rwpi61"
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/Panel/Inventory" unique_id=1514873133]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 4
+
+[node name="InvSlot" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=1949889741 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot2" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=1682782465 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot3" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=852074640 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot4" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=370737226 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot5" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=1815798956 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot6" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=171220565 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot7" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=1164656540 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot8" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=956172945 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot9" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=851866300 instance=ExtResource("3_wnwgg")]
+layout_mode = 2
+
+[node name="InvSlot10" parent="PanelContainer/Panel/Inventory/GridContainer" unique_id=9149965 instance=ExtResource("3_wnwgg")]
+layout_mode = 2

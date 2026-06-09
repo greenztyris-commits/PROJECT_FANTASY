@@ -13,3 +13,6 @@ enum type_building{NONE,HOUSE,FUNITURE,WORK_SHOP}
 @export var stone: int
 @export var wood : int
 @export var scrap : int
+
+@export var is_wall: bool = false
+@export var health: int = 800

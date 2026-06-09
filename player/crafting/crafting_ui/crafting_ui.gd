@@ -24,7 +24,7 @@ func _on_recipe_unlocked(recipe_id: String) -> void:
 
 func mass_spawn():
 	add_recipe("steel_axe")
-	add_recipe("bean_stew")
+	add_recipe("carrot_soup")
 	add_recipe("steel_sword")
  
 func add_recipe(resource_name: String):

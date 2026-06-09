@@ -20,7 +20,14 @@ signal interactable(value : bool)
 #item node signal
 @warning_ignore("unused_signal")
 signal able_to_press(item: ItemData)
-
+#sound emit
+#togg_chest loot
+@warning_ignore("unused_signal")
+signal open_chest(chest_node: Node2D)
+@warning_ignore("unused_signal")
+signal close_chest
+#on player_dies
+signal player_dies
 	# Global trigger for full UI force updates
 #armor stst
 @warning_ignore("unused_signal")

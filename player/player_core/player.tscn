@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://b2vjj58ctiaq5"]
 
-[ext_resource type="Texture2D" uid="uid://bsckekskr5728" path="res://asset/test_subject1.png" id="2_7h3xc"]
+[ext_resource type="Script" uid="uid://dwbbbqh3a6j7y" path="res://player/player_core/utility_script.gd" id="1_q7s68"]
+[ext_resource type="Texture2D" uid="uid://bsckekskr5728" path="res://asset/entities/test_subject1.png" id="2_7h3xc"]
 [ext_resource type="Script" uid="uid://d1gwvoqe6iejh" path="res://player/player_core/player_body.gd" id="2_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://vngt6wc76glc" path="res://player/player_core/stat/player_stat.tscn" id="3_7h3xc"]
-[ext_resource type="Texture2D" uid="uid://bcdhqg4i51pv0" path="res://asset/test_subject-Sheet_leg.png" id="3_cge52"]
-[ext_resource type="Texture2D" uid="uid://dumvvuwksf5kp" path="res://asset/tool2.png" id="4_3owxw"]
+[ext_resource type="Texture2D" uid="uid://bcdhqg4i51pv0" path="res://asset/entities/test_subject-Sheet_leg.png" id="3_cge52"]
+[ext_resource type="Texture2D" uid="uid://dumvvuwksf5kp" path="res://asset/tool/tool2.png" id="4_3owxw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owxw"]
 radius = 32.0
@@ -80,9 +81,12 @@ _data = {
 }
 
 [node name="player" type="Node2D" unique_id=632749972]
+script = ExtResource("1_q7s68")
 
 [node name="player_body" type="CharacterBody2D" parent="." unique_id=198832633 groups=["player"]]
 z_index = 1
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("2_i3pqv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player_body" unique_id=755210733]
@@ -112,4 +116,4 @@ flip_v = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player_body" unique_id=24881598]
 libraries/ = SubResource("AnimationLibrary_ce8yl")
 
-[node name="player_stat" parent="." unique_id=83034936 instance=ExtResource("3_7h3xc")]
+[node name="player_stat" parent="." unique_id=83034936 groups=["player_inventory"] instance=ExtResource("3_7h3xc")]

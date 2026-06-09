@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cxfutcon5vpyk"]
+
+[ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_6c402"]
+[ext_resource type="Script" uid="uid://1yfyw0tojqgt" path="res://main_system/building/building_res/building/building_scene/building_visual.gd" id="2_7h5ni"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yr7no"]
+radius = 102.01961
+
+[node name="Node2D" type="Node2D" unique_id=326970233]
+script = ExtResource("1_6c402")
+
+[node name="building_visual" type="Node2D" parent="." unique_id=531540978]
+script = ExtResource("2_7h5ni")
+
+[node name="Sprite2D" type="Sprite2D" parent="building_visual" unique_id=1096286696]
+hframes = 6
+
+[node name="maintainer" type="Timer" parent="." unique_id=926377730]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1506612011]
+offset_left = 22.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 6
+fill_mode = 3
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608805080]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1882913864]
+shape = SubResource("CircleShape2D_yr7no")

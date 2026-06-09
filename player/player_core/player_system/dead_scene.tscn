@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://i1du2rnxv56y"]
+
+[ext_resource type="Script" uid="uid://cvoh2qvljkbfh" path="res://player/player_core/player_system/dead_scene.gd" id="1_4fh0a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u4cfv"]
+bg_color = Color(1, 0, 0, 0.039215688)
+
+[node name="dead_scene" type="CanvasLayer" unique_id=816037411]
+
+[node name="Control" type="Control" parent="." unique_id=1941403210]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4fh0a")
+
+[node name="Panel2" type="Panel" parent="Control" unique_id=1861438766]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u4cfv")
+
+[node name="Panel" type="Panel" parent="Control" unique_id=846271248]
+layout_mode = 0
+offset_left = 419.0
+offset_top = 201.0
+offset_right = 703.0
+offset_bottom = 354.0
+
+[node name="Label" type="Label" parent="Control/Panel" unique_id=1961567302]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 6.0
+offset_right = 164.0
+offset_bottom = 29.0
+text = "you die:"
+
+[node name="Button" type="Button" parent="Control/Panel" unique_id=1938839410]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 102.0
+offset_right = 177.0
+offset_bottom = 133.0
+text = "respawn"

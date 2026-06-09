@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://cnvyongd7xx77"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_byyx2"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="2_id5n0"]
+[ext_resource type="Texture2D" uid="uid://brip2tg0xyq11" path="res://asset/structure/wooden_wall.png" id="3_ijo8l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3jl0"]
+atlas = ExtResource("3_ijo8l")
+region = Rect2(0, 64.78951, 64.69692, 64.79171)
+
+[resource]
+script = ExtResource("2_id5n0")
+name = "left_wall"
+texture = SubResource("AtlasTexture_a3jl0")
+stone = 2
+wood = 1
+scrap = 3
+is_wall = true
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"
