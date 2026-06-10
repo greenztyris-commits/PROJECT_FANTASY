@@ -1,9 +1,1 @@
-res://main_game/env/world.tscn
-res://enemy/enemy_core/enemy_1.gd
-res://player/player_core/player_body.gd
-res://autoload/signal_boot.gd
-res://player/player_core/stat/player_stat.tscn
-res://main_system/building/building_ui/building_pop.tscn
-res://main_system/building/slot/building_pop.gd
-res://main_system/building/building_data/building_manager.gd
-res://main_system/building/building_ui/preview.gd
+res://player/player_core/player_system/dead_scene.tscn
