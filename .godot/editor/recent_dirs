@@ -1,4 +1,6 @@
 C:/Users/user/OneDrive/Documents/project-fantasy/
+res://player/player_core/player_system/body_part/pop_up/
+res://player/player_core/player_system/body_part/data/
 res://main_system/building/building_ui/
 res://main_system/building/slot/
 res://player/skill/skill_ui/
@@ -18,6 +20,3 @@ res://enemy/component/
 res://player/inv/inv_ui/item/
 res://
 res://player/inv/inv_ui/
-res://player/inv/
-res://player/crafting/crafting_recipe/
-res://player/player_core/stat/

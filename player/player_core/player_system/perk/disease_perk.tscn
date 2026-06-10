@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bqg7ivm76hdmv"]
+
+[ext_resource type="Script" uid="uid://doe14oln6012j" path="res://player/player_core/player_system/perk/disease_perk.gd" id="1_tox63"]
+
+[node name="DiseasePerk" type="PanelContainer" unique_id=925898829]
+custom_minimum_size = Vector2(50, 50)
+script = ExtResource("1_tox63")
+
+[node name="Panel" type="Panel" parent="." unique_id=239936788]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1707847582]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 50.0
+expand_mode = 1

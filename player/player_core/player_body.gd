@@ -22,6 +22,8 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var weapon_hand: Sprite2D = $weapon_holder
 var ground_item_scene = preload("res://player/inv/world_item.tscn") 
+@export var body_status_ui: BodyStatusUI
+
 
 
 var is_exhausted: bool = false
@@ -132,7 +134,7 @@ func _deal_damage_to_enemies(damage_amount: int) -> void:
 			if target.has_method("take_damage"):
 				target.take_damage(damage_amount)
 			else:
-				print("⚠️ Overlapped with ", target.name, " but it doesn't have a health_component node attached!")
+				pass
 
 func is_combat_ui_focused() -> bool:
 	var inv = get_parent().get_node_or_null("InventoryMenu")
@@ -156,14 +158,43 @@ func _on_item_unequipped(item: ItemData) -> void:
 		weapon_hand.hide()
 		weapon_damage = 0
 
-func on_recieve_damage() -> void:
-	var damage_amount: int = 10
+func take_damage(incoming_damage: float, specific_limb: String = "") -> void:
+	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
 	
-	if has_node("StatManager") or ResourceLoader.exists("res://..."): 
-		StatManager.spend_resource("health", damage_amount)
-		print(damage_amount)
-	
+	if body_ui and body_ui.has_method("calculate_damage"):
+		var target_limb = specific_limb
+		
+		
+		if target_limb == "":
+			target_limb = _get_weighted_random_limb()
+			
+		print("🎯 Hit localized! Target: ", target_limb, " | Damage: ", incoming_damage)
+		body_ui.calculate_damage(target_limb, incoming_damage)
+	else:
+		push_error("⚠️ Warning: player_body cannot find a Node in group 'body_ui_group'!")
 
+
+func _get_weighted_random_limb() -> String:
+	# Define your hit probabilities (Weights must total up to 100 or 1.0)
+	var limb_weights = {
+		"torso": 0.40,  # 40% chance 
+		"l_leg": 0.15,  # 15% chance
+		"r_leg": 0.15,  # 15% chance
+		"l_arm": 0.12,  # 12% chance
+		"r_arm": 0.12,  # 12% chance
+		"head":  0.06   # 6% chance 
+	}
+	
+	var roll = randf() # Generates a random number between 0.0 and 1.0
+	var cumulative_weight = 0.0
+	
+	for limb in limb_weights:
+		cumulative_weight += limb_weights[limb]
+		if roll <= cumulative_weight:
+			return limb
+			
+	return "torso" 
+	
 func stamina_check():
 	var current_stamina = StatManager.get_amount("stamina")
 	

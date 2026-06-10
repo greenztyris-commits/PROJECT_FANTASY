@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b036ywjscjr7g" path="res://player/skill/skill_ui/skill_ui.tscn" id="6_5a5ce"]
 [ext_resource type="PackedScene" uid="uid://cqsjgqsal3eyp" path="res://main_system/building/building_ui/building_ui.tscn" id="7_vwrq7"]
 [ext_resource type="PackedScene" uid="uid://c316rhxbsdcfk" path="res://main_system/chest/chest_scene/storage_ui.tscn" id="8_agt62"]
+[ext_resource type="PackedScene" uid="uid://co6ysobbf0oe" path="res://player/player_core/player_system/body_part/body.tscn" id="9_0f4yo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6hjxf"]
 bg_color = Color(0.24840015, 0.24840021, 0.24840006, 1)
@@ -166,5 +167,7 @@ position = Vector2(1, 434)
 [node name="BuildingUi" parent="." unique_id=681904102 instance=ExtResource("7_vwrq7")]
 
 [node name="storage_ui" parent="." unique_id=1969008893 instance=ExtResource("8_agt62")]
+
+[node name="Body" parent="." unique_id=1968856248 instance=ExtResource("9_0f4yo")]
 
 [connection signal="gui_input" from="Control" to="Control" method="_on_gui_input"]

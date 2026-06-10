@@ -1,1 +1,1 @@
-res://main_system/building/building_data/building_data.gd
+res://player/player_core/player_system/body_part/data/disease_data/disease_data.gd
