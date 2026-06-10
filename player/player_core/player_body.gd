@@ -238,33 +238,34 @@ func get_contextual_speed(input_dir: Vector2) -> float:
 func _on_player_died() -> void:
 	print("💀 Death sequence initiated...")
 	
-	# Look directly inside the player node tree (NOT the global tree)
 	var player_inv_node: Node = null
 	
-	# node attached to your player character body scene!
-	if has_node("PlayerInventory"):
-		player_inv_node = get_node("PlayerInventory")
-	elif has_node("Inventory"):
-		var test_node = get_node("Inventory")
-		# Safety check: Ensure this node doesn't belong to the StorageBoxUI
-		if not test_node.get_parent() is Panel or not test_node.is_in_group("storage_box_ui_layer"):
-			player_inv_node = test_node
-			
-	if player_inv_node == null:
+	if has_node("Inventory"):
+		player_inv_node = get_node("Inventory")
+	elif has_node("InventoryComponent"):
+		player_inv_node = get_node("InventoryComponent")
+	else:
 		for child in get_children():
-			if "current_inventory_data" in child and not child.get_parent().name.contains("Storage"):
+			if "current_inventory_data" in child or child.name.to_lower().contains("inv"):
 				player_inv_node = child
+				break
+				
+	if player_inv_node == null:
+		var inventory_nodes = get_tree().get_nodes_in_group("inventory_main")
+		for inv in inventory_nodes:
+			if not "is_chest" in inv or not inv.is_chest:
+				player_inv_node = inv
 				break
 
 	if player_inv_node and player_inv_node.current_inventory_data:
 		var backpack_data = player_inv_node.current_inventory_data
-		print("🎒 Verified Player Inventory Found! Dropping backpack items: ", backpack_data.items.size())
+		print("🎒 Found inventory! Wiping and dropping slots: ", backpack_data.items.size())
 		
 		for i in range(backpack_data.items.size()):
 			var current_item = backpack_data.items[i]
 			
 			if current_item != null:
-				print("📦 Dropping item out of player slot index: ", i)
+				print("📦 Instantiating physical ground drop for slot index: ", i)
 				
 				if ground_item_scene:
 					var drop = ground_item_scene.instantiate()
@@ -280,7 +281,7 @@ func _on_player_died() -> void:
 		if player_inv_node.has_method("populate_grid"):
 			player_inv_node.populate_grid()
 	else:
-		push_error("❌ CRITICAL: Player death sequence could not isolate the player's backpack node!")
+		push_error("❌ CRITICAL FAILURE: Could not locate your inventory node data on player death! Check scene tree.")
 
 	if ReManager.has_method("show_death_screen"):
 		ReManager.show_death_screen()
