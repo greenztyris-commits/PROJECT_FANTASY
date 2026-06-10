@@ -1,3 +1,4 @@
+res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
 res://main_system/building/slot/
@@ -19,4 +20,3 @@ res://
 res://player/inv/inv_ui/
 res://player/inv/
 res://player/crafting/crafting_recipe/
-res://player/player_core/stat/
