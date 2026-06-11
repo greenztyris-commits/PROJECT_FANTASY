@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="statusData" format=3 uid="uid://dt04tfms67mkf"]
+
+[ext_resource type="Script" uid="uid://cynbx5wubc5lk" path="res://player/player_core/player_system/body_part/data/status_data/status_data.gd" id="1_qmbaq"]
+[ext_resource type="Texture2D" uid="uid://bhqnt4bmgghos" path="res://asset/effect/disease_texture.png" id="2_u2dgm"]
+
+[resource]
+script = ExtResource("1_qmbaq")
+name = "posion"
+texture = ExtResource("2_u2dgm")
+damage_body = true
+damage_amount = 10.0
+metadata/_custom_type_script = "uid://cynbx5wubc5lk"

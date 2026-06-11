@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://co6ysobbf0oe"]
+
+[ext_resource type="Script" uid="uid://if0v471a7ahm" path="res://player/player_core/player_system/body_part/body.gd" id="1_ngerm"]
+[ext_resource type="Texture2D" uid="uid://bp43pcaqnsjlp" path="res://asset/entities/body_test.png" id="2_nhbih"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21eai"]
+bg_color = Color(0.43770704, 0.3600154, 0.31512544, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfsx4"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(402.15823, 0, 200.5817, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qv24n"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(201.76466, 0, 200.58171, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbfng"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(0, 0, 201.76466, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8l33"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(601.464, 0, 199.11761, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gjwc"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(999.6993, 0, 200.30072, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anpuv"]
+atlas = ExtResource("2_nhbih")
+region = Rect2(802.0457, 0, 200.58167, 400)
+
+[node name="Body" type="Control" unique_id=1968856248 groups=["body_ui_group"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ngerm")
+
+[node name="ui" type="Control" parent="." unique_id=1820661687]
+anchors_preset = 0
+offset_right = 605.0
+offset_bottom = 645.0
+
+[node name="Panel" type="Panel" parent="ui" unique_id=1263928546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="disease" type="PanelContainer" parent="ui/Panel" unique_id=1414629306]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -401.0
+offset_bottom = 70.0
+grow_horizontal = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ui/Panel/disease" unique_id=101518733]
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="ui/Panel/disease/ScrollContainer" unique_id=1404705778]
+layout_mode = 2
+columns = 8
+
+[node name="Panel" type="Panel" parent="ui/Panel" unique_id=1540873311]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 113.0
+offset_right = 598.0
+offset_bottom = 494.0
+
+[node name="body" type="Control" parent="." unique_id=2021561153]
+anchors_preset = 0
+offset_right = 202.0
+offset_bottom = 398.0
+
+[node name="Panel" type="PanelContainer" parent="body" unique_id=961708384]
+custom_minimum_size = Vector2(201, 400)
+layout_mode = 0
+offset_right = 201.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_21eai")
+
+[node name="head" type="TextureRect" parent="body/Panel" unique_id=1167083040]
+layout_mode = 2
+texture = SubResource("AtlasTexture_sfsx4")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="head_bar" type="ProgressBar" parent="body/Panel/head" unique_id=488363466]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 31.0
+offset_right = 124.0
+offset_bottom = 40.0
+max_value = 1000.0
+show_percentage = false
+
+[node name="right_arm" type="TextureRect" parent="body/Panel" unique_id=53665822]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qv24n")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="rightarm_bar" type="ProgressBar" parent="body/Panel/right_arm" unique_id=47982204]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 129.0
+offset_right = 67.0
+offset_bottom = 138.0
+max_value = 1000.0
+show_percentage = false
+
+[node name="left_arm" type="TextureRect" parent="body/Panel" unique_id=1246755248]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbfng")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="leftarm_bar" type="ProgressBar" parent="body/Panel/left_arm" unique_id=464545393]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 129.0
+offset_right = 197.0
+offset_bottom = 138.0
+max_value = 1000.0
+show_percentage = false
+
+[node name="torso" type="TextureRect" parent="body/Panel" unique_id=1469542724]
+layout_mode = 2
+texture = SubResource("AtlasTexture_t8l33")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="torso_bar" type="ProgressBar" parent="body/Panel/torso" unique_id=662256086]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 101.0
+offset_right = 125.0
+offset_bottom = 110.0
+max_value = 1000.0
+show_percentage = false
+
+[node name="left_leg" type="TextureRect" parent="body/Panel" unique_id=658194711]
+layout_mode = 2
+texture = SubResource("AtlasTexture_4gjwc")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="leftleg_bar" type="ProgressBar" parent="body/Panel/left_leg" unique_id=126038763]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 278.0
+offset_right = 150.0
+offset_bottom = 287.0
+max_value = 1000.0
+show_percentage = false
+
+[node name="right_leg" type="TextureRect" parent="body/Panel" unique_id=758919527]
+layout_mode = 2
+texture = SubResource("AtlasTexture_anpuv")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="rightleg_bar" type="ProgressBar" parent="body/Panel/right_leg" unique_id=206623578]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 258.0
+offset_right = 97.0
+offset_bottom = 267.0
+max_value = 1000.0
+show_percentage = false

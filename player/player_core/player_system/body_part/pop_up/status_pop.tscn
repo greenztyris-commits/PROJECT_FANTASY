@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dh7vrid72nhh1"]
+
+[ext_resource type="Script" uid="uid://ca3m26uqhht04" path="res://player/player_core/player_system/body_part/pop_up/disease_pop.gd" id="1_vwcxb"]
+
+[node name="disease_pop" type="Control" unique_id=1238553596]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vwcxb")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1860706139]
+layout_mode = 0
+
+[node name="mes_pop" type="PopupPanel" parent="PanelContainer" unique_id=1806003552]
+unique_name_in_owner = true
+oversampling_override = 1.0
+size = Vector2i(200, 100)
+visible = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/mes_pop" unique_id=346411866]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 196.0
+offset_bottom = 96.0
+
+[node name="name" type="Label" parent="PanelContainer/mes_pop/VBoxContainer" unique_id=1728587455]
+layout_mode = 2
+
+[node name="description" type="Label" parent="PanelContainer/mes_pop/VBoxContainer" unique_id=2063309329]
+layout_mode = 2

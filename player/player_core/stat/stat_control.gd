@@ -18,6 +18,7 @@ extends Control
 @onready var skill_ui: CanvasLayer = $"../SkillUi"
 @onready var building_ui: Control = $"../BuildingUi"
 @onready var storage_ui: CanvasLayer = $"../storage_ui"
+@onready var body: Control = $"../Body"
 
 #togg
 var is_box : bool = false
@@ -39,7 +40,7 @@ func _ready() -> void:
 		storage_ui.visible = false
 		inv.visible = false
 	)
-	
+	body.visible = false
 	building_ui.visible = false
 	skill_ui.visible = false
 	crafting_ui.visible = false
@@ -115,7 +116,7 @@ func _input(event: InputEvent) -> void:
 		var current_state = inv.visible
 		inv.visible = not current_state
 		crafting_ui.visible = not current_state
-		
+		body.visible = false
 		skill_ui.visible = false
 		building_ui.visible = false
 		storage_ui.visible = false
@@ -128,6 +129,7 @@ func _input(event: InputEvent) -> void:
 		crafting_ui.visible = false
 		building_ui.visible = false
 		storage_ui.visible = false
+		body.visible = false
 		if is_box: SignalBoot.close_chest.emit()
 
 
@@ -138,10 +140,12 @@ func _input(event: InputEvent) -> void:
 		inv.visible = false
 		crafting_ui.visible = false
 		storage_ui.visible = false
+		body.visible = false
 		if is_box: SignalBoot.close_chest.emit()
 		
 		if building_ui.visible:
 			SignalBoot.request_ui_check.emit()
+		
 
 
 	elif event.is_action_pressed("interact"):
@@ -149,6 +153,20 @@ func _input(event: InputEvent) -> void:
 		if is_box and storage_ui.visible:
 			SignalBoot.close_chest.emit()
 			print("🔒 Storage Box closed via master control input key.")
+	
+	elif  event.is_action_pressed("physical"):
+		var current_state = body.visible
+		body.visible = not current_state
+		building_ui.visible = false
+		skill_ui.visible = false
+		inv.visible = false
+		crafting_ui.visible = false
+		storage_ui.visible = false
+		if is_box: SignalBoot.close_chest.emit()
+		
+		if building_ui.visible:
+			SignalBoot.request_ui_check.emit()
+
 
 
 
