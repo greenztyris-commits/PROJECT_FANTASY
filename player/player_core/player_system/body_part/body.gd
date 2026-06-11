@@ -25,6 +25,7 @@ const STATUS_PERK_SCENE = preload("res://player/player_core/player_system/perk/d
 func _ready() -> void:
 	#connect the body stat to the function (this is important)
 	BodyManager.resource_changed.connect(ui_update)
+	SignalBoot.effect_remove.connect(func(): remove_status("poisioning"))
 	ui_start()
 	pass
 
@@ -126,7 +127,44 @@ func on_health_change(limb_type: String, status: String) -> void:
 			"l_arm", "r_arm":
 				pass
 
-
+func remove_status(resource_name: String) -> void:
+	var target_node: Node = null
+	
+	
+	for existing_perk in get_tree().get_nodes_in_group("active_perks"):
+		if existing_perk.has_meta("status_id") and existing_perk.get_meta("status_id") == resource_name:
+			target_node = existing_perk
+			break
+			
+	if target_node == null:
+		print("ℹ️ Status '", resource_name, "' isn't active on the player. Nothing to remove.")
+		return
+		
+	
+	var perk_res = target_node.perk if "perk" in target_node else null
+	
+	if perk_res:
+		print("🧼 Reversing status effects for: ", resource_name)
+		
+		# Reverse Flat Stat Reductions / Debuffs
+		# If it lowered your stamina by 30, we add 30 back!
+		if "stat_debuffs" in perk_res and perk_res.stat_debuffs != null:
+			for stat_name in perk_res.stat_debuffs.keys():
+				var penalty_amount = perk_res.stat_debuffs[stat_name]
+				
+				if StatManager.has_method("add_resource"):
+					StatManager.add_resource(stat_name, penalty_amount)
+				else:
+					var current_val = StatManager.get_amount(stat_name)
+					StatManager.set_resource(stat_name, current_val + penalty_amount)
+				print("📈 Restored Debuff: Added back ", penalty_amount, " to ", stat_name)
+				
+		
+		if "stat_boost" in perk_res and "boost_amount" in perk_res:
+			if StatManager.has_method("spend_resource"):
+				StatManager.spend_resource(perk_res.stat_boost, perk_res.boost_amount)
+	target_node.queue_free()
+	print("🗑️ Visual status badge removed from layout: ", resource_name)
 
 func effect_terminal(perk_res: statusData) -> void:
 	if perk_res == null : return

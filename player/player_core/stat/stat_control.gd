@@ -48,12 +48,14 @@ func _ready() -> void:
 	storage_ui.visible = false 
 	
 	on_start()
+	SignalBoot.hour_pass.connect(player_imunity)
 	StatManager.resource_changed.connect(update_ui)
 
 func _process(delta: float) -> void:
 	stat_add(delta)
 	stat_spend(delta)
 	stat_change()
+	player_healing(delta)
 
 func update_ui(type: String, amount: float) -> void:
 	var amount_string := str(amount)
@@ -74,6 +76,30 @@ func update_ui(type: String, amount: float) -> void:
 		"sleepness":
 			sleepness_bar.value = amount
 			sleepness_amount.text = amount_string
+
+func player_imunity():
+	var limbs = ["head", "torso", "l_arm", "r_arm", "l_leg", "r_leg"]
+	for limb in limbs:
+		if BodyManager.get_amount(limb)>999:
+			SignalBoot.effect_remove.emit()
+
+
+func player_healing(delta: float):
+	var limbs = ["head", "torso", "l_arm", "r_arm", "l_leg", "r_leg"]
+	#spend
+	var hunger_ =StatManager.spend_resource("hunger",2*delta)
+	var thirst_ =StatManager.spend_resource("thirst",2*delta)
+	var stam_=StatManager.spend_resource("stamina",2*delta)
+	for limb in limbs:
+		if BodyManager.get_amount(limb)<=999:
+			@warning_ignore("standalone_expression")
+			hunger_
+			@warning_ignore("standalone_expression")
+			thirst_
+			@warning_ignore("standalone_expression")
+			stam_
+			BodyManager.add_resource(limb,1)
+		
 
 func update_stat_color(stat_node: CanvasItem, value: float):
 	if value < 100.0:

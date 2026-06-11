@@ -74,7 +74,8 @@ func prepare_for_scene_change():
 #the command term
 func process_command(cmd: String):
 	match cmd:
-		#npc
+		"remove_effect":
+			SignalBoot.effect_remove.emit()
 		"add_schematic":
 			SignalBoot._add_recipe.emit()
 		"dies":

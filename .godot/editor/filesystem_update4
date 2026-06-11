@@ -1,1 +1,6 @@
-res://player/player_core/player_body.gd
+res://player/player_core/stat/stat_control.gd
+res://player/player_core/player_system/body_part/body.gd
+res://player/inv/inv_ui/inventory/inv.tscn
+res://debug/debug_menu.gd
+res://player/inv/inv_ui/inventory/inv_manager.gd
+res://autoload/signal_boot.gd

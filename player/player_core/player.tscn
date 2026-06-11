@@ -87,7 +87,6 @@ script = ExtResource("1_q7s68")
 [node name="player_body" type="CharacterBody2D" parent="." unique_id=198832633 node_paths=PackedStringArray("body_status_ui") groups=["player"]]
 z_index = 1
 y_sort_enabled = true
-scale = Vector2(0.5, 0.5)
 collision_layer = 3
 collision_mask = 7
 script = ExtResource("2_i3pqv")
@@ -110,14 +109,13 @@ hframes = 5
 texture = ExtResource("2_7h3xc")
 
 [node name="weapon_holder" type="Sprite2D" parent="player_body" unique_id=221100154]
-position = Vector2(34, 1)
+position = Vector2(42.000008, 3.8146973e-06)
 rotation = 2.2830734
 texture = ExtResource("4_3owxw")
 flip_h = true
 flip_v = true
 
 [node name="Camera2D" type="Camera2D" parent="player_body" unique_id=285030342]
-zoom = Vector2(2, 2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player_body" unique_id=24881598]
 libraries/ = SubResource("AnimationLibrary_ce8yl")

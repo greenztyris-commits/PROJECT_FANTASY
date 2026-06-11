@@ -3,6 +3,9 @@ extends Node
 signal on_run 
 @warning_ignore("unused_signal")
 signal hour_pass
+#effect remove
+@warning_ignore("unused_signal")
+signal effect_remove
 #item signal
 @warning_ignore("unused_signal")
 signal item_removed(item_node: Node, source_inventory_data: InventoryData)

@@ -164,7 +164,32 @@ func _on_drop_pressed() -> void:
 	
 	_on_food_item_received(null)
 
-
+func use_consumable_item(item_name: String) -> void:
+	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
+	
+	if body_ui == null:
+		print("❌ Cannot find body_ui_group to apply item effects!")
+		return
+		
+	match item_name:
+		"antidote", "charcoal_tablets":
+			print("🧪 Curing poison!")
+			if body_ui.has_method("remove_status"):
+				body_ui.remove_status("poison") 
+				
+		"medkit", "bandage":
+			print("🩹 Applying trauma gear... Clearing bleed conditions and stabilizing limbs!")
+			if body_ui.has_method("remove_status"):
+				body_ui.remove_status("bleeding")
+				body_ui.remove_status("broken_bone")
+				
+			if body_ui.has_method("add_status"):
+				body_ui.add_status("full_recovery") 
+				
+		"antibiotics":
+			print("💊 Processing infection clearance protocols...")
+			if body_ui.has_method("remove_status"):
+				body_ui.remove_status("infection")
 
 func _on_eat_pressed() -> void:
 	if not current_item_node or not item_data:
@@ -172,9 +197,16 @@ func _on_eat_pressed() -> void:
 		return
 		
 	var saved_food_stats: ItemData = item_data
+	
+	var clean_item_name = saved_food_stats.item_name.to_lower()
+	use_consumable_item(clean_item_name)
+	
+	# Consume item and update standard baseline metrics (Hunger/Thirst)
 	SignalBoot.remove_item.emit(current_item_node, 1)
 	food_effect_terminal(saved_food_stats)
+	
 	print("Player consumed 1 x ", saved_food_stats.item_name)
+	
 	if current_item_node and "amount" in current_item_node and current_item_node.amount > 0:
 		update_context_menu_visibility(saved_food_stats)
 	else:
