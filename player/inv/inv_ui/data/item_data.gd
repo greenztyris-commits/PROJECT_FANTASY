@@ -37,6 +37,11 @@ enum equip_slot_type { NONE = 0, HEAD = 1, BODY = 2, LEG = 3, ARM = 4, ACTIVE = 
 @export_group("potion")
 @export var HEATLH: int
 @export var STAMINA: int
+# Inside item_data.gd
+@export_group("Material Yield")
+@export var is_crafting_resource: bool = false
+@export var resource_type: String = "" 
+@export var yield_amount: int = 5    
 @export_group("Crafting & Recipes")
 @export var craft_time: float 
 @export var recipe : Array[ItemData]

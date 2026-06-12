@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dbhudnh57u71w"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_x17o6"]
+[ext_resource type="Texture2D" uid="uid://dr8dbin4xqfk0" path="res://asset/resources/res_test.png" id="2_7noi5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oerb"]
+atlas = ExtResource("2_7noi5")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_x17o6")
+item_name = "wood"
+texture = SubResource("AtlasTexture_7oerb")
+is_crafting_resource = true
+resource_type = "wood"
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

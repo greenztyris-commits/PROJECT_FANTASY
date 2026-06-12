@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://p2yadjjqliru"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_uqii1"]
+[ext_resource type="Texture2D" uid="uid://dr8dbin4xqfk0" path="res://asset/resources/res_test.png" id="2_lrd2p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djvqx"]
+atlas = ExtResource("2_lrd2p")
+region = Rect2(128, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_uqii1")
+item_name = "scrap"
+texture = SubResource("AtlasTexture_djvqx")
+is_crafting_resource = true
+resource_type = "scrap"
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

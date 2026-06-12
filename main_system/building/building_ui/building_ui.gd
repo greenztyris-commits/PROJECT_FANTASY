@@ -9,6 +9,12 @@ extends Control
 @onready var furniture: TextureRect = $Panel/selection_panel/VBoxContainer/furniture
 @onready var work_shop: TextureRect = $Panel/selection_panel/VBoxContainer/work_shop
 
+@onready var wood_: Label = $Panel2/Label2/wood_
+@onready var stone_: Label = $Panel2/Label3/stone_
+@onready var scrap_: Label = $Panel2/Label4/scrap_
+@onready var carrot_seed: Label = $Panel2/Label5/carrot_seed
+
+
 @onready var ingredients_container: HBoxContainer = $PanelContainer/Panel/HBoxContainer
 @onready var v_box_container: VBoxContainer = $Panel/building_panel/PanelContainer/ScrollContainer/VBoxContainer
 
@@ -18,11 +24,11 @@ const BUILDING_PERK_SCENE = preload("res://main_system/building/slot/building_pe
 var required_mats: Dictionary = {}
 
 func _ready() -> void:
-	# Link selection brokers
+	ui_start()
+	ResManager.resource_changed.connect(ui_display)
 	SignalBoot.building_selected.connect(building_cost_display)
 	_clear_cost_display()
 	add_recipe("bonfire")
-	add_recipe("test2")
 	add_recipe("farming_plot")
 	add_recipe("wooden_box")
 
@@ -73,6 +79,19 @@ func building_cost_display(data: BuildingData):
 					slot.set_amount_needed(1)
 					
 	
+func ui_display(type: String,amount: float):
+	match type :
+		"wood": wood_.text = str(amount)
+		"stone": stone_.text = str(amount)
+		"scrap": scrap_.text = str(amount)
+		"carrot_seed": carrot_seed.text = str(amount)
+func ui_start():
+	wood_.text = str(ResManager.get_amount("wood"))
+	stone_.text = str(ResManager.get_amount("stone"))
+	scrap_.text =str(ResManager.get_amount("scrap"))
+	carrot_seed.text =str(ResManager.get_amount("carrot_seed"))
+
+
 
 func _update_label_color(label_node: Label, resource_type: String, amount_needed: int) -> void:
 	if label_node == null: return

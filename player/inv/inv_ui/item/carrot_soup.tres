@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://desj81g0qjg4e"]
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_25eit"]
+[ext_resource type="Resource" uid="uid://jpsw8ju86a68" path="res://player/inv/inv_ui/item/carrot.tres" id="2_volrb"]
 [ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/food/meal_test.png" id="2_wjvfw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_volrb"]
@@ -18,4 +19,6 @@ HUNGER = 300
 THISRT = 200
 SANITY = 150
 SLEEPNESS = 90
+craft_time = 5.0
+recipe = Array[ExtResource("1_25eit")]([ExtResource("2_volrb")])
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

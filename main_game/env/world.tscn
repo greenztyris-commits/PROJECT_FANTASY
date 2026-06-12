@@ -1,10 +1,12 @@
 [gd_scene format=4 uid="uid://ci15bat3rpjw8"]
 
+[ext_resource type="Script" uid="uid://dq4ih45k5jqvm" path="res://main_game/env/world.gd" id="1_tjakt"]
 [ext_resource type="Texture2D" uid="uid://bwq1awipy5846" path="res://asset/sprite_sheet/tilemap/tile_map_test (2).png" id="1_tsb4k"]
 [ext_resource type="PackedScene" uid="uid://b2vjj58ctiaq5" path="res://player/player_core/player.tscn" id="2_6tbvo"]
 [ext_resource type="Texture2D" uid="uid://brip2tg0xyq11" path="res://asset/structure/wooden_wall.png" id="2_o7437"]
 [ext_resource type="PackedScene" uid="uid://cq5gljf8cadv6" path="res://enemy/enemy_core/enemy.tscn" id="3_6tbvo"]
 [ext_resource type="PackedScene" uid="uid://chr71ffajj4w8" path="res://enemy/entities/rotter.tscn" id="4_tsb4k"]
+[ext_resource type="PackedScene" uid="uid://daa7jxx644kep" path="res://main_system/item_spawn/item_pos.tscn" id="7_w5gqw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o7437"]
 texture = ExtResource("1_tsb4k")
@@ -310,6 +312,7 @@ terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_xkwmm")
 
 [node name="world" type="Node2D" unique_id=1558969780]
+script = ExtResource("1_tjakt")
 metadata/_edit_vertical_guides_ = [7325.0]
 
 [node name="GROUND" type="TileMapLayer" parent="." unique_id=1706493593]
@@ -331,3 +334,6 @@ position = Vector2(145, -206)
 
 [node name="state_boot" parent="." unique_id=1264283291 instance=ExtResource("4_tsb4k")]
 position = Vector2(-292, -718)
+
+[node name="item_pos" parent="." unique_id=1343017873 instance=ExtResource("7_w5gqw")]
+position = Vector2(-127, 47)

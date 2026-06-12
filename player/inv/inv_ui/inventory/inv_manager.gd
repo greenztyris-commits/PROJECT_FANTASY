@@ -173,12 +173,10 @@ func use_consumable_item(item_name: String) -> void:
 		
 	match item_name:
 		"antidote", "charcoal_tablets":
-			print("🧪 Curing poison!")
 			if body_ui.has_method("remove_status"):
 				body_ui.remove_status("poison") 
 				
 		"medkit", "bandage":
-			print("🩹 Applying trauma gear... Clearing bleed conditions and stabilizing limbs!")
 			if body_ui.has_method("remove_status"):
 				body_ui.remove_status("bleeding")
 				body_ui.remove_status("broken_bone")
@@ -187,7 +185,6 @@ func use_consumable_item(item_name: String) -> void:
 				body_ui.add_status("full_recovery") 
 				
 		"antibiotics":
-			print("💊 Processing infection clearance protocols...")
 			if body_ui.has_method("remove_status"):
 				body_ui.remove_status("infection")
 

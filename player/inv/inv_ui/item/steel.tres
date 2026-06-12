@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://c4vxqcby8wjhx"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_c7ofq"]
+[ext_resource type="Texture2D" uid="uid://4emm54kjjmxd" path="res://asset/resources/resources-test.png" id="2_jvbkt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxuct"]
+atlas = ExtResource("2_jvbkt")
+region = Rect2(64, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_c7ofq")
+item_name = "steel"
+texture = SubResource("AtlasTexture_bxuct")
+is_stackable = true
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

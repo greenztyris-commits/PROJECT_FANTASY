@@ -1,14 +1,14 @@
+Label
+Panel
+Marker2D
 PointLight2D
 LightOccluder2D
 TileMapLayer
 Node2D
 Control
 Button
-Label
-Panel
 CanvasLayer
 CollisionShape2D
 Area2D
 Sprite2D
 GridContainer
-StaticBody2D

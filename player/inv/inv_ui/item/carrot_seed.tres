@@ -7,5 +7,7 @@
 script = ExtResource("1_4dsrs")
 item_name = "carrot seed"
 texture = ExtResource("2_jsrbq")
-is_stackable = true
+is_crafting_resource = true
+resource_type = "carrot_seed"
+yield_amount = 1
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

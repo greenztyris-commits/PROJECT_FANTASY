@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://daa7jxx644kep"]
+
+[ext_resource type="Script" uid="uid://dnyqf2aqcqwff" path="res://main_system/item_spawn/item_pos.gd" id="1_74bug"]
+
+[node name="item_pos" type="Marker2D" unique_id=1343017873]
+script = ExtResource("1_74bug")

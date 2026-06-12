@@ -101,6 +101,8 @@ func player_healing(delta: float):
 			BodyManager.add_resource(limb,1)
 		
 
+
+
 func update_stat_color(stat_node: CanvasItem, value: float):
 	if value < 100.0:
 		stat_node.modulate = Color.RED

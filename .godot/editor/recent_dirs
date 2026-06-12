@@ -1,3 +1,7 @@
+res://player/inv/inv_ui/item/
+res://main_system/item_spawn/data/
+res://main_system/item_spawn/
+C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
@@ -9,14 +13,10 @@ res://player/player_core/autoload/
 res://autoload/
 res://player/player_core/player_system/
 res://player/inv/inv_ui/slot/
-res://player/inv/inv_ui/item/
 res://
 res://main_system/building/building_res/
 res://main_system/chest/chest_scene/
 res://main_system/building/building_res/building/
 res://enemy/component/
-res://player/inv/inv_ui/item/
 res://
 res://player/inv/inv_ui/
-res://player/inv/
-res://player/crafting/crafting_recipe/
