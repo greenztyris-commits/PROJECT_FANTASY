@@ -11,5 +11,5 @@ func _ready() -> void:
 
 # 🔍 Checks if the point is empty and ready for a fresh item roll
 func is_empty() -> bool:
-	# If nothing was ever spawned, or the spawned item was deleted (queue_free'd via pickup)
+	
 	return current_spawned_item == null or not is_instance_valid(current_spawned_item)

@@ -18,6 +18,7 @@ func _ready() -> void:
 
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
+	
 
 func _update_visuals() -> void:
 	if item_data and sprite_2d:
@@ -46,6 +47,23 @@ func _on_body_exited(body: Node2D) -> void:
 	if is_player:
 		player_is_hovering = false
 		print("Player left pickup zone.")
+
+# Inside your dropped_item.gd script
+@export var despawn_time_seconds: float = 300.0 # 5 minutes by default
+
+
+func _start_despawn_timer() -> void:
+	var life_timer = Timer.new()
+	life_timer.wait_time = despawn_time_seconds
+	life_timer.one_shot = true
+	life_timer.autostart = true
+	
+	# Connect the timer to automatically delete the item when it runs out
+	life_timer.timeout.connect(func():
+		print("⏳ Item '", item_data.item_name, "' expired and despawned from the ground.")
+		queue_free()
+	)
+	add_child(life_timer)
 
 func _process_direct_pickup() -> void:
 	if not item_data:

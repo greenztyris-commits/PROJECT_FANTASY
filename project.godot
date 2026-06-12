@@ -29,6 +29,7 @@ BuildingPop="*uid://b3ficcv24u0ta"
 BodyManager="*uid://beuwvuwavwlxw"
 StatusPop="*uid://dh7vrid72nhh1"
 ItemSpawner="*uid://dfc8ga4lkj1ok"
+EntitySpawner="*uid://cd2qong3401hk"
 
 [display]
 

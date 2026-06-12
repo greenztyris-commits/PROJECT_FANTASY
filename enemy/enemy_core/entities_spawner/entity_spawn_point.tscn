@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://y4yayepcd36v"]
+
+[ext_resource type="Script" uid="uid://bbpfhqid4rkvc" path="res://enemy/enemy_core/entities_spawner/entity_spawn_point.gd" id="1_jypx3"]
+
+[node name="EntitySpawnPoint" type="Marker2D" unique_id=1748379947]
+script = ExtResource("1_jypx3")

@@ -12,6 +12,7 @@ offset_right = -852.0
 offset_bottom = -598.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(423, -57)
 script = ExtResource("1_jm4gt")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1639833400]

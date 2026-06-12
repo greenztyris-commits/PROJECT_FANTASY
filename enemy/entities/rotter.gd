@@ -28,6 +28,7 @@ var investigate_timer: float = 0.0
 var wander_timer: float = 0.0
 
 func _ready() -> void:
+	add_to_group("enemies")
 	if health_comp:
 		health_comp.max_health = max_health
 		health_comp.current_health = max_health
@@ -111,7 +112,6 @@ func _on_noise_heard(pos, _loudness):
 	is_investigating = true
 
 func _on_entity_death() -> void:
-	print("💀 Enemy defeated. Fetching absolute visual position...")
 
 	var true_death_pos: Vector2 = global_position
 	if has_node("torso_sprite"):
