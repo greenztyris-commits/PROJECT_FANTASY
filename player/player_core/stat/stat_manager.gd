@@ -23,18 +23,18 @@ var stats = {
 	"pierce":0.0,
 	"blunt": 0.0,
 	#health
-	"health":0.0
-	
+	"health":0.0,
+	"level": 0.0
 }
 
 var stat_limits = {
 	"hunger": Vector2(0, 1000),
 	"thirst": Vector2(0, 1000),
 	"stamina": Vector2(0,1000),
-	"exp": Vector2(0,1000),
+	"exp": Vector2(0,2000),
 	"sanity": Vector2(0,1000),
 	"sleepness":Vector2(0,1000),
-	
+	"level": Vector2(0,400)
 
 }
 

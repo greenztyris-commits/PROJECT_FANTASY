@@ -10,6 +10,15 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owxw"]
 radius = 32.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q7s68"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3nb07"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ce8yl"]
+light_mode = 1
+
 [sub_resource type="Animation" id="Animation_3owxw"]
 length = 0.001
 tracks/0/type = "value"
@@ -80,6 +89,17 @@ _data = {
 &"walk": SubResource("Animation_3nb07")
 }
 
+[sub_resource type="Gradient" id="Gradient_2i2ud"]
+offsets = PackedFloat32Array(0.22289157, 0.4939759, 0.6506024)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebpu"]
+gradient = SubResource("Gradient_2i2ud")
+width = 1000
+height = 1000
+fill = 1
+fill_from = Vector2(0.5043478, 0.5043478)
+
 [node name="player" type="Node2D" unique_id=632749972]
 y_sort_enabled = true
 script = ExtResource("1_q7s68")
@@ -100,15 +120,18 @@ shape = SubResource("CircleShape2D_3owxw")
 [node name="Timer" type="Timer" parent="player_body" unique_id=415773993]
 
 [node name="leg" type="Sprite2D" parent="player_body" unique_id=123153646]
+material = SubResource("CanvasItemMaterial_q7s68")
 position = Vector2(4, 0)
 texture = ExtResource("3_cge52")
 flip_h = true
 hframes = 5
 
 [node name="torso" type="Sprite2D" parent="player_body" unique_id=787162693]
+material = SubResource("CanvasItemMaterial_3nb07")
 texture = ExtResource("2_7h3xc")
 
 [node name="weapon_holder" type="Sprite2D" parent="player_body" unique_id=221100154]
+material = SubResource("CanvasItemMaterial_ce8yl")
 position = Vector2(42.000008, 3.8146973e-06)
 rotation = 2.2830734
 texture = ExtResource("4_3owxw")
@@ -120,6 +143,13 @@ flip_v = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player_body" unique_id=24881598]
 libraries/ = SubResource("AnimationLibrary_ce8yl")
 
+[node name="PointLight2D" type="PointLight2D" parent="player_body" unique_id=1111880406]
+texture = SubResource("GradientTexture2D_2ebpu")
+
 [node name="player_stat" parent="." unique_id=83034936 groups=["player_inventory"] instance=ExtResource("3_7h3xc")]
+
+[node name="exp" parent="player_stat/Control/Panel/Panel" parent_id_path=PackedInt32Array(83034936, 827964976) index="0" unique_id=1753944356]
+offset_right = 39.0
+offset_bottom = 153.0
 
 [editable path="player_stat"]

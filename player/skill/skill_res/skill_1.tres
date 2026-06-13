@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="skillResource" format=3 uid="uid://dp1xmbx0e8dev"]
 
 [ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="1_21kqa"]
-[ext_resource type="Resource" uid="uid://nhk8b5iie63m" path="res://player/crafting/crafting_recipe/steel_axe.tres" id="2_21kqa"]
+[ext_resource type="Resource" uid="uid://cago7hbgon1k" path="res://player/crafting/crafting_recipe/carrot_soup.tres" id="2_21kqa"]
 [ext_resource type="Script" uid="uid://c86j35dl4r8yw" path="res://player/skill/skill_data/skill_data.gd" id="3_ib3si"]
 [ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/food/meal_test.png" id="4_q12an"]
 

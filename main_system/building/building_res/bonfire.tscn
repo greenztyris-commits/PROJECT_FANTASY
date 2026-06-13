@@ -4,6 +4,154 @@
 [ext_resource type="Script" uid="uid://dhbxdl603y38q" path="res://main_system/building/building_res/born_fire.gd" id="2_1qagf"]
 [ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/furniture/born_fire_test1.png" id="2_uqcva"]
 
+[sub_resource type="Gradient" id="Gradient_jomsv"]
+offsets = PackedFloat32Array(0.5481928, 0.6686747, 0.75301206)
+colors = PackedColorArray(1, 0.74635917, 0.65275013, 1, 0.5837528, 0.3585739, 0.2858141, 1, 0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_asqq4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:texture:gradient")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("Gradient_jomsv")]
+}
+
+[sub_resource type="Animation" id="Animation_ua08o"]
+resource_name = "bonfire_bare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_dralp"]
+resource_name = "bonfire_burning"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 0.46666667, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [4, 3, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:texture:gradient")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.36, 0.49, 0.63, 0.76, 0.84, 0.91),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv")]
+}
+
+[sub_resource type="Animation" id="Animation_qjwhl"]
+resource_name = "bonfire_liting"
+length = 1.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.32, 0.58, 0.77),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:texture:gradient")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.58, 0.66, 0.71, 0.8, 0.86),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv")]
+}
+
+[sub_resource type="Animation" id="Animation_bxg0x"]
+resource_name = "bonfire_unlit"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26, 0.59, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:texture:gradient")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.07, 0.18, 0.47, 0.67, 0.82),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv"), SubResource("Gradient_jomsv")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7mbkb"]
+_data = {
+&"RESET": SubResource("Animation_asqq4"),
+&"bonfire_bare": SubResource("Animation_ua08o"),
+&"bonfire_burning": SubResource("Animation_dralp"),
+&"bonfire_liting": SubResource("Animation_qjwhl"),
+&"bonfire_unlit": SubResource("Animation_bxg0x")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aa8ip"]
+radius = 31.016125
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lfs2i"]
+gradient = SubResource("Gradient_jomsv")
+width = 250
+height = 250
+fill = 1
+fill_from = Vector2(0.51304346, 0.5217391)
+fill_to = Vector2(0.9217391, 0.08260869)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qagf"]
 radius = 102.01961
 
@@ -17,6 +165,20 @@ script = ExtResource("2_1qagf")
 texture = ExtResource("2_uqcva")
 hframes = 6
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BornFire" unique_id=1710970213]
+libraries/ = SubResource("AnimationLibrary_7mbkb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BornFire" unique_id=804914098]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BornFire/StaticBody2D" unique_id=2047997526]
+position = Vector2(-1, 2)
+shape = SubResource("CircleShape2D_aa8ip")
+
+[node name="PointLight2D" type="PointLight2D" parent="BornFire" unique_id=1362063538]
+position = Vector2(-7.000122, 2.999878)
+scale = Vector2(2.3314064, 2.4162502)
+texture = SubResource("GradientTexture2D_lfs2i")
+
 [node name="maintainer" type="Timer" parent="." unique_id=1354937896]
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=896160847]
@@ -28,8 +190,8 @@ theme_override_font_sizes/font_size = 6
 fill_mode = 3
 
 [node name="Area2D" type="Area2D" parent="." unique_id=218575752]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=717328526]
 shape = SubResource("CircleShape2D_1qagf")

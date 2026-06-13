@@ -12,7 +12,7 @@ var loot_table: Dictionary = {
 	"carrot_seed": [0.60, 2],       
 	"wooden_handle": [0.25, 1]       
 }
-
+@export var base_exp_reward: float = 150.0 
 @onready var movement_comp = $MovementComponent
 @onready var hearing_comp = $HearingComponent
 @onready var attack_comp = $AttackComponent
@@ -112,29 +112,59 @@ func _on_noise_heard(pos, _loudness):
 	is_investigating = true
 
 func _on_entity_death() -> void:
-
 	var true_death_pos: Vector2 = global_position
 	if has_node("torso_sprite"):
 		true_death_pos = get_node("torso_sprite").global_position
 	elif has_node("Sprite2D"):
 		true_death_pos = get_node("Sprite2D").global_position
 	calculate_and_drop_loot(true_death_pos)
-	
+	_award_experience_to_player()
 	queue_free()
 
-func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
+func _award_experience_to_player() -> void:
+	var player = get_tree().get_first_node_in_group("player")
 	
+	if player:
+		if player.has_method("exp_gain_comp"):
+			
+			var scaled_exp = player.exp_gain_comp(base_exp_reward)
+			
+			# Add the finalized scaled amount straight to your global data tracker
+			StatManager.add_resource("exp", scaled_exp)
+			print("📈 Player awarded: ", scaled_exp, " XP (Base was: ", base_exp_reward, ")")
+		else:
+			
+			StatManager.add_resource("exp", base_exp_reward)
+	else:
+		push_warning("⚠️ Experience dropped into the void! Could not locate a node in group 'player'.")
+
+
+func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 	var spawn_target = get_tree().current_scene
 	if not spawn_target: 
 		return
 
+	
+	var loot_multiplier: float = 1.0
+	var player = get_tree().get_first_node_in_group("player")
+	
+	if player and player.has_method("loot_gain_comp"):
+		loot_multiplier = player.loot_gain_comp() 
+	
 	for resource_name in loot_table.keys():
 		var drop_data = loot_table[resource_name]
 		var drop_chance: float = drop_data[0]
 		var max_amount: int = drop_data[1]
 		
-		if randf() <= drop_chance:
-			var final_amount = randi_range(1, max_amount)
+		
+		var final_drop_chance = drop_chance * loot_multiplier
+		
+		if randf() <= final_drop_chance:
+			
+			var modified_max = roundi(max_amount * loot_multiplier)
+			var final_amount = randi_range(1, modified_max)
+			
+			print("🎁 Loot Roll Passed for: ", resource_name, " | Qty: ", final_amount, " (Max Cap was boosted to: ", modified_max, ")")
 			
 			for i in range(final_amount):
 				var resource_path = "res://player/inv/inv_ui/item/" + resource_name + ".tres"
@@ -149,10 +179,7 @@ func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 				if loaded_item_data:
 					var world_item = WORLD_ITEM_SCENE.instantiate()
 					
-					
 					world_item.item_data = loaded_item_data
 					world_item.global_position = spawn_pos
 					
-					
 					spawn_target.add_child(world_item)
-					print("🎁 Loot dropped successfully at absolute world coordinates: ", spawn_pos)

@@ -1,8 +1,9 @@
+res://player/crafting/crafting_ingredient/
+C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://enemy/enemy_core/entities_spawner/data/
 res://player/inv/inv_ui/item/
 res://main_system/item_spawn/data/
 res://main_system/item_spawn/
-C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
@@ -20,4 +21,3 @@ res://main_system/chest/chest_scene/
 res://main_system/building/building_res/building/
 res://enemy/component/
 res://
-res://player/inv/inv_ui/

@@ -6,6 +6,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ki4e2"]
 radius = 82.006096
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_dkl25"]
+light_mode = 1
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_xdwkq"]
 radius = 184.69975
 
@@ -18,6 +21,7 @@ script = ExtResource("1_dkl25")
 shape = SubResource("CircleShape2D_ki4e2")
 
 [node name="Sprite2D" type="Sprite2D" parent="enemy_1" unique_id=894697994]
+material = SubResource("CanvasItemMaterial_dkl25")
 texture = ExtResource("2_yop3h")
 
 [node name="ProgressBar" type="ProgressBar" parent="enemy_1" unique_id=448451118]

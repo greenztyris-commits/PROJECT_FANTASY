@@ -74,6 +74,8 @@ func prepare_for_scene_change():
 #the command term
 func process_command(cmd: String):
 	match cmd:
+		"dex_100":
+			SkillManager.add_resource("DEX",70)
 		"remove_effect":
 			SignalBoot.effect_remove.emit()
 		"add_schematic":

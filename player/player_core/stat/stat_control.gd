@@ -19,6 +19,7 @@ extends Control
 @onready var building_ui: Control = $"../BuildingUi"
 @onready var storage_ui: CanvasLayer = $"../storage_ui"
 @onready var body: Control = $"../Body"
+@onready var exp_: ProgressBar = $Panel/Panel/exp
 
 #togg
 var is_box : bool = false
@@ -48,8 +49,10 @@ func _ready() -> void:
 	storage_ui.visible = false 
 	
 	on_start()
+	StatManager.resource_changed.connect(_on_stat_changed)
 	SignalBoot.hour_pass.connect(player_imunity)
 	StatManager.resource_changed.connect(update_ui)
+	_update_xp_bar_bounds()
 
 func _process(delta: float) -> void:
 	stat_add(delta)
@@ -76,6 +79,8 @@ func update_ui(type: String, amount: float) -> void:
 		"sleepness":
 			sleepness_bar.value = amount
 			sleepness_amount.text = amount_string
+		
+
 
 func player_imunity():
 	var limbs = ["head", "torso", "l_arm", "r_arm", "l_leg", "r_leg"]
@@ -87,21 +92,38 @@ func player_imunity():
 func player_healing(delta: float):
 	var limbs = ["head", "torso", "l_arm", "r_arm", "l_leg", "r_leg"]
 	#spend
-	var hunger_ =StatManager.spend_resource("hunger",2*delta)
-	var thirst_ =StatManager.spend_resource("thirst",2*delta)
-	var stam_=StatManager.spend_resource("stamina",2*delta)
 	for limb in limbs:
 		if BodyManager.get_amount(limb)<=999:
-			@warning_ignore("standalone_expression")
-			hunger_
-			@warning_ignore("standalone_expression")
-			thirst_
-			@warning_ignore("standalone_expression")
-			stam_
-			BodyManager.add_resource(limb,1)
+			StatManager.spend_resource("hunger",2*delta)
+			StatManager.spend_resource("thirst",2*delta)
+			StatManager.spend_resource("stamina",2*delta)
+			BodyManager.add_resource(limb,1*delta)
 		
 
+func _on_stat_changed(type: String, _new_amount: float) -> void:
+	# If either the current experience points or the base level changes, refresh the bar
+	if type == "exp" or type == "level":
+		_update_xp_bar_bounds()
 
+func _update_xp_bar_bounds() -> void:
+	var player = get_tree().get_first_node_in_group("player")
+	if not player: return
+	
+	# 🎯 Fetch current XP points
+	var current_xp = StatManager.get_amount("exp")
+	
+	# 📈 Fetch the dynamic, scaling target limit from your player script calculation
+	var required_xp = 1000.0 # Safety fallback
+	if player.has_method("get_required_xp_for_next_level"):
+		required_xp = player.get_required_xp_for_next_level()
+	
+	# Update the UI Control node's internal tracking values
+	$Panel/Panel/exp.max_value = required_xp
+	$Panel/Panel/exp.value = current_xp
+	
+	# Optional: Update text overlay if you have a Label node child on your b
+	if has_node("Label"):
+		get_node("Label").text = str(int(current_xp)) + " / " + str(int(required_xp)) + " XP"
 
 func update_stat_color(stat_node: CanvasItem, value: float):
 	if value < 100.0:

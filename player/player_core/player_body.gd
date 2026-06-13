@@ -12,7 +12,7 @@ extends CharacterBody2D
 
 @export_category("Damage")
 @export var base_damage: int = 5
-@export var weapon_orbit_distance: float = 20
+@export var weapon_orbit_distance: float = 30
 @export var base_weapon_angle_offset: float = deg_to_rad(0) 
 @export var weapon_texture_rotation_fix: float = deg_to_rad(0)
 @export var flip_deadzone: float = 4.0 
@@ -23,7 +23,8 @@ extends CharacterBody2D
 @onready var weapon_hand: Sprite2D = $weapon_holder
 var ground_item_scene = preload("res://player/inv/world_item.tscn") 
 @export var body_status_ui: BodyStatusUI
-
+@export var base_xp_requirement: float = 500.0
+@export var xp_exponent: float = 1.5
 
 
 var is_exhausted: bool = false
@@ -75,8 +76,8 @@ func _process(delta: float) -> void:
 func perform_attack() -> void:
 	is_attacking = true
 	cooldown_timer = attack_cooldown
-	
-	var total_damage = base_damage + weapon_damage
+	var raw_hit = base_damage + weapon_damage
+	var total_damage = damage_crit_comp(raw_hit)
 	var tween = create_tween().set_parallel(false)
 	
 	var current_torso_angle = torso_sprite.global_rotation
@@ -159,20 +160,23 @@ func _on_item_unequipped(item: ItemData) -> void:
 		weapon_damage = 0
 
 func take_damage(incoming_damage: float, specific_limb: String = "") -> void:
+	if change_of_recive_dmg_comp() == false:
+		
+		return 
+
+	#  If the dodge fails, process the damage normally below:
 	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
 	
 	if body_ui and body_ui.has_method("calculate_damage"):
 		var target_limb = specific_limb
 		
-		
 		if target_limb == "":
 			target_limb = _get_weighted_random_limb()
 			
-		print("🎯 Hit localized! Target: ", target_limb, " | Damage: ", incoming_damage)
+		print("Hit localized! Target: ", target_limb, " | Damage: ", incoming_damage)
 		body_ui.calculate_damage(target_limb, incoming_damage)
 	else:
-		push_error("⚠️ Warning: player_body cannot find a Node in group 'body_ui_group'!")
-
+		push_error("player_body cannot find a Node in group 'body_ui_group'!")
 
 func _get_weighted_random_limb() -> String:
 	# Define your hit probabilities (Weights must total up to 100 or 1.0)
@@ -212,17 +216,43 @@ func stamina_check():
 			
 	else:
 		stam_status = true
+
+func get_required_xp_for_next_level() -> float:
+	var current_level = SkillManager.get_amount("level")
 	
-func level_up(_type :String, _amount: float):
-	var expirence = StatManager.get_amount("exp")
-	if expirence >= 1000:
-		StatManager.spend_resource("exp",1000)
-		SkillManager.add_resource("perk",3)
-		SkillManager.add_resource("level",1)
-		SkillManager.add_resource("point",10)
+	
+	if current_level == 0:
+		current_level = 1.0
+		
+	return float(roundi(base_xp_requirement * pow(current_level, xp_exponent)))
+
+func level_up(_type: String, _amount: float) -> void:
+	var current_experience = StatManager.get_amount("exp")
+	var required_xp = get_required_xp_for_next_level()
+	
+	
+	while current_experience >= required_xp:
+		
+		StatManager.spend_resource("exp", required_xp)
+		
+		StatManager.add_resource("level", 1)
+		SkillManager.add_resource("perk", 1)
+		SkillManager.add_resource("point", 5)
+		
+		print("🎉 LEVEL UP! You reached Level ", StatManager.get_amount("level"), "!")
+		
+		
+		current_experience = StatManager.get_amount("exp")
+		required_xp = get_required_xp_for_next_level()
+	# Inside your player script level_up function loop:
+	while current_experience >= required_xp:
+		StatManager.spend_resource("exp", required_xp)
+		StatManager.add_resource("level", 1)
+		
+		StatManager.resource_changed.emit("level", StatManager.get_amount("level"))
 
 func _physics_process(delta: float) -> void:
-	# 🧼 Update our stamina status and exhaustion locks immediately
+	
 	stamina_check()
 
 	var target_torso_rot = global_position.direction_to(get_global_mouse_position()).angle()
@@ -234,9 +264,11 @@ func _physics_process(delta: float) -> void:
 		var target_legs_rot = input_dir.angle()
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, target_legs_rot, legs_rotation_speed * delta)
 		
-		# This condition now respects our exhaustion lock!
+		# Inside your _physics_process(delta) movement conditions:
+
 		if Input.is_action_pressed("run") and stam_status:
 			animation_player.play("run")
+			#  Apply walk_speed_comp calculation directly, then multiply it by 1.5 for sprinting!
 			var move_speed = get_contextual_speed(input_dir) * 1.5 
 			velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
 			
@@ -245,6 +277,7 @@ func _physics_process(delta: float) -> void:
 			footstep_emitted.emit(global_position, loudness)
 		else:
 			animation_player.play("walk")
+			
 			var move_speed = get_contextual_speed(input_dir)
 			velocity = velocity.move_toward(input_dir * move_speed, acceleration)
 			
@@ -259,12 +292,96 @@ func get_contextual_speed(input_dir: Vector2) -> float:
 	var facing_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
 	var dot = facing_dir.dot(input_dir.normalized())
 	
+	var dynamic_forward_max = walk_speed_comp()
+	
 	if dot >= 0.0:
-		return lerp(strafe_speed, forward_speed, dot)
+		return lerp(strafe_speed, dynamic_forward_max, dot)
 	else:
 		return lerp(strafe_speed, backward_speed, abs(dot))
 
 
+#  Every point in DEX increases movement speed by 1%.
+func walk_speed_comp() -> float:
+	var dex = SkillManager.get_amount("DEX")
+	var base_speed: float = 200.0
+	var dex_modifier: float = 1.0 + (dex * 0.01) #
+	
+	return base_speed * dex_modifier
+
+func change_of_recive_dmg_comp() -> bool:
+	var eva = SkillManager.get_amount("DEX")
+	var dodge_roll = randf_range(0.0, 100.0)
+	var final_dodge_chance = eva * 0.7
+	
+	
+	print(" [DODGE CHECK] Rolled: ", snapped(dodge_roll, 0.1), " | Target Needed: <= ", final_dodge_chance, " (Raw DEX: ", eva, ")")
+	
+	if dodge_roll <= final_dodge_chance:
+		print("Success! Attack completely avoided.")
+		return false
+		
+	return true # Receive damage normally
+
+
+func health_recive_comp() -> float:
+	var strength = SkillManager.get_amount("STR")
+	var base_life: float = 1000.0
+	var bonus_life: float = strength * 10.0
+	
+	return base_life + bonus_life
+
+
+# Takes base weapon damage and scales it up if a crit roll succeeds.
+func damage_crit_comp(incoming_dmg: float) -> float:
+	
+	var raw_ch = SkillManager.get_amount("CRT_CH")
+	var raw_dmg = SkillManager.get_amount("CRT_DM") 
+	
+	
+	var base_crit_chance: float = 5.0 
+	var final_crit_chance: float = raw_ch + base_crit_chance
+	
+	
+	var roll = randf_range(0.0, 100.0)
+	
+	
+	print("Dice Rolled: ", snapped(roll, 0.1), " | Target Needed: Less than ", final_crit_chance, " (Stat: ", raw_ch, " + Base: ", base_crit_chance, ")")
+	
+	if roll < final_crit_chance:
+		
+		var multiplier_bonus = 2.0 if raw_dmg == 0 else 1.0 + (raw_dmg / 100.0)
+		var total_crit_damage = incoming_dmg * multiplier_bonus
+		
+		print(" CRITICAL HIT SUCCESSFUL! Dealt: ", total_crit_damage, " damage (Multiplier: ", multiplier_bonus, "x)")
+		return total_crit_damage
+		
+	return incoming_dmg
+
+
+
+# Every point in INT gives +2% bonus experience points earned.
+func exp_gain_comp(incoming_exp: float) -> float:
+	var inte = SkillManager.get_amount("INT")
+	var exp_multiplier = 1.0 + (inte * 0.02)
+	
+	return incoming_exp * exp_multiplier
+
+
+
+func build_craft_speed_comp(base_craft_time: float = 5.0) -> float:
+	var per = SkillManager.get_amount("PER")
+	var reduction = per * 0.005 
+	var final_craft_time = base_craft_time * (1.0 - reduction)
+	
+	return max(final_craft_time, 0.1)
+
+
+# Increases drop calculations. 25 LOOT = 1.25x items spawned.
+func loot_gain_comp() -> float:
+	var loot = SkillManager.get_amount("LOOT")
+	var base_drop_modifier: float = 1.0
+	
+	return base_drop_modifier + (loot * 0.01)
 
 func _on_player_died() -> void:
 	print("💀 Death sequence initiated...")

@@ -149,6 +149,28 @@ offset_top = 2.0
 offset_right = 115.0
 offset_bottom = 25.0
 
+[node name="Panel" type="Panel" parent="Control/Panel" unique_id=827964976]
+layout_mode = 0
+offset_left = 199.0
+offset_top = -4.0
+offset_right = 239.0
+offset_bottom = 149.0
+
+[node name="exp" type="ProgressBar" parent="Control/Panel/Panel" unique_id=1753944356]
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 146.0
+max_value = 1000.0
+fill_mode = 3
+
+[node name="Label" type="Label" parent="Control/Panel/Panel/exp" unique_id=1280437735]
+layout_mode = 0
+offset_top = 3.0
+offset_right = 40.0
+offset_bottom = 26.0
+text = "exp"
+horizontal_alignment = 1
+
 [node name="DebugMenu" parent="." unique_id=1040086433 instance=ExtResource("2_7cef3")]
 offset_left = 572.0
 offset_top = 228.0

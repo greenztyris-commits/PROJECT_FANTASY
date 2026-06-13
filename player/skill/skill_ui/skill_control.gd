@@ -172,6 +172,7 @@ func _on_add_dex_pressed() -> void:
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("DEX", 1)
+		
 
 func _on_add_int_pressed() -> void:
 	if current_skill_points > 0:
@@ -225,14 +226,17 @@ func _on_skill_pressed() -> void:
 func _on_survival_pressed() -> void:
 	if current_perk_points > 0:
 		add_skill("survival_1") 
+		survival.disabled = true
 
 func _on_fight_pressed() -> void:
 	if current_perk_points > 0:
 		add_skill("fight_1")
+		fight.disabled = true
 
 func _on_crafting_pressed() -> void:
 	if current_perk_points > 0:
 		add_skill("crafting_1")
+		crafting_.disabled = true
 
 
 func cost_terminal(perk_res: skillResource) -> bool:
