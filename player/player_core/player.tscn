@@ -89,17 +89,6 @@ _data = {
 &"walk": SubResource("Animation_3nb07")
 }
 
-[sub_resource type="Gradient" id="Gradient_2i2ud"]
-offsets = PackedFloat32Array(0.22289157, 0.4939759, 0.6506024)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ebpu"]
-gradient = SubResource("Gradient_2i2ud")
-width = 1000
-height = 1000
-fill = 1
-fill_from = Vector2(0.5043478, 0.5043478)
-
 [node name="player" type="Node2D" unique_id=632749972]
 y_sort_enabled = true
 script = ExtResource("1_q7s68")
@@ -142,9 +131,6 @@ flip_v = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player_body" unique_id=24881598]
 libraries/ = SubResource("AnimationLibrary_ce8yl")
-
-[node name="PointLight2D" type="PointLight2D" parent="player_body" unique_id=1111880406]
-texture = SubResource("GradientTexture2D_2ebpu")
 
 [node name="player_stat" parent="." unique_id=83034936 groups=["player_inventory"] instance=ExtResource("3_7h3xc")]
 

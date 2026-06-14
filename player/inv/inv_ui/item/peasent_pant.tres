@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://djg683p6ysgqs"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_imbqc"]
+[ext_resource type="Texture2D" uid="uid://b6631hy21tbxa" path="res://asset/clothes/test_clothes.png" id="2_gi50l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poy1h"]
+atlas = ExtResource("2_gi50l")
+region = Rect2(62.97641, 0, 64.00017, 64)
+
+[resource]
+script = ExtResource("1_imbqc")
+item_name = "peasant_pant"
+texture = SubResource("AtlasTexture_poy1h")
+target_equip_slot = 3
+ItemType = 3
+required_station = "work_bench"
+WARM = 5
+EMCUM = 2
+STYLE = 1
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

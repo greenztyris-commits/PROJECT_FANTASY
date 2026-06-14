@@ -7,7 +7,6 @@ class_name Inventory
 var current_inventory_data: InventoryData
 
 func _ready() -> void:
-	
 	if current_inventory_data == null:
 		current_inventory_data = InventoryData.new()
 	
@@ -20,8 +19,8 @@ func _ready() -> void:
 func set_inventory_data(data: InventoryData) -> void:
 	current_inventory_data = data
 	populate_grid()
+
 func populate_grid() -> void:
-	
 	if not is_node_ready():
 		await ready
 
@@ -46,6 +45,7 @@ func populate_grid() -> void:
 				target_slot.visual_perk(item_data)
 				
 	get_tree().call_group("inventory_slots", "check")
+
 func item_remove(item_names: Array) -> void:
 	for item_name in item_names:
 		remove_item_by_name(item_name)
@@ -54,37 +54,28 @@ func items_res(item_names: Array) -> void:
 	for item_name in item_names:
 		load_and_add_item(item_name)
 
-
 func load_and_add_item(item_name: String) -> void:
 	if item_grid == null:
-		
 		return
 		
 	var full_path = item_folder_path + item_name + ".tres"
 	
 	if not ResourceLoader.exists(full_path):
-		
 		return
 		
 	var item_data = load(full_path) as ItemData
 	if not item_data:
 		return
+		
 	if item_data.is_stackable:
 		for slot in item_grid.get_children():
 			if "filled" in slot and slot.filled and slot.perk:
-				
 				if slot.perk.resource_path == item_data.resource_path:
-					
 					if slot.amount < slot.perk.max_stack_size:
-						
-						if current_inventory_data:
-							current_inventory_data.items.append(item_data)
-						
-						
+						# 🛑 FIXED: Do not append duplicate references into backend arrays when stacking!
+						# The visual stack property manages the quantity count on its own.
 						slot.add_to_stack(1)
 						print("Stacked '", item_name, "' inside slot: ", slot.name, " (Total: ", slot.amount, ")")
-						
-						#SignalBoot.item_change.emit()
 						get_tree().call_group("inventory_slots", "check")
 						return 
 
@@ -94,19 +85,13 @@ func load_and_add_item(item_name: String) -> void:
 			if current_inventory_data:
 				current_inventory_data.items.append(item_data)
 			
-			
 			slot.visual_perk(item_data, 1)
 			found_empty_slot = true
-			
-			
 			SignalBoot.item_change.emit()
-			
 			break
 			
 	if not found_empty_slot:
 		print("Inventory Full! Could not add: ", item_name)
-
-
 
 func _on_auto_equip_requested(origin_slot: Node) -> void:
 	if not origin_slot or origin_slot.perk == null:
@@ -120,15 +105,6 @@ func _on_auto_equip_requested(origin_slot: Node) -> void:
 		return
 		
 	var all_slots = get_tree().get_nodes_in_group("inventory_slots")
-	
-	
-	
-	for s in all_slots:
-		if "slot_type" in s:
-			print("  -> Slot Name: ", s.name, " | Slot Class: ", s.get_class(), " | slot_type ID value: ", s.slot_type)
-		else:
-			print("  -> WARNING: Non-slot node '", s.name, "' (Class: ", s.get_class(), ") is accidentally inside 'inventory_slots' group!")
-	
 	var destination_slot: Node = null
 	for slot in all_slots:
 		if "slot_type" in slot and slot.slot_type == target_slot_type:
@@ -136,14 +112,12 @@ func _on_auto_equip_requested(origin_slot: Node) -> void:
 			break
 
 	if destination_slot == null:
-		print("Group search failed. Running direct fallback .")
 		destination_slot = _find_slot_by_type_recursive(self, target_slot_type)
 			
 	if destination_slot == null:
 		print("Still could not find any designated equipment slot for type: ", target_slot_type)
 		return
 		
-
 	var temp_perk = destination_slot.perk
 	var temp_amount = destination_slot.amount
 	
@@ -156,7 +130,6 @@ func _on_auto_equip_requested(origin_slot: Node) -> void:
 		
 	print("SUCCESS! Auto-equipped ", item_to_equip.item_name, " into ", destination_slot.name)
 	SignalBoot.item_change.emit()
-
 
 func _find_slot_by_type_recursive(current_node: Node, type_to_find: int) -> Node:
 	if "slot_type" in current_node and current_node.slot_type == type_to_find:
@@ -172,56 +145,52 @@ func remove_item_by_name(item_name: String) -> void:
 		if "filled" in slot and slot.filled and slot.perk:
 			var actual_name = slot.perk.resource_path.get_file().get_basename()
 			if actual_name == item_name:
-				_crafting_removal(slot)
+				_crafting_removal(slot, 1)
 				return
 	print("Item not found: ", item_name)
 
-
-func _perform_removal(slot_node: Node, amount_to_remove: int ) -> void:
-	if not slot_node or not ("filled" in slot_node):
-		print("Error: Invalid slot node provided for removal.")
+func _perform_removal(slot_node: Node, amount_to_remove: int) -> void:
+	if not slot_node or not is_instance_valid(slot_node) or not ("filled" in slot_node):
 		return
 
+	
+	if not is_ancestor_of(slot_node):
+		return
+
+	# 1. 📏 STACK MANAGEMENT
+	if "amount" in slot_node and slot_node.amount > amount_to_remove:
+		slot_node.amount -= amount_to_remove
+		slot_node.update_slot_visuals()
+		
+		print("Subtracted ", amount_to_remove, " from slot. Remaining: ", slot_node.amount)
+		
+		SignalBoot.item_change.emit()
+		get_tree().call_group("inventory_slots", "check")
+		return 
+
+	# 2. 🗑️ BASE DATABASE CLEANUP (Only triggers when the stack genuinely falls to zero)
 	var item_data = slot_node.perk
 	if current_inventory_data and item_data:
-		
 		var exact_array_index: int = current_inventory_data.items.find(item_data)
 		if exact_array_index != -1:
 			current_inventory_data.items.remove_at(exact_array_index)
+			print("🗑️ Last stack item gone. Safely removed reference from database array.")
 
-	
-	if "amount" in slot_node and amount_to_remove > 0:
-		slot_node.amount -= amount_to_remove
-		
-		
-		if slot_node.amount > 0:
-			slot_node.update_slot_visuals()
-			print("Subtracted ", amount_to_remove, " from slot. Remaining: ", slot_node.amount)
-			SignalBoot.item_change.emit()
-			get_tree().call_group("inventory_slots", "check")
-			return 
-
-	
 	slot_node.clear_slot()
 	SignalBoot.item_change.emit()
 	get_tree().call_group("inventory_slots", "check")
-
 
 func is_inventory_full(incoming_item_name: String) -> bool:
 	if item_grid == null:
 		return true
 
-
 	var full_path = item_folder_path + incoming_item_name + ".tres"
-	
-	
 	if not ResourceLoader.exists(full_path):
 		return true
 		
 	var item_data = load(full_path) as ItemData
 	if not item_data:
 		return true
-
 
 	if item_data.is_stackable:
 		for slot in item_grid.get_children():
@@ -234,21 +203,22 @@ func is_inventory_full(incoming_item_name: String) -> bool:
 		if "filled" in slot and not slot.filled:
 			return false 
 
-	
 	return true
 
 func _crafting_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
+	if not slot_node or not is_ancestor_of(slot_node):
+		return
+
+	if "amount" in slot_node and amount_to_remove > 0 and slot_node.amount > amount_to_remove:
+		slot_node.amount -= amount_to_remove
+		slot_node.update_slot_visuals()
+		SignalBoot.item_change.emit()
+		get_tree().call_group("inventory_slots", "check")
+		return
+
 	var item_data = slot_node.perk
 	if current_inventory_data and item_data:
 		current_inventory_data.items.erase(item_data)
-
-	if "amount" in slot_node and amount_to_remove > 0:
-		slot_node.amount -= amount_to_remove
-		if slot_node.amount > 0:
-			slot_node.update_slot_visuals()
-			SignalBoot.item_change.emit()
-			get_tree().call_group("inventory_slots", "check")
-			return
 
 	slot_node.clear_slot()
 	SignalBoot.item_change.emit()

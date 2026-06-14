@@ -12,4 +12,5 @@ script = ExtResource("1_yuexe")
 item_name = "wooden handle"
 texture = SubResource("AtlasTexture_s2mk4")
 ItemType = 5
+is_stackable = true
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://clbpxxyidnwk6"]
+
+[ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_e3qmr"]
+[ext_resource type="Script" uid="uid://d3pgxodp6ygan" path="res://main_system/building/building_res/building/building_scene/work_bench.gd" id="2_dy2v4"]
+[ext_resource type="Texture2D" uid="uid://bam2tvatpcx0g" path="res://asset/furniture/work-bench.png" id="3_npu2t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vgrc4"]
+size = Vector2(126, 252)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugj5k"]
+size = Vector2(275, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ynro2"]
+size = Vector2(310, 303.25)
+
+[node name="Node2D" type="Node2D" unique_id=326970233]
+script = ExtResource("1_e3qmr")
+
+[node name="work_bench" type="Node2D" parent="." unique_id=531540978]
+script = ExtResource("2_dy2v4")
+
+[node name="WorkBench" type="Sprite2D" parent="work_bench" unique_id=1496637808]
+position = Vector2(13, -3)
+texture = ExtResource("3_npu2t")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="work_bench" unique_id=315885926]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="work_bench/StaticBody2D" unique_id=2003309430]
+position = Vector2(109, 28)
+shape = SubResource("RectangleShape2D_vgrc4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="work_bench/StaticBody2D" unique_id=236005493]
+position = Vector2(-5.5, -96)
+shape = SubResource("RectangleShape2D_ugj5k")
+
+[node name="maintainer" type="Timer" parent="." unique_id=926377730]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1506612011]
+offset_left = 22.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 6
+fill_mode = 3
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608805080]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1882913864]
+position = Vector2(15, 0.375)
+shape = SubResource("RectangleShape2D_ynro2")
+
+[connection signal="body_entered" from="Area2D" to="work_bench" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="work_bench" method="_on_area_2d_body_exited"]

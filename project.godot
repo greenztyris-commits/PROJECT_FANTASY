@@ -30,6 +30,8 @@ StatusPop="*uid://dh7vrid72nhh1"
 ItemSpawner="*uid://dfc8ga4lkj1ok"
 EntitySpawner="*uid://cd2qong3401hk"
 SignalBoot="*uid://36vfknlsrcq0"
+TempManager="*uid://d0rehkbbbjdp0"
+EffectManager="*uid://5sxurjoucggm"
 
 [display]
 

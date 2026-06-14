@@ -1,8 +1,12 @@
+res://player/effect_manager/
+res://player/inv/inv_ui/item/
+res://main_system/
+res://main_system/building/building_res/building/
+res://main_system/building/building_res/building/building_scene/
 res://autoload/
 res://player/crafting/crafting_ingredient/
 C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://enemy/enemy_core/entities_spawner/data/
-res://player/inv/inv_ui/item/
 res://main_system/item_spawn/data/
 res://main_system/item_spawn/
 res://asset/sprite_sheet/
@@ -17,7 +21,3 @@ res://player/player_core/player_system/
 res://player/inv/inv_ui/slot/
 res://
 res://main_system/building/building_res/
-res://main_system/chest/chest_scene/
-res://main_system/building/building_res/building/
-res://enemy/component/
-res://

@@ -153,7 +153,7 @@ fill_from = Vector2(0.51304346, 0.5217391)
 fill_to = Vector2(0.9217391, 0.08260869)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qagf"]
-radius = 102.01961
+radius = 68.593
 
 [node name="Node2D" type="Node2D" unique_id=66473321]
 script = ExtResource("1_dtn84")

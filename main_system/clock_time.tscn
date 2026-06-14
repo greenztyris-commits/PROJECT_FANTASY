@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bqiif8uub8tad" path="res://main_system/clock_time.gd" id="1_nptxi"]
 [ext_resource type="Texture2D" uid="uid://bwxlt4uv5oopc" path="res://asset/sprite_sheet/time_circle.png" id="2_lpp2g"]
+[ext_resource type="Texture2D" uid="uid://xdbskngd6sye" path="res://asset/ui/temp_bar.png" id="3_lpp2g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nptxi"]
 atlas = ExtResource("2_lpp2g")
@@ -14,6 +15,20 @@ region = Rect2(127.991, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_hesxw"]
 atlas = ExtResource("2_lpp2g")
 region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hesxw"]
+bg_color = Color(0.40183845, 0.3905699, 0.29003206, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej2p4"]
+atlas = ExtResource("3_lpp2g")
+region = Rect2(0, 63.5, 64, 64.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vboec"]
+atlas = ExtResource("3_lpp2g")
+region = Rect2(0, 0, 64, 64.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s1op2"]
+font_size = 13
 
 [node name="clock_time" type="Node2D" unique_id=729788546]
 script = ExtResource("1_nptxi")
@@ -47,3 +62,37 @@ rotation = 1.5443819
 
 [node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=1563865971]
 position = Vector2(21.939507, 2.5803509)
+
+[node name="TEMP" type="Control" parent="." unique_id=1316488213]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 61.0
+offset_right = 133.0
+offset_bottom = 64.0
+
+[node name="Panel" type="Panel" parent="TEMP" unique_id=137337167]
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 63.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hesxw")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="TEMP/Panel" unique_id=1113517858]
+layout_mode = 0
+offset_left = -18.0
+offset_right = 46.0
+offset_bottom = 64.0
+min_value = 40.0
+value = 40.0
+fill_mode = 3
+texture_under = SubResource("AtlasTexture_ej2p4")
+texture_over = SubResource("AtlasTexture_ej2p4")
+texture_progress = SubResource("AtlasTexture_vboec")
+
+[node name="Label" type="Label" parent="TEMP/Panel" unique_id=1047127263]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 45.0
+offset_right = 59.0
+offset_bottom = 68.0
+text = "1C"
+label_settings = SubResource("LabelSettings_s1op2")

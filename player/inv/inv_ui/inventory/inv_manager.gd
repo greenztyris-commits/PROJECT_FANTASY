@@ -144,26 +144,29 @@ func _on_drop_pressed() -> void:
 	
 	print("Dropping item onto the floor: ", item_data.item_name)
 	
-
+	# 1. Spawn the item on the floor (your original perfect code)
 	var world_item = DROPPED_ITEM_SCENE.instantiate()
-
 	world_item.item_data = item_data
 	
-
 	var player = get_tree().get_first_node_in_group("player") 
 	if player:
 		world_item.global_position = player.global_position
 	else:
 		world_item.global_position = global_position 
-	
-
+		
 	get_tree().current_scene.add_child(world_item)
 	
-	SignalBoot.remove_item.emit(current_item_node, 1)
+	# 2. 🎛️ SMART ROUTING REMOVAL:
+	# Check if the node we are dropping from is your specialized equipment/passive slot class
+	if current_item_node is PassiveSlot:
+		# Let the equipment slot clean up its own internal data, stats, and graphics in 1 step!
+		current_item_node.drop_equipped_item_by_button()
+	else:
+		# If it's a regular grid slot, send it down the standard global line safely
+		SignalBoot.remove_item.emit(current_item_node, 1)
 	
-	
+	# 3. Reset the context menu UI state
 	_on_food_item_received(null)
-
 func use_consumable_item(item_name: String) -> void:
 	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
 	
@@ -192,7 +195,7 @@ func _on_eat_pressed() -> void:
 	if not current_item_node or not item_data:
 		print("No valid item node or data found to eat!")
 		return
-		
+	print("gay")
 	var saved_food_stats: ItemData = item_data
 	
 	var clean_item_name = saved_food_stats.item_name.to_lower()

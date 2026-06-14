@@ -50,7 +50,8 @@ signal request_ui_check
 #add recipe
 @warning_ignore("unused_signal")
 signal _add_recipe
-
+#day night
+signal time_ambient_tint_changed(new_color: Color, exact_hour: float)
 #varible
 # Inside SignalBoot.gd
 var active_stations: Array[String] = []

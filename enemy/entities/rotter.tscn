@@ -11,9 +11,6 @@
 radius = 15.994392
 height = 44.01648
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xpsq6"]
-light_mode = 1
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_ghnfk"]
 radius = 134.0597
 
@@ -29,7 +26,6 @@ rotation = 1.5735703
 shape = SubResource("CapsuleShape2D_ywoit")
 
 [node name="Sprite2D" type="Sprite2D" parent="Rotter" unique_id=533150640]
-material = SubResource("CanvasItemMaterial_xpsq6")
 position = Vector2(0, 4.7683716e-07)
 texture = ExtResource("2_yskqa")
 

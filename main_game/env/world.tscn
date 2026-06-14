@@ -343,4 +343,3 @@ position = Vector2(-127, 47)
 position = Vector2(-167, -941)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1569145551]
-color = Color(0.49747366, 0.49747366, 0.49747366, 1)

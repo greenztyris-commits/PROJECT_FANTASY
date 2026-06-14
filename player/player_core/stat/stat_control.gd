@@ -61,25 +61,25 @@ func _process(delta: float) -> void:
 	player_healing(delta)
 
 func update_ui(type: String, amount: float) -> void:
-	var amount_string := str(amount)
+	var rounded_amount := int(roundf(amount))
+	var amount_string := str(rounded_amount)
 	
 	match type:
 		"hunger":
-			hunger_bar.value = amount
+			hunger_bar.value = rounded_amount
 			hunger_amount.text = amount_string
 		"thirst":
-			thirst_bar.value = amount
+			thirst_bar.value = rounded_amount
 			thirst_amount.text = amount_string
 		"stamina":
-			stamina_bar.value = amount
+			stamina_bar.value = rounded_amount
 			stamina_amount.text = amount_string
 		"sanity":
-			sanity_bar.value = amount
+			sanity_bar.value = rounded_amount
 			sanity_amount.text = amount_string
 		"sleepness":
-			sleepness_bar.value = amount
+			sleepness_bar.value = rounded_amount
 			sleepness_amount.text = amount_string
-		
 
 
 func player_imunity():

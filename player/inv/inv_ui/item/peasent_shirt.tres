@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cb0a1tecqu8de"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_1530w"]
+[ext_resource type="Texture2D" uid="uid://b6631hy21tbxa" path="res://asset/clothes/test_clothes.png" id="2_dudnf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67wlq"]
+atlas = ExtResource("2_dudnf")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+script = ExtResource("1_1530w")
+item_name = "peasant shirt"
+texture = SubResource("AtlasTexture_67wlq")
+target_equip_slot = 2
+ItemType = 3
+WARM = 10
+EMCUM = 3
+STYLE = 1
+DEF = 10
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

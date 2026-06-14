@@ -1,19 +1,25 @@
 extends Node2D
-
+@onready var world_tint_overlay: CanvasModulate = $CanvasModulate
 func _ready() -> void:
-	# ⏳ Let everything initialize for one frame, then drop the loot randomly!
+	SignalBoot.time_ambient_tint_changed.connect(_on_world_tint_updated)
 	await get_tree().process_frame
 	
-	# 📦 ITEM SPAWNING LAYER
+	
 	if has_node("/root/ItemSpawner"): 
 		get_node("/root/ItemSpawner").spawn_loot_on_map()
 	elif has_node("ItemSpawner"):
 		# Runs if it's attached as a regular local child node to this level
 		$ItemSpawner.spawn_loot_on_map()
 		
-	# 💀 ENTITY/ENEMY SPAWNING LAYER
 	if has_node("/root/EntitySpawner"):
 		get_node("/root/EntitySpawner").spawn_entities_on_map()
 	elif has_node("EntitySpawner"):
-		# 🛠️ FIXED: Changed from $"/root/..." to local child syntax ($EntitySpawner)
 		$EntitySpawner.spawn_entities_on_map()
+
+
+func _on_world_tint_updated(new_color: Color, exact_hour: float) -> void:
+	if is_instance_valid(world_tint_overlay):
+		world_tint_overlay.color = new_color
+		
+	if exact_hour >= 20.0:
+		pass

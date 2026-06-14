@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://cb6w1fi0w3wf4"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_vgfkk"]
+[ext_resource type="Resource" uid="uid://c3d3m5xcfbyul" path="res://player/inv/inv_ui/item/steel_axe.tres" id="2_s5any"]
+[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="3_1kpuw"]
+[ext_resource type="PackedScene" uid="uid://clbpxxyidnwk6" path="res://main_system/building/building_res/building/building_scene/work_bench.tscn" id="4_jj2p0"]
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="5_vmfc8"]
+[ext_resource type="Texture2D" uid="uid://bam2tvatpcx0g" path="res://asset/furniture/work-bench.png" id="6_r7nv1"]
+
+[resource]
+script = ExtResource("5_vmfc8")
+name = "work_bench"
+scene_to_place = ExtResource("4_jj2p0")
+texture = ExtResource("6_r7nv1")
+description = "a work station to make tool"
+required_tools = Array[ExtResource("1_vgfkk")]([ExtResource("2_s5any"), ExtResource("3_1kpuw")])
+building_type = 1
+stone = 30
+wood = 40
+scrap = 2
+metadata/_custom_type_script = "uid://xtfq4kgo24jc"

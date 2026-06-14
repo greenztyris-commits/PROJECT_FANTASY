@@ -133,6 +133,7 @@ func _on_time_toggled(toggled_on: bool) -> void:
 
 func _on_food_pressed() -> void:
 	SignalBoot.add_items_by_name.emit(["carrot_soup"])
-	SignalBoot.add_items_by_name.emit(["meat_cook"])
+	SignalBoot.add_items_by_name.emit(["meat_cook","peasent_shirt","peasent_pant","peasant_hat"])
 	SignalBoot.add_items_by_name.emit(["steel_sword","steel_pick","steel_axe","hamer","saw"])
+	
 	pass # Replace with function body.
