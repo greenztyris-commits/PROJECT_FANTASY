@@ -4,7 +4,8 @@ extends Node2D
 @onready var light: PointLight2D = $PointLight2D
 
 @onready var physics_collision: CollisionShape2D = $StaticBody2D/CollisionShape2D
-
+@export var station_type: String = "bonfire" # Change this in the inspector for each building!
+@export var is_active: bool = true 
 @export var is_preview: bool = true 
 var player_in_range: bool = false
 var is_lit: bool = false
@@ -27,7 +28,7 @@ func _process(delta: float) -> void:
 	if is_preview:
 		return
 
-	if player_in_range and Input.is_action_just_pressed("add_wood"):
+	if player_in_range and Input.is_action_just_pressed("interact"):
 		if not is_lit:
 			if ResManager.get_amount("wood") >= FUEL_COST:
 				ResManager.spend_resource("wood", FUEL_COST)
@@ -75,14 +76,40 @@ func starve_bonfire() -> void:
 	if light:
 		light.visible = false
 
+func set_station_active(value: bool) -> void:
+	is_active = value
+	if player_in_range:
+		if is_active:
+			register_station()
+		else:
+			unregister_station()
+
+func register_station() -> void:
+	if not SignalBoot.active_stations.has(station_type):
+		SignalBoot.active_stations.append(station_type)
+		print("✅ Nearby station registered: ", station_type)
+
+func unregister_station() -> void:
+	if SignalBoot.active_stations.has(station_type):
+		SignalBoot.active_stations.erase(station_type)
+		print("❌ Left station range: ", station_type)
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player") or body.name == "Player":
+		player_in_range = true
+		if is_active:
+			register_station()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	print("gay")
+	
 	if is_preview: return 
 	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = true
+		if is_active:
+			register_station()
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if is_preview: return
 	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = false
+		unregister_station()

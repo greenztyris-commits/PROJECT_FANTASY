@@ -1,3 +1,4 @@
+res://autoload/
 res://player/crafting/crafting_ingredient/
 C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://enemy/enemy_core/entities_spawner/data/
@@ -12,7 +13,6 @@ res://player/skill/skill_ui/
 res://player/skill/skill_data/
 res://main_system/building/building_data/
 res://player/player_core/autoload/
-res://autoload/
 res://player/player_core/player_system/
 res://player/inv/inv_ui/slot/
 res://

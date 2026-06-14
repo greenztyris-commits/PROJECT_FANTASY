@@ -177,7 +177,7 @@ func remove_item_by_name(item_name: String) -> void:
 	print("Item not found: ", item_name)
 
 
-func _perform_removal(slot_node: Node, amount_to_remove: int = -1) -> void:
+func _perform_removal(slot_node: Node, amount_to_remove: int ) -> void:
 	if not slot_node or not ("filled" in slot_node):
 		print("Error: Invalid slot node provided for removal.")
 		return

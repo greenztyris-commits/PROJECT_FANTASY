@@ -199,13 +199,14 @@ func _on_eat_pressed() -> void:
 	use_consumable_item(clean_item_name)
 	
 	# Consume item and update standard baseline metrics (Hunger/Thirst)
-	SignalBoot.remove_item.emit(current_item_node, 1)
+	SignalBoot.remove_item.emit(current_item_node,1)
 	food_effect_terminal(saved_food_stats)
 	
 	print("Player consumed 1 x ", saved_food_stats.item_name)
 	
 	if current_item_node and "amount" in current_item_node and current_item_node.amount > 0:
-		update_context_menu_visibility(saved_food_stats)
+		update_context_menu_visibility(saved_food_stats) 
+		
 	else:
 		_on_food_item_received(null)
 

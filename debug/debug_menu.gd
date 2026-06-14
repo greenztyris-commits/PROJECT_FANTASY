@@ -74,6 +74,8 @@ func prepare_for_scene_change():
 #the command term
 func process_command(cmd: String):
 	match cmd:
+		"steel_":
+			SignalBoot.add_items_by_name.emit(["steel","wooden_handle"])
 		"dex_100":
 			SkillManager.add_resource("DEX",70)
 		"remove_effect":

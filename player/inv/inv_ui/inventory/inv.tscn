@@ -187,7 +187,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_8dp8n")
 disabled = true
 text = "Equip"
 
-[node name="inspect" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=1144794082 groups=["inventory_slots"]]
+[node name="inspect" type="Button" parent="Panel/Panel2/VBoxContainer" unique_id=1144794082]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_rgged")
 theme_override_styles/normal = SubResource("StyleBoxFlat_8dp8n")

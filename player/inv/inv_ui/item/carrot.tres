@@ -8,5 +8,4 @@ script = ExtResource("1_2b0sm")
 item_name = "carrot"
 texture = ExtResource("2_msyeo")
 ItemType = 1
-is_stackable = true
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

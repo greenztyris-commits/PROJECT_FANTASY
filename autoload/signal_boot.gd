@@ -14,7 +14,7 @@ signal add_recipe_by_name(item_names: Array)
 @warning_ignore("unused_signal")
 signal add_items_by_name(item_names: Array)
 @warning_ignore("unused_signal")
-signal remove_item(item_node: Node)
+signal remove_item(item_node: Node, amount_to_remove: int )
 @warning_ignore("unused_signal")
 signal building(items_name: Array)
 #item type signal
@@ -50,6 +50,10 @@ signal request_ui_check
 #add recipe
 @warning_ignore("unused_signal")
 signal _add_recipe
+
+#varible
+# Inside SignalBoot.gd
+var active_stations: Array[String] = []
 
 signal recipe_unlocked(recipe_id: String)
 @warning_ignore("unused_signal")

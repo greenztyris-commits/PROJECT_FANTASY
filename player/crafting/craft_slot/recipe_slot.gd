@@ -42,6 +42,9 @@ func _process(delta: float) -> void:
 			
 		if current_craft_timer <= 0.0:
 			complete_crafting()
+	else:
+		
+		check()
 
 func items_res(item_names: Array) -> void:
 	if item_names.is_empty() or is_crafting:
@@ -95,6 +98,13 @@ func check() -> void:
 		craft.disabled = true
 		return
 		
+
+	if item != null and "required_station" in item and item.required_station != "none":
+		# Check if the needed station name is missing 
+		if not SignalBoot.active_stations.has(item.required_station):
+			craft.disabled = true
+			return
+
 	var flag = []
 	if ingredients_container:
 		for child in ingredients_container.get_children():
