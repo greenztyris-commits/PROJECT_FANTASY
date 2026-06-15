@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bmvfydl0kqg3h"]
+
+[ext_resource type="Script" uid="uid://c1yu7vhl1rcex" path="res://Objects/plant/berry_bush.gd" id="1_4vuye"]
+[ext_resource type="Texture2D" uid="uid://cgjxikek0hlsr" path="res://asset/tree/berry_bush.png" id="2_ca2q6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tikoa"]
+radius = 49.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2hnav"]
+radius = 71.44928
+
+[node name="berry_bush" type="Node2D" unique_id=2129996347]
+script = ExtResource("1_4vuye")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=37646629]
+texture = ExtResource("2_ca2q6")
+vframes = 2
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1142635021]
+texture = ExtResource("2_ca2q6")
+vframes = 2
+frame = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1669038598]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1126908939]
+shape = SubResource("CircleShape2D_tikoa")
+
+[node name="interaction_zone" type="Area2D" parent="." unique_id=1342392695]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interaction_zone" unique_id=1457469547]
+shape = SubResource("CircleShape2D_2hnav")
+
+[node name="Timer" type="Timer" parent="." unique_id=1210498142]
+
+[connection signal="body_entered" from="interaction_zone" to="." method="_on_interaction_zone_body_entered"]
+[connection signal="body_exited" from="interaction_zone" to="." method="_on_interaction_zone_body_exited"]

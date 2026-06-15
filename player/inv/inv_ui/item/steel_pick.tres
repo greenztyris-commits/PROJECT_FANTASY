@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_jafqr"]
 [ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool/tool_test.png" id="2_7kit1"]
+[ext_resource type="Resource" uid="uid://d32ig5wcwjsvd" path="res://player/inv/inv_ui/item/wooden_handle.tres" id="3_dos2l"]
+[ext_resource type="Resource" uid="uid://c4vxqcby8wjhx" path="res://player/inv/inv_ui/item/steel.tres" id="3_xcm7f"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dos2l"]
 atlas = ExtResource("2_7kit1")
@@ -13,4 +15,10 @@ item_name = "steel_pickaxe"
 texture = SubResource("AtlasTexture_dos2l")
 target_equip_slot = 5
 ItemType = 2
+required_station = "workbench"
+ATK = 100.0
+PIERCE = 200.0
+BLUNT = 150.0
+SLASH = 100.0
+recipe = Array[ExtResource("1_jafqr")]([ExtResource("3_xcm7f"), ExtResource("3_dos2l")])
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

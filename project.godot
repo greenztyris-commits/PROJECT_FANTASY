@@ -32,9 +32,11 @@ EntitySpawner="*uid://cd2qong3401hk"
 SignalBoot="*uid://36vfknlsrcq0"
 TempManager="*uid://d0rehkbbbjdp0"
 EffectManager="*uid://5sxurjoucggm"
+WorldAutoload="*uid://dxepyobu5s1k5"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="viewport"
 
 [global_group]

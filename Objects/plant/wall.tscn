@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cybs7c1ekrihb"]
+
+[ext_resource type="Texture2D" uid="uid://c46p52i5wiqf7" path="res://asset/tree/tree_sheet.png" id="1_obw4k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uacln"]
+size = Vector2(82, 639)
+
+[node name="Wall" type="Node2D" unique_id=1388551180]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=314298618]
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1154679087]
+position = Vector2(-2, 74)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=805946821]
+position = Vector2(0, 145)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=711547782]
+position = Vector2(0, 220)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=515682129]
+position = Vector2(-2, 291)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=695634697]
+position = Vector2(-4, -71)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=965714841]
+position = Vector2(0, -145)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D8" type="Sprite2D" parent="." unique_id=1919163709]
+position = Vector2(0, -219)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="Sprite2D9" type="Sprite2D" parent="." unique_id=519949478]
+position = Vector2(2, -292)
+texture = ExtResource("1_obw4k")
+vframes = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1898431579]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1262622014]
+position = Vector2(-1, -2.5)
+shape = SubResource("RectangleShape2D_uacln")

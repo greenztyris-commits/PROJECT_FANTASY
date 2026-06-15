@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="crafting" format=3 uid="uid://okr71hj3p0uu"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_rneq4"]
+[ext_resource type="Resource" uid="uid://cb0a1tecqu8de" path="res://player/inv/inv_ui/item/peasent_shirt.tres" id="2_ete1x"]
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="2_r3cgb"]
+[ext_resource type="Texture2D" uid="uid://b6631hy21tbxa" path="res://asset/clothes/test_clothes.png" id="3_ete1x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vncgi"]
+atlas = ExtResource("3_ete1x")
+region = Rect2(0, 0, 64.23688, 64.44975)
+
+[resource]
+script = ExtResource("2_r3cgb")
+recipe_name = "peasant shirt"
+description = "a basic shirt for common people"
+texture = SubResource("AtlasTexture_vncgi")
+schema = Array[ExtResource("1_rneq4")]([ExtResource("2_ete1x")])
+metadata/_custom_type_script = "uid://ergjwxri53c3"

@@ -30,13 +30,14 @@ region = Rect2(999.6993, 0, 200.30072, 400)
 atlas = ExtResource("2_nhbih")
 region = Rect2(802.0457, 0, 200.58167, 400)
 
-[node name="Body" type="Control" unique_id=1968856248 groups=["body_ui_group"]]
+[node name="Body" type="Control" unique_id=1968856248 groups=["body_ui_group", "player"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_ngerm")
 
 [node name="ui" type="Control" parent="." unique_id=1820661687]

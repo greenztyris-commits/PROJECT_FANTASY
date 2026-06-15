@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d1qmo1c5gqetn"]
+
+[ext_resource type="Script" uid="uid://cw6wsemuuup70" path="res://Objects/plant/tree.gd" id="1_ufb7j"]
+[ext_resource type="Texture2D" uid="uid://c46p52i5wiqf7" path="res://asset/tree/tree_sheet.png" id="2_5k04e"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17u51"]
+atlas = ExtResource("2_5k04e")
+region = Rect2(0, 0, 700, 699.14984)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1r5j"]
+atlas = ExtResource("2_5k04e")
+region = Rect2(0, 697.7027, 700, 702.2973)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vtmlg"]
+radius = 38.052597
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2sd0u"]
+radius = 267.00186
+
+[node name="Tree" type="Node2D" unique_id=1389755298]
+script = ExtResource("1_ufb7j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680823347]
+texture = SubResource("AtlasTexture_17u51")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2099387196]
+light_mask = 4
+visibility_layer = 4
+position = Vector2(-45, 20)
+texture = SubResource("AtlasTexture_a1r5j")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=921952019]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1623955263]
+shape = SubResource("CircleShape2D_vtmlg")
+
+[node name="opacity_zone" type="Area2D" parent="." unique_id=870333069]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="opacity_zone" unique_id=962623553]
+shape = SubResource("CircleShape2D_2sd0u")
+
+[connection signal="body_entered" from="opacity_zone" to="." method="_on_opacity_zone_body_entered"]
+[connection signal="body_exited" from="opacity_zone" to="." method="_on_opacity_zone_body_exited"]

@@ -26,6 +26,8 @@ var ground_item_scene = preload("res://player/inv/world_item.tscn")
 @export var base_xp_requirement: float = 500.0
 @export var xp_exponent: float = 1.5
 
+var knockback_velocity: Vector2 = Vector2.ZERO
+@onready var sprite: Sprite2D = $torso
 
 var is_exhausted: bool = false
 var stamina_spend : float = 80.0
@@ -159,17 +161,35 @@ func _on_item_unequipped(item: ItemData) -> void:
 		weapon_hand.hide()
 		weapon_damage = 0
 
-func take_damage(incoming_damage: float, specific_limb: String = "") -> void:
+
+
+func take_damage(incoming_damage: float, specific_limb: String = "", source_position: Vector2 = Vector2.ZERO) -> void:
+	
 	if change_of_recive_dmg_comp() == false:
-		
+		print("💨 Player dodged the incoming attack!")
 		return 
 
-	#  If the dodge fails, process the damage normally below:
+
+	if is_instance_valid(sprite):
+		var flash_tween = create_tween()
+		# Overdrive the RGB color channels to create a pure bright white silhouette punch flash
+		flash_tween.tween_property(sprite, "modulate", Color(4.0, 4.0, 4.0, 1.0), 0.08)
+		# Snap it right back to normal exposure properties
+		flash_tween.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.08)
+
+
+	if source_position != Vector2.ZERO:
+		# Find the direction vector pointing directly away from the danger source
+		var knockback_direction = (global_position - source_position).normalized()
+		
+		# Define the initial burst velocity of the pushback (adjust 450.0 to change intensity)
+		var knockback_strength = 450.0 
+		knockback_velocity = knockback_direction * knockback_strength
+
 	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
 	
 	if body_ui and body_ui.has_method("calculate_damage"):
 		var target_limb = specific_limb
-		
 		if target_limb == "":
 			target_limb = _get_weighted_random_limb()
 			
@@ -177,7 +197,6 @@ func take_damage(incoming_damage: float, specific_limb: String = "") -> void:
 		body_ui.calculate_damage(target_limb, incoming_damage)
 	else:
 		push_error("player_body cannot find a Node in group 'body_ui_group'!")
-
 func _get_weighted_random_limb() -> String:
 	# Define your hit probabilities (Weights must total up to 100 or 1.0)
 	var limb_weights = {
@@ -252,7 +271,6 @@ func level_up(_type: String, _amount: float) -> void:
 		StatManager.resource_changed.emit("level", StatManager.get_amount("level"))
 
 func _physics_process(delta: float) -> void:
-	
 	stamina_check()
 
 	var target_torso_rot = global_position.direction_to(get_global_mouse_position()).angle()
@@ -260,33 +278,47 @@ func _physics_process(delta: float) -> void:
 	
 	var input_dir = Input.get_vector("left", "right", "up", "down")
 	
+
+	var intended_velocity: Vector2 = Vector2.ZERO
+	
 	if input_dir != Vector2.ZERO:
+		
 		var target_legs_rot = input_dir.angle()
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, target_legs_rot, legs_rotation_speed * delta)
 		
-		# Inside your _physics_process(delta) movement conditions:
-
+		# 🏃 RUNNING STATE
 		if Input.is_action_pressed("run") and stam_status:
 			animation_player.play("run")
-			#  Apply walk_speed_comp calculation directly, then multiply it by 1.5 for sprinting!
+			
+			# Ensure 'walk_speed_comp()' is called inside get_contextual_speed!
 			var move_speed = get_contextual_speed(input_dir) * 1.5 
-			velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
+			intended_velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
 			
 			StatManager.spend_resource("stamina", stamina_spend * delta)
 			var loudness = 2
 			footstep_emitted.emit(global_position, loudness)
+			
+		# 🚶 WALKING STATE
 		else:
 			animation_player.play("walk")
 			
 			var move_speed = get_contextual_speed(input_dir)
-			velocity = velocity.move_toward(input_dir * move_speed, acceleration)
+			intended_velocity = velocity.move_toward(input_dir * move_speed, acceleration)
 			
 	else:
+		# 🧘 IDLE STATE
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, torso_sprite.global_rotation, legs_rotation_speed * delta)
 		animation_player.play("idle")
-		velocity = velocity.move_toward(Vector2.ZERO, friction)
+		intended_velocity = velocity.move_toward(Vector2.ZERO, friction)
 
+
+	velocity = intended_velocity + knockback_velocity
+	
+	
 	move_and_slide()
+	
+	if "knockback_velocity" in self:
+		knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.15)
 
 func get_contextual_speed(input_dir: Vector2) -> float:
 	var facing_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)
@@ -304,9 +336,26 @@ func get_contextual_speed(input_dir: Vector2) -> float:
 func walk_speed_comp() -> float:
 	var dex = SkillManager.get_amount("DEX")
 	var base_speed: float = 200.0
-	var dex_modifier: float = 1.0 + (dex * 0.01) #
+	var dex_modifier: float = 1.0 + (dex * 0.01)
 	
-	return base_speed * dex_modifier
+	var final_speed: float = base_speed * dex_modifier
+	if has_node("body_parts") or "body_parts" in self:
+		var left_leg_health: float = BodyManager.get_amount("l_leg")
+		var right_leg_health: float = BodyManager.get_amount("r_leg")
+		var legs_average_pct: float = ((left_leg_health + right_leg_health) / 2.0) / 100.0
+		
+		var injury_modifier: float = lerp(0.30, 1.0, legs_average_pct)
+		final_speed *= injury_modifier
+	if StatManager:
+		var core_temp: float = StatManager.get_resource("temp")
+		if core_temp < 35.0:
+
+			var temp_efficiency: float = clamp(core_temp / 35.0, 0.0, 1.0)
+			
+			var temperature_modifier: float = lerp(0.40, 1.0, temp_efficiency)
+			final_speed *= temperature_modifier
+			
+	return final_speed
 
 func change_of_recive_dmg_comp() -> bool:
 	var eva = SkillManager.get_amount("DEX")

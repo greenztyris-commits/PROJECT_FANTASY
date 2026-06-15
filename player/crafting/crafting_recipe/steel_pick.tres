@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="crafting" format=3 uid="uid://7x4fstjv0km8"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_agc2e"]
+[ext_resource type="Resource" uid="uid://daac1fqi3ooyb" path="res://player/inv/inv_ui/item/steel_pick.tres" id="2_nkhw4"]
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="3_sy578"]
+[ext_resource type="Texture2D" uid="uid://bihkrwrroapij" path="res://asset/tool/tool_test.png" id="4_jlyjb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3nng"]
+atlas = ExtResource("4_jlyjb")
+region = Rect2(126.8, 0, 64, 64)
+
+[resource]
+script = ExtResource("3_sy578")
+recipe_name = "steel pickaxe"
+texture = SubResource("AtlasTexture_t3nng")
+schema = Array[ExtResource("1_agc2e")]([ExtResource("2_nkhw4")])
+recipe_type = 1
+metadata/_custom_type_script = "uid://ergjwxri53c3"

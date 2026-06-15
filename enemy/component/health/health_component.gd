@@ -5,8 +5,8 @@ signal health_changed(current_health: int, max_health: int)
 signal died
 
 
-var max_health: int = 100
-var current_health: int = 100
+var max_health: int = 300
+var current_health: int = 300
 
 func take_damage(amount: int) -> void:
 	if amount <= 0: return

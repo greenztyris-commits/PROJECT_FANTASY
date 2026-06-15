@@ -15,14 +15,16 @@ var item_pool_resources: Array[String] = [
 	"res://player/inv/inv_ui/item/stone.tres",
 	"res://player/inv/inv_ui/item/wood.tres",
 	"res://player/inv/inv_ui/item/scrap.tres",
-	"res://player/inv/inv_ui/item/carrot_seed.tres"
+	"res://player/inv/inv_ui/item/carrot_seed.tres",
+	"res://player/inv/inv_ui/item/wool_sheet.tres"
 	
 ]
 
 var item_pool_weapons: Array[String] = [
 	"res://player/inv/inv_ui/item/hamer.tres",
 	"res://player/inv/inv_ui/item/steel_axe.tres",
-	"res://player/inv/inv_ui/item/steel_pick.tres"
+	"res://player/inv/inv_ui/item/steel_pick.tres",
+	"res://player/inv/inv_ui/item/saw.tres"
 	
 ]
 

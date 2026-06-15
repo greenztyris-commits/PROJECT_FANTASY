@@ -15,5 +15,7 @@ item_name = "steel axe"
 texture = SubResource("AtlasTexture_fag1k")
 target_equip_slot = 5
 ItemType = 2
+required_station = "workbench"
+craft_time = 10.0
 recipe = Array[ExtResource("1_fag1k")]([ExtResource("2_wmjdn"), ExtResource("3_wmjdn")])
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

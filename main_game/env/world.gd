@@ -1,6 +1,7 @@
 extends Node2D
 @onready var world_tint_overlay: CanvasModulate = $CanvasModulate
 func _ready() -> void:
+	SignalBoot.add_items_by_name.emit(["hammer"])
 	SignalBoot.time_ambient_tint_changed.connect(_on_world_tint_updated)
 	await get_tree().process_frame
 	

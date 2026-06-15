@@ -8,5 +8,5 @@ script = ExtResource("1_qmbaq")
 name = "posion"
 texture = ExtResource("2_u2dgm")
 damage_body = true
-damage_amount = 10.0
+damage_amount = 100.0
 metadata/_custom_type_script = "uid://cynbx5wubc5lk"

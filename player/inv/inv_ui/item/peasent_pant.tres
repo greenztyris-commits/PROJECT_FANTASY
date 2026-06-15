@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_imbqc"]
 [ext_resource type="Texture2D" uid="uid://b6631hy21tbxa" path="res://asset/clothes/test_clothes.png" id="2_gi50l"]
+[ext_resource type="Resource" uid="uid://g0hkaxwkpvr4" path="res://player/inv/inv_ui/item/wool_sheet.tres" id="2_poy1h"]
+[ext_resource type="Resource" uid="uid://d32ig5wcwjsvd" path="res://player/inv/inv_ui/item/wooden_handle.tres" id="3_lgcka"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_poy1h"]
 atlas = ExtResource("2_gi50l")
@@ -17,4 +19,6 @@ required_station = "work_bench"
 WARM = 5
 EMCUM = 2
 STYLE = 1
+craft_time = 10.0
+recipe = Array[ExtResource("1_imbqc")]([ExtResource("2_poy1h"), ExtResource("3_lgcka")])
 metadata/_custom_type_script = "uid://bbiu7qn3mal15"

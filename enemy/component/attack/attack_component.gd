@@ -6,7 +6,7 @@ signal attack_executed(target: Node2D)
 @export var attack_cooldown: float = 1.5
 @export var attack_range: float = 60.0
 @export var damage_amount: int = 100  
-
+@export var attack_damage: float = 15.0
 var attack_timer: float = 0.0
 
 func _physics_process(delta: float) -> void:
@@ -25,24 +25,40 @@ func try_attack(my_position: Vector2, target: Node2D) -> bool:
 	return false
 
 func execute_attack(target: Node2D) -> void:
+	# If the target is missing or destroyed, drop out early
+	if not target or not is_instance_valid(target): return
+	
 	attack_timer = attack_cooldown
 	attack_executed.emit(target)
 	
 	print(get_parent().name, " physically executed an attack on: ", target.name)
 	
+	@warning_ignore("incompatible_ternary")
 	var final_damage: float = damage_amount if "damage_amount" in self else 20.0
-	
-	# Inside a floor-based Spike Trap script
-	if target.has_method("take_damage"):
-		target.take_damage(100, "l_leg") # Bypasses randomizer, guarantees a left leg hit!
+	# Fallback damage if attack_damage variable isn't explicitly defined in this script
+	var bld_damage: float = attack_damage if "attack_damage" in self else final_damage
 
-	# Inside your regular enemy attack script
-	if target.has_method("take_damage"):
-		target.take_damage(100)
+
+	if target.has_meta("is_building_hitbox"):
+		var target_building = target.get_meta("building_root")
 		
+		if is_instance_valid(target_building) and target_building.has_method("take_damage"):
+			target_building.take_damage(bld_damage)
+			print(" Enemy successfully struck a building structural asset!")
+			return # Exit early since we hit a structure!
+
+	
+	elif target.has_method("take_damage"):
+		# Inside a floor-based Spike Trap script setup
+		if "spike" in name.to_lower() or "trap" in name.to_lower():
+			target.take_damage(100, "l_leg") # Bypasses randomizer, guarantees a left leg hit!
+		else:
+			# Inside your regular enemy attack script loop
+			target.take_damage(final_damage)
 	else:
 		var target_health = target.find_child("HealthComponent", true, false) as HealthComponent
 		if target_health:
+			@warning_ignore("narrowing_conversion")
 			target_health.take_damage(final_damage)
 		elif target.has_node("HealthComponent"):
 			target.get_node("HealthComponent").take_damage(final_damage)

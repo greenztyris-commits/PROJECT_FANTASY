@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="statusData" format=3 uid="uid://cs5bvoisekskb"]
+
+[ext_resource type="Script" uid="uid://cynbx5wubc5lk" path="res://player/player_core/player_system/body_part/data/status_data/status_data.gd" id="1_7ei48"]
+[ext_resource type="Texture2D" uid="uid://5odkgs2k0fqr" path="res://asset/effect/effect_sheet.png" id="2_8fre5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2ic5"]
+atlas = ExtResource("2_8fre5")
+region = Rect2(255.0414, 0, 64.9586, 64)
+
+[resource]
+script = ExtResource("1_7ei48")
+name = "Rot"
+texture = SubResource("AtlasTexture_v2ic5")
+description = "your flesh being rot"
+damage_body = true
+damage_amount = 20.0
+metadata/_custom_type_script = "uid://cynbx5wubc5lk"

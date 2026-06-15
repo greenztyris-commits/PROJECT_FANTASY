@@ -32,7 +32,24 @@ signal close_chest
 #on player_dies
 @warning_ignore("unused_signal")
 signal player_dies
-	# Global trigger for full UI force updates
+#effect
+@warning_ignore("unused_signal")
+signal DARK_add
+@warning_ignore("unused_signal")
+signal ROT_add
+@warning_ignore("unused_signal")
+signal FROST_add
+@warning_ignore("unused_signal")
+signal FIRE_add
+#effect remove
+@warning_ignore("unused_signal")
+signal remove_dark
+@warning_ignore("unused_signal")
+signal remove_rot
+@warning_ignore("unused_signal")
+signal remove_frost
+@warning_ignore("unused_signal")
+signal remove_fire
 #armor stst
 @warning_ignore("unused_signal")
 signal equip_stat_applied(item_data: ItemData)
@@ -51,6 +68,7 @@ signal request_ui_check
 @warning_ignore("unused_signal")
 signal _add_recipe
 #day night
+@warning_ignore("unused_signal")
 signal time_ambient_tint_changed(new_color: Color, exact_hour: float)
 #varible
 # Inside SignalBoot.gd

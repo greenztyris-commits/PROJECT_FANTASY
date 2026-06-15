@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://5vvydxftongs"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_mbsw7"]
+[ext_resource type="Texture2D" uid="uid://cgjxikek0hlsr" path="res://asset/tree/berry_bush.png" id="2_1ua3s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcs2h"]
+atlas = ExtResource("2_1ua3s")
+region = Rect2(0, 100.60036, 100, 99.39964)
+
+[resource]
+script = ExtResource("1_mbsw7")
+item_name = "berries"
+texture = SubResource("AtlasTexture_bcs2h")
+ItemType = 1
+is_stackable = true
+HUNGER = 100
+THISRT = 100
+SANITY = 50
+SLEEPNESS = 30
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

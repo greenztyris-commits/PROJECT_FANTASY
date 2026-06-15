@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="statusData" format=3 uid="uid://cu7wx16p0bds4"]
+
+[ext_resource type="Script" uid="uid://cynbx5wubc5lk" path="res://player/player_core/player_system/body_part/data/status_data/status_data.gd" id="1_rr7i8"]
+[ext_resource type="Texture2D" uid="uid://5odkgs2k0fqr" path="res://asset/effect/effect_sheet.png" id="2_e5r3u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6x8y"]
+atlas = ExtResource("2_e5r3u")
+region = Rect2(191.52077, 0, 64.462845, 64)
+
+[resource]
+script = ExtResource("1_rr7i8")
+name = "Dark"
+texture = SubResource("AtlasTexture_w6x8y")
+description = "your sanity is fade away"
+damage_body = true
+target_limb = "head"
+damage_amount = 100.0
+metadata/_custom_type_script = "uid://cynbx5wubc5lk"

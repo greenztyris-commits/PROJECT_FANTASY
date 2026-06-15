@@ -74,6 +74,7 @@ func _on_build_finished():
 
 func can_place() -> bool:
 	var placement_area = $Area2D
+	@warning_ignore("unused_variable")
 	var is_on_valid_ground = false
 	var overlapping_areas = placement_area.get_overlapping_areas()
 	

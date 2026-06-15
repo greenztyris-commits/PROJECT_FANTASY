@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="skillResource" format=3 uid="uid://bkql2xtr4wv8m"]
+
+[ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="1_gkbly"]
+[ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="2_dac1p"]
+[ext_resource type="Resource" uid="uid://nhk8b5iie63m" path="res://player/crafting/crafting_recipe/steel_axe.tres" id="3_tavuo"]
+[ext_resource type="Script" uid="uid://c86j35dl4r8yw" path="res://player/skill/skill_data/skill_data.gd" id="4_i7tr3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa5co"]
+
+[resource]
+script = ExtResource("4_i7tr3")
+skill_name = "survivor_1"
+description = "best in town"
+texture = SubResource("AtlasTexture_xa5co")
+cost = 3
+crafting_arr = Array[ExtResource("2_dac1p")]([ExtResource("3_tavuo")])
+STR = 10
+DEX = 10
+INT = 10
+CRT_C = 5
+CRT_D = 5
+SLASH = 6
+PIERCE = 5
+BLUNT = 7
+FIRE = 5
+FROST = 5
+DARK = 2
+ROT = 3
+POS = 2
+metadata/_custom_type_script = "uid://c86j35dl4r8yw"

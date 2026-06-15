@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://g0hkaxwkpvr4"]
+
+[ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_730rd"]
+[ext_resource type="Texture2D" uid="uid://bm4kobfeok88j" path="res://asset/resources/wool_sheet.png" id="2_i18gw"]
+
+[resource]
+script = ExtResource("1_730rd")
+item_name = "wool"
+texture = ExtResource("2_i18gw")
+is_stackable = true
+metadata/_custom_type_script = "uid://bbiu7qn3mal15"

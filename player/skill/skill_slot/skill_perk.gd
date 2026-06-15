@@ -1,6 +1,6 @@
 extends PanelContainer
 @export var perk : skillResource = null
-@onready var label: Label = $Panel/Label
+
 @onready var sprite_2d: TextureRect = $Panel/TextureRect
 
 func _ready() -> void:
@@ -22,5 +22,3 @@ func visual_perk(new_perk: skillResource):
 	perk = new_perk 
 	if has_node("Panel/TextureRect"):
 		sprite_2d.texture = perk.texture
-	if has_node("Panel/Label"):
-		label.text = perk.skill_name

@@ -94,9 +94,6 @@ func player_healing(delta: float):
 	#spend
 	for limb in limbs:
 		if BodyManager.get_amount(limb)<=999:
-			StatManager.spend_resource("hunger",2*delta)
-			StatManager.spend_resource("thirst",2*delta)
-			StatManager.spend_resource("stamina",2*delta)
 			BodyManager.add_resource(limb,1*delta)
 		
 
@@ -109,10 +106,9 @@ func _update_xp_bar_bounds() -> void:
 	var player = get_tree().get_first_node_in_group("player")
 	if not player: return
 	
-	# 🎯 Fetch current XP points
 	var current_xp = StatManager.get_amount("exp")
 	
-	# 📈 Fetch the dynamic, scaling target limit from your player script calculation
+	
 	var required_xp = 1000.0 # Safety fallback
 	if player.has_method("get_required_xp_for_next_level"):
 		required_xp = player.get_required_xp_for_next_level()

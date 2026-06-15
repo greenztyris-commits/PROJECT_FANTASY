@@ -1,6 +1,12 @@
-res://player/effect_manager/
+res://player/crafting/crafting_recipe/
+res://player/skill/skill_res/
 res://player/inv/inv_ui/item/
+res://Objects/plant/
+res://player/player_core/autoload/
 res://main_system/
+res://main_game/env/world/
+res://player/player_core/player_system/body_part/status_res/
+res://player/effect_manager/
 res://main_system/building/building_res/building/
 res://main_system/building/building_res/building/building_scene/
 res://autoload/
@@ -15,9 +21,3 @@ res://main_system/building/building_ui/
 res://main_system/building/slot/
 res://player/skill/skill_ui/
 res://player/skill/skill_data/
-res://main_system/building/building_data/
-res://player/player_core/autoload/
-res://player/player_core/player_system/
-res://player/inv/inv_ui/slot/
-res://
-res://main_system/building/building_res/

@@ -8,6 +8,7 @@ class_name skillResource
 @export var cost : int
 @export_group("unlock")
 @export var crafting_arr: Array[crafting] = []
+@export var building_arr: Array[BuildingData]= []
 @export_group("player_attribute")
 @export var STR : int
 @export var DEX : int

@@ -11,12 +11,17 @@ const MAX_STAT_LIMIT: float = 100.0
 @export var dark_sanity_drain: float = 30
 @export var fire_damage_rate: float = 50
 
+func _ready() -> void:
+	SignalBoot.hour_pass.connect(on_stat_edge)
+
 func _process(delta: float) -> void:
-	# Always ensure the player exists before calculating penalties
+	
 	var player = get_tree().get_first_node_in_group("player")
-	if not player or not StatManager:
+	
+	if not player or not is_instance_valid(player) or not player is Node2D or not StatManager:
 		return
 
+	# Now this is 100% safe to run!
 	_handle_frost_consequences(delta, player)
 	_handle_rot_consequences(delta)
 	_handle_dark_consequences(delta)
@@ -24,7 +29,7 @@ func _process(delta: float) -> void:
 
 
 
-# 🥶 FROST: Freezes your arms and legs first (Extremities)
+
 func _handle_frost_consequences(delta: float, player: Node2D) -> void:
 	var current_frost = StatManager.get_resource("frost")
 	
@@ -33,11 +38,11 @@ func _handle_frost_consequences(delta: float, player: Node2D) -> void:
 		
 		# Frost bite attacks your limbs!
 		var frost_damage = frost_damage_rate * severity * delta
-		BodyManager.add_resource("torso", frost_damage)
-		BodyManager.add_resource("l_arm", frost_damage)
-		BodyManager.add_resource("r_arm", frost_damage)
-		BodyManager.add_resource("l_leg", frost_damage)
-		BodyManager.add_resource("r_leg", frost_damage)
+		BodyManager.spend_resource("torso", frost_damage)
+		BodyManager.spend_resource("l_arm", frost_damage)
+		BodyManager.spend_resource("r_arm", frost_damage)
+		BodyManager.spend_resource("l_leg", frost_damage)
+		BodyManager.spend_resource("r_leg", frost_damage)
 		
 		# Apply movement speed penalties if your legs are frozen solid!
 		if "speed_modifier" in player:
@@ -46,7 +51,7 @@ func _handle_frost_consequences(delta: float, player: Node2D) -> void:
 		if "speed_modifier" in player:
 			player.speed_modifier = 1.0
 
-# 🤢 ROT: Saps your core internal organs (Torso) and mental health (Sanity)
+
 func _handle_rot_consequences(delta: float) -> void:
 	var current_rot = StatManager.get_resource("rot")
 	var player = get_tree().get_first_node_in_group("player")
@@ -54,7 +59,7 @@ func _handle_rot_consequences(delta: float) -> void:
 	if current_rot >= DANGER_THRESHOLD and player:
 		var severity = (current_rot - DANGER_THRESHOLD) / (MAX_STAT_LIMIT - DANGER_THRESHOLD)
 		
-		# Rot poisons your central nervous system and organs
+		
 		BodyManager.add_resource("torso", -rot_health_drain * severity * delta)
 		StatManager.add_resource("sanity", -rot_sanity_drain * severity * delta)
 
@@ -71,7 +76,7 @@ func _handle_fire_consequences(delta: float) -> void:
 		player.damage_body_part("head", (fire_damage_rate * 0.5) * severity * delta)
 
 
-# 🌑 DARK: Standing in unlit areas destroys sanity rapidly
+
 func _handle_dark_consequences(delta: float) -> void:
 	var current_dark = StatManager.get_resource("dark")
 	
@@ -81,4 +86,24 @@ func _handle_dark_consequences(delta: float) -> void:
 		
 		StatManager.add_resource("sanity", -dark_sanity_drain * severity * delta)
 
-# 🔥 FIRE: Extreme overheating/burning that melts health immediately
+func on_stat_edge():
+	if StatManager.get_amount("sleepness")<= 0:
+		SignalBoot.DARK_add.emit()
+	if StatManager.get_amount("sleepness")>=100:
+		SignalBoot.remove_dark.emit()
+		
+	if StatManager.get_amount("sanity")<= 0:
+		SignalBoot.ROT_add.emit()
+	if StatManager.get_amount("sanity")>=100:
+		SignalBoot.remove_rot.emit()
+	if StatManager.get_amount("temp")<= 20:
+		SignalBoot.FROST_add.emit()
+	else:
+		SignalBoot.remove_frost.emit()
+	if StatManager.get_amount("temp")>=50:
+		SignalBoot.FIRE_add.emit()
+	else:
+		SignalBoot.remove_fire.emit()
+	
+	
+	

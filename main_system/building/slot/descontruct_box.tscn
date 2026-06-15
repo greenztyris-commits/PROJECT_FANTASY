@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://464gxux7j0c6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xu5bc"]
+font_size = 31
+
+[sub_resource type="LabelSettings" id="LabelSettings_lxdnf"]
+font_size = 31
+
+[node name="descontruct_box" type="CanvasLayer" unique_id=1438821066]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=265324516]
+offset_left = 1042.0
+offset_top = 434.0
+offset_right = 1146.0
+offset_bottom = 484.0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer" unique_id=1800443067]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/PanelContainer" unique_id=1389146928]
+layout_mode = 2
+text = "x"
+label_settings = SubResource("LabelSettings_xu5bc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer" unique_id=189225326]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/PanelContainer2" unique_id=517905995]
+layout_mode = 2
+text = "<"
+label_settings = SubResource("LabelSettings_lxdnf")
+horizontal_alignment = 1
+vertical_alignment = 1

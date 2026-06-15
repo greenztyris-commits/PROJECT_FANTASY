@@ -3,7 +3,8 @@ class_name statusData
 @export var name: String
 @export var texture : Texture2D
 @export var description : String
-
+@export var duration: float = 10.0 # Total time the effect lasts in seconds
+@export var tick_interval: float = 1.0 # How often it hits the player (e.g., every 1.0 second)
 # effect
 @export_category("Positive Effects")
 @export var heals_body: bool = false

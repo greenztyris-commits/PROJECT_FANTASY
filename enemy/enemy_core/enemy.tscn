@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cq5gljf8cadv6"]
 
 [ext_resource type="Script" uid="uid://lx5duxv0xetu" path="res://enemy/enemy_core/enemy_1.gd" id="1_dkl25"]
-[ext_resource type="Texture2D" uid="uid://cond6xjev1dgu" path="res://icon.svg" id="2_yop3h"]
+[ext_resource type="Texture2D" uid="uid://bu44yquemynjb" path="res://asset/effect/altar.png" id="2_dkl25"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ki4e2"]
-radius = 82.006096
+radius = 40.311287
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xdwkq"]
-radius = 184.69975
+radius = 104.00481
 
 [node name="Enemy" type="Node2D" unique_id=73368989]
 
@@ -18,7 +18,9 @@ script = ExtResource("1_dkl25")
 shape = SubResource("CircleShape2D_ki4e2")
 
 [node name="Sprite2D" type="Sprite2D" parent="enemy_1" unique_id=894697994]
-texture = ExtResource("2_yop3h")
+position = Vector2(2, -0.5)
+scale = Vector2(1.0625, 0.984375)
+texture = ExtResource("2_dkl25")
 
 [node name="ProgressBar" type="ProgressBar" parent="enemy_1" unique_id=448451118]
 offset_left = -53.0

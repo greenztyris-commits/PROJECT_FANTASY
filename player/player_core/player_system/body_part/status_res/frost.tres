@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="statusData" format=3 uid="uid://dk4k2cum24w0d"]
+
+[ext_resource type="Script" uid="uid://cynbx5wubc5lk" path="res://player/player_core/player_system/body_part/data/status_data/status_data.gd" id="1_fygv1"]
+[ext_resource type="Texture2D" uid="uid://5odkgs2k0fqr" path="res://asset/effect/effect_sheet.png" id="2_ydjqe"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vw3d"]
+atlas = ExtResource("2_ydjqe")
+region = Rect2(63.939198, 0, 64.20058, 64)
+
+[resource]
+script = ExtResource("1_fygv1")
+name = "frost"
+texture = SubResource("AtlasTexture_4vw3d")
+damage_body = true
+damage_amount = 20.0
+metadata/_custom_type_script = "uid://cynbx5wubc5lk"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="statusData" format=3 uid="uid://pon3n804c7v0"]
+
+[ext_resource type="Script" uid="uid://cynbx5wubc5lk" path="res://player/player_core/player_system/body_part/data/status_data/status_data.gd" id="1_yetnb"]
+[ext_resource type="Texture2D" uid="uid://5odkgs2k0fqr" path="res://asset/effect/effect_sheet.png" id="2_le3hj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4bps"]
+atlas = ExtResource("2_le3hj")
+region = Rect2(128.09612, 0, 64.80434, 64)
+
+[resource]
+script = ExtResource("1_yetnb")
+name = "fire"
+texture = SubResource("AtlasTexture_l4bps")
+description = "you on fire"
+damage_body = true
+damage_amount = 100.0
+metadata/_custom_type_script = "uid://cynbx5wubc5lk"
