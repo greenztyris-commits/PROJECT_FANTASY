@@ -1,3 +1,5 @@
+res://Audio_control/
+res://
 res://main_game/menu/loading/
 res://main_game/audio/
 res://main_game/
@@ -13,11 +15,8 @@ res://player/player_core/player_system/body_part/status_res/
 res://player/effect_manager/
 res://main_system/building/building_res/building/
 res://main_system/building/building_res/building/building_scene/
-res://player/crafting/crafting_ingredient/
-C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://enemy/enemy_core/entities_spawner/data/
 res://main_system/item_spawn/data/
 res://main_system/item_spawn/
 res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
-res://main_system/building/building_ui/

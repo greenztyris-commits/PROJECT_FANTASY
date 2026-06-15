@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://biikgwo6drf8t"]
 
+[ext_resource type="Script" uid="uid://udh66n76u1eo" path="res://main_game/menu/loading/loading_scene.gd" id="1_p845r"]
+[ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="2_hohv7"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_2udjs"]
 font_size = 19
 
@@ -9,6 +12,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1153.0
 offset_bottom = 647.0
+script = ExtResource("1_p845r")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=571066782]
 layout_mode = 1
@@ -33,9 +37,16 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="." unique_id=1370075767]
 layout_mode = 0
-offset_left = 525.0
-offset_top = 317.0
-offset_right = 609.0
-offset_bottom = 344.0
-text = "loading..."
+offset_left = 508.0
+offset_top = 307.0
+offset_right = 614.0
+offset_bottom = 358.0
+theme_override_fonts/font = ExtResource("2_hohv7")
+theme_override_font_sizes/font_size = 50
+text = "Loading..."
 label_settings = SubResource("LabelSettings_2udjs")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]

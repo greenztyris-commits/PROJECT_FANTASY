@@ -1,3 +1,7 @@
+AudioListener2D
+AudioStreamPlayer
+AudioStreamPlayer2D
+Node2D
 Label
 Button
 Panel
@@ -9,6 +13,3 @@ ColorRect
 TextureRect
 Control
 CheckButton
-Timer
-CollisionShape2D
-StaticBody2D
