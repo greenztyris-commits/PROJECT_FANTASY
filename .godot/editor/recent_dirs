@@ -1,3 +1,6 @@
+res://main_game/audio/
+res://main_game/
+res://autoload/
 res://player/crafting/crafting_recipe/
 res://player/skill/skill_res/
 res://player/inv/inv_ui/item/
@@ -9,7 +12,6 @@ res://player/player_core/player_system/body_part/status_res/
 res://player/effect_manager/
 res://main_system/building/building_res/building/
 res://main_system/building/building_res/building/building_scene/
-res://autoload/
 res://player/crafting/crafting_ingredient/
 C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
 res://enemy/enemy_core/entities_spawner/data/
@@ -19,5 +21,3 @@ res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
 res://main_system/building/slot/
-res://player/skill/skill_ui/
-res://player/skill/skill_data/
