@@ -1,3 +1,4 @@
+res://main_game/menu/loading/
 res://main_game/audio/
 res://main_game/
 res://autoload/
@@ -20,4 +21,3 @@ res://main_system/item_spawn/
 res://asset/sprite_sheet/
 res://asset/sprite_sheet/tilemap/
 res://main_system/building/building_ui/
-res://main_system/building/slot/

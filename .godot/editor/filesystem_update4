@@ -3,3 +3,5 @@ res://autoload/SaveManager.gd
 res://main_game/env/world.gd
 res://main_game/menu/menu.tscn
 res://main_game/menu/menu.gd
+res://main_game/menu/loading/loading_scene.tscn
+res://main_game/menu/loading/transition_scene.gd

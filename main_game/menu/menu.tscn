@@ -1,37 +1,54 @@
 [gd_scene format=3 uid="uid://c7iki1xcr4vod"]
 
+[ext_resource type="Script" uid="uid://drsng8vb3dciq" path="res://main_game/menu/menu.gd" id="1_nt5hm"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_i1t45"]
 font_size = 31
 
+[sub_resource type="LabelSettings" id="LabelSettings_2q7ql"]
+font_size = 22
+
 [node name="menu" type="CanvasLayer" unique_id=915895081]
+script = ExtResource("1_nt5hm")
 
-[node name="Control" type="Control" parent="." unique_id=1303166349]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+[node name="main_menu" type="CanvasLayer" parent="." unique_id=1698714318]
 
-[node name="Panel" type="Panel" parent="Control" unique_id=598045516]
-layout_mode = 1
+[node name="Panel" type="Panel" parent="main_menu" unique_id=598045516]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="Control/Panel" unique_id=1918955885]
+[node name="Panel" type="Panel" parent="main_menu/Panel" unique_id=1918955885]
 layout_mode = 0
 offset_left = 495.0
 offset_top = 247.0
 offset_right = 652.0
 offset_bottom = 455.0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/Panel/Panel" unique_id=1391012098]
+[node name="VBoxContainer" type="VBoxContainer" parent="main_menu/Panel/Panel" unique_id=1391012098]
 layout_mode = 0
-offset_right = 40.0
+offset_right = 154.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="Control/Panel" unique_id=849528046]
+[node name="play" type="Button" parent="main_menu/Panel/Panel/VBoxContainer" unique_id=2051042165]
+layout_mode = 2
+text = "new game"
+
+[node name="option" type="Button" parent="main_menu/Panel/Panel/VBoxContainer" unique_id=1143278727]
+layout_mode = 2
+text = "option"
+
+[node name="quit" type="Button" parent="main_menu/Panel/Panel/VBoxContainer" unique_id=1102304684]
+layout_mode = 2
+text = "quit"
+
+[node name="credit" type="Button" parent="main_menu/Panel/Panel/VBoxContainer" unique_id=129790459]
+layout_mode = 2
+text = "credit"
+
+[node name="Label" type="Label" parent="main_menu/Panel" unique_id=849528046]
 layout_mode = 0
 offset_left = 462.0
 offset_top = 144.0
@@ -41,3 +58,92 @@ text = "Dead forest"
 label_settings = SubResource("LabelSettings_i1t45")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="option_menu" type="CanvasLayer" parent="main_menu" unique_id=1497783350]
+
+[node name="Panel" type="Panel" parent="main_menu/option_menu" unique_id=1515710937]
+offset_left = 388.0
+offset_top = 147.0
+offset_right = 771.0
+offset_bottom = 488.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="main_menu/option_menu/Panel" unique_id=1006541574]
+layout_mode = 0
+offset_right = 383.0
+offset_bottom = 40.0
+
+[node name="option" type="Label" parent="main_menu/option_menu/Panel/VBoxContainer" unique_id=2001330190]
+layout_mode = 2
+text = "option"
+label_settings = SubResource("LabelSettings_2q7ql")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="main_menu/option_menu/Panel" unique_id=1692402203]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 42.0
+offset_right = 257.0
+offset_bottom = 83.0
+
+[node name="Label" type="Label" parent="main_menu/option_menu/Panel/VBoxContainer2" unique_id=1376614490]
+layout_mode = 2
+text = "music"
+
+[node name="Label2" type="Label" parent="main_menu/option_menu/Panel/VBoxContainer2" unique_id=1015715104]
+layout_mode = 2
+text = "sound"
+
+[node name="music_togg" type="CheckButton" parent="main_menu/option_menu/Panel" unique_id=249345675]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 44.0
+offset_right = 163.0
+offset_bottom = 68.0
+
+[node name="sound_togg" type="CheckButton" parent="main_menu/option_menu/Panel" unique_id=1879194446]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 75.0
+offset_right = 164.0
+offset_bottom = 99.0
+
+[node name="exist_1" type="Button" parent="main_menu/option_menu/Panel" unique_id=144678015]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 304.0
+offset_right = 198.0
+offset_bottom = 335.0
+text = "exit"
+
+[node name="credit_menu" type="CanvasLayer" parent="main_menu" unique_id=1538165800]
+
+[node name="Panel" type="Panel" parent="main_menu/credit_menu" unique_id=188137700]
+offset_left = 709.0
+offset_top = 211.0
+offset_right = 950.0
+offset_bottom = 527.0
+
+[node name="Label" type="Label" parent="main_menu/credit_menu/Panel" unique_id=1909272616]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 14.0
+offset_right = 236.0
+offset_bottom = 37.0
+text = "jamie foxen"
+
+[node name="exist_2" type="Button" parent="main_menu/credit_menu" unique_id=1660833532]
+offset_left = 802.0
+offset_top = 487.0
+offset_right = 847.0
+offset_bottom = 518.0
+text = "back"
+
+[connection signal="pressed" from="main_menu/Panel/Panel/VBoxContainer/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="main_menu/Panel/Panel/VBoxContainer/option" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="main_menu/Panel/Panel/VBoxContainer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="main_menu/Panel/Panel/VBoxContainer/credit" to="." method="_on_credit_pressed"]
+[connection signal="toggled" from="main_menu/option_menu/Panel/music_togg" to="." method="_on_music_togg_toggled"]
+[connection signal="toggled" from="main_menu/option_menu/Panel/sound_togg" to="." method="_on_sound_togg_toggled"]
+[connection signal="pressed" from="main_menu/option_menu/Panel/exist_1" to="." method="_on_exist_1_pressed"]
+[connection signal="pressed" from="main_menu/credit_menu/exist_2" to="." method="_on_exist_2_pressed"]
