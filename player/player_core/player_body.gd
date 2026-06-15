@@ -114,31 +114,38 @@ func _deal_damage_to_enemies(damage_amount: int) -> void:
 	var space_state = get_world_2d().direct_space_state
 	var results = space_state.intersect_shape(query)
 	
+	# ... (Keep the top part of your _deal_damage_to_enemies function the same) ...
+
+# ... (Keep the top part of your _deal_damage_to_enemies function identical) ...
+
 	for result in results:
 		var target = result["collider"]
 		
 		if target == self: 
 			continue
 			
-		var health_comp = target.find_child("health_component", true, false)
 		
-	
-		if not health_comp:
-			health_comp = target.find_child("HealthComponent", true, false)
-		if not health_comp and target.has_node("health_component"):
-			health_comp = target.get_node("health_component")
-		if not health_comp and target.has_node("HealthComponent"):
-			health_comp = target.get_node("HealthComponent")
+		if target.has_method("take_damage"):
 			
-		if health_comp and health_comp.has_method("take_damage"):
-			health_comp.take_damage(damage_amount)
-			print("💥 SUCCESS! Dealt ", damage_amount, " damage to ", target.name, ".")
-		else:
-			if target.has_method("take_damage"):
-				target.take_damage(damage_amount)
+			var arg_count = target.get_method_argument_count("take_damage")
+			
+			if arg_count >= 2:
+				
+				target.take_damage(damage_amount, global_position)
+				print("💥 Hit Type-A Enemy Root (Knockback applied): ", target.name)
 			else:
-				pass
-
+				
+				target.take_damage(damage_amount)
+				print("💥 Hit Type-B Enemy Root (Damage applied safely): ", target.name)
+				
+		else:
+			var health_comp = target.find_child("health_component", true, false)
+			if not health_comp:
+				health_comp = target.find_child("HealthComponent", true, false)
+				
+			if health_comp and health_comp.has_method("take_damage"):
+				health_comp.take_damage(damage_amount)
+				print("💥 Hit Enemy Component: Dealt ", damage_amount, " damage.")
 func is_combat_ui_focused() -> bool:
 	var inv = get_parent().get_node_or_null("InventoryMenu")
 	return inv.visible if inv else false
@@ -179,7 +186,6 @@ func take_damage(incoming_damage: float, specific_limb: String = "", source_posi
 
 
 	if source_position != Vector2.ZERO:
-		# Find the direction vector pointing directly away from the danger source
 		var knockback_direction = (global_position - source_position).normalized()
 		
 		# Define the initial burst velocity of the pushback (adjust 450.0 to change intensity)
@@ -249,26 +255,18 @@ func level_up(_type: String, _amount: float) -> void:
 	var current_experience = StatManager.get_amount("exp")
 	var required_xp = get_required_xp_for_next_level()
 	
-	
 	while current_experience >= required_xp:
-		
 		StatManager.spend_resource("exp", required_xp)
-		
 		StatManager.add_resource("level", 1)
 		SkillManager.add_resource("perk", 1)
 		SkillManager.add_resource("point", 5)
 		
 		print("🎉 LEVEL UP! You reached Level ", StatManager.get_amount("level"), "!")
-		
+		StatManager.resource_changed.emit("level", StatManager.get_amount("level"))
 		
 		current_experience = StatManager.get_amount("exp")
 		required_xp = get_required_xp_for_next_level()
-	# Inside your player script level_up function loop:
-	while current_experience >= required_xp:
-		StatManager.spend_resource("exp", required_xp)
-		StatManager.add_resource("level", 1)
-		
-		StatManager.resource_changed.emit("level", StatManager.get_amount("level"))
+
 
 func _physics_process(delta: float) -> void:
 	stamina_check()
@@ -306,19 +304,17 @@ func _physics_process(delta: float) -> void:
 			intended_velocity = velocity.move_toward(input_dir * move_speed, acceleration)
 			
 	else:
-		# 🧘 IDLE STATE
 		legs_sprite.global_rotation = rotate_toward(legs_sprite.global_rotation, torso_sprite.global_rotation, legs_rotation_speed * delta)
 		animation_player.play("idle")
 		intended_velocity = velocity.move_toward(Vector2.ZERO, friction)
 
-
+	# CHANGE THIS: Combine your movement velocity with the knockback force!
 	velocity = intended_velocity + knockback_velocity
-	
-	
 	move_and_slide()
 	
-	if "knockback_velocity" in self:
-		knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.15)
+	# Apply friction decay to the knockback burst values
+	knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.15)
+	
 
 func get_contextual_speed(input_dir: Vector2) -> float:
 	var facing_dir = Vector2.RIGHT.rotated(torso_sprite.global_rotation)

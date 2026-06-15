@@ -3,7 +3,6 @@ extends Control
 @onready var point: Label = $point_level/Label/point
 @onready var level: Label =$point_level/Label2/level
 
-# --- STAT LABELS ---
 @onready var stri: Label = $Panel/stat/VBoxContainer/Label/str
 @onready var dex: Label = $Panel/stat/VBoxContainer/Label2/dex
 @onready var inte: Label = $Panel/stat/VBoxContainer/Label3/int
@@ -297,20 +296,17 @@ func add_skill(resource_name: String):
 				new_perk.visual_perk(loaded_skill_data)
 				
 			
-			if "job_ar" in loaded_skill_data and loaded_skill_data.job_ar != null:
-				for i in loaded_skill_data.job_ar:
+			if "building_arr" in loaded_skill_data and loaded_skill_data.building_arr != null:
+				for i in loaded_skill_data.building_arr:
 					if i and i.resource_path != "":
 						var ingredient_name: String = i.resource_path.get_file().get_basename()
-						SignalBoot.job_un.emit([ingredient_name])
+						SignalBoot.building_un.emit([ingredient_name])
 			
 			
 			if "crafting_arr" in loaded_skill_data and loaded_skill_data.crafting_arr != null:
-				print("Found crafting_arr in inspector! Total entries: ", loaded_skill_data.crafting_arr.size())
 				
 				for r in loaded_skill_data.crafting_arr:
 					if r and r.resource_path != "":
 						
 						var recipe_name: String = r.resource_path.get_file().get_basename()
-						SignalBoot.unlock_recipe_permanently(recipe_name)
-					else:
-						print("Warning: An element inside your Crafting Arr inspector is empty!")
+						SignalBoot.crafting_un.emit([recipe_name])

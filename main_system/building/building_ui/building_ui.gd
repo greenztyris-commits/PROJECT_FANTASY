@@ -20,11 +20,12 @@ extends Control
 
 const BUILDING_RESOURCE_PATH = "res://main_system/building/building_res/building/"
 const BUILDING_PERK_SCENE = preload("res://main_system/building/slot/building_perk.tscn")
-
+var unlocked_buildings: Array[String] = []
 var required_mats: Dictionary = {}
 
 func _ready() -> void:
 	ui_start()
+	SignalBoot.building_un.connect(_on_building_unlocked_from_load)
 	ResManager.resource_changed.connect(ui_display)
 	SignalBoot.building_selected.connect(building_cost_display)
 	_clear_cost_display()
@@ -162,6 +163,20 @@ func cancel_glow_up():
 
 
 
+func _on_building_unlocked_from_load(args: Array) -> void:
+	if args.is_empty() or args[0] == null: 
+		return
+		
+	var recipe_name: String = String(args[0]).strip_edges()
+	
+	if recipe_name == "": 
+		return
+	if not unlocked_buildings.has(recipe_name):
+		unlocked_buildings.append(recipe_name)
+		print("🏗️ Building UI: Unlocked recipe registered -> ", recipe_name)
+	
+
+	add_recipe(recipe_name)
 
 
 func _on_work_shop_gui_input(event: InputEvent) -> void:

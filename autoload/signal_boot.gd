@@ -73,17 +73,10 @@ signal time_ambient_tint_changed(new_color: Color, exact_hour: float)
 #varible
 # Inside SignalBoot.gd
 var active_stations: Array[String] = []
-
-signal recipe_unlocked(recipe_id: String)
+@warning_ignore("unused_signal")
+signal building_un(ingredient_name: Array)
+@warning_ignore("unused_signal")
+signal crafting_un(recipe_name: Array)
 @warning_ignore("unused_signal")
 signal building_selected(data: BuildingData)
 var master_unlocked_recipes: Array[String] = [] 
-
-func unlock_recipe_permanently(recipe_id: String) -> void:
-	print("SignalBoot received global request to register: ", recipe_id)
-	if not master_unlocked_recipes.has(recipe_id):
-		master_unlocked_recipes.append(recipe_id)
-		print("SignalBoot successfully appended recipe to cache. Current master list: ", master_unlocked_recipes)
-		recipe_unlocked.emit(recipe_id)
-	else:
-		print("SignalBoot Note: ", recipe_id, " was already unlocked previously. Skipping registration.")

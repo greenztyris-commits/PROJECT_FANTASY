@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://vngt6wc76glc" path="res://player/player_core/stat/player_stat.tscn" id="3_7h3xc"]
 [ext_resource type="Texture2D" uid="uid://bcdhqg4i51pv0" path="res://asset/entities/test_subject-Sheet_leg.png" id="3_cge52"]
 [ext_resource type="Texture2D" uid="uid://dumvvuwksf5kp" path="res://asset/tool/tool2.png" id="4_3owxw"]
+[ext_resource type="Script" uid="uid://t5sxk3i6ipl3" path="res://player/player_core/stop_menu.gd" id="7_3nb07"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owxw"]
 radius = 32.0
@@ -89,6 +90,9 @@ _data = {
 &"walk": SubResource("Animation_3nb07")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_ce8yl"]
+font_size = 22
+
 [node name="player" type="Node2D" unique_id=632749972]
 y_sort_enabled = true
 script = ExtResource("1_q7s68")
@@ -137,5 +141,202 @@ libraries/ = SubResource("AnimationLibrary_ce8yl")
 [node name="exp" parent="player_stat/Control/Panel/Panel" parent_id_path=PackedInt32Array(83034936, 827964976) index="0" unique_id=1753944356]
 offset_right = 39.0
 offset_bottom = 153.0
+
+[node name="stop_menu" type="CanvasLayer" parent="." unique_id=113098488]
+script = ExtResource("7_3nb07")
+
+[node name="Panel" type="Panel" parent="stop_menu" unique_id=855411642]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="stop_menu/Panel" unique_id=1268304239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0000001
+offset_top = 40.000004
+offset_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5699006
+text = "="
+
+[node name="menu_stop" type="CanvasLayer" parent="stop_menu" unique_id=74199616]
+
+[node name="Panel" type="Panel" parent="stop_menu/menu_stop" unique_id=513637273]
+offset_left = 478.0
+offset_top = 174.0
+offset_right = 681.0
+offset_bottom = 448.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="stop_menu/menu_stop/Panel" unique_id=1194688999]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 51.0
+offset_right = 162.0
+offset_bottom = 234.0
+
+[node name="option" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=786860472]
+layout_mode = 2
+text = "option"
+
+[node name="key_panel" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=1162768631]
+layout_mode = 2
+text = "key"
+
+[node name="end_game" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=422234793]
+layout_mode = 2
+text = "end game"
+
+[node name="Label" type="Label" parent="stop_menu/menu_stop/Panel" unique_id=1386200739]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 2.0
+offset_right = 123.0
+offset_bottom = 25.0
+text = "menu"
+
+[node name="exit_1" type="Button" parent="stop_menu/menu_stop/Panel" unique_id=327859403]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 237.0
+offset_right = 118.0
+offset_bottom = 268.0
+text = "exit"
+
+[node name="key_menu" type="CanvasLayer" parent="stop_menu/menu_stop" unique_id=1651894148]
+
+[node name="Panel" type="Panel" parent="stop_menu/menu_stop/key_menu" unique_id=73208470]
+offset_left = 418.0
+offset_top = 153.0
+offset_right = 749.0
+offset_bottom = 467.0
+
+[node name="Label" type="Label" parent="stop_menu/menu_stop/key_menu/Panel" unique_id=1329732244]
+layout_mode = 0
+offset_right = 330.0
+offset_bottom = 313.0
+text = "inventory: i
+building panel : j
+skill panel : k
+body panel :q
+interact with item: e"
+
+[node name="exit_2" type="Button" parent="stop_menu/menu_stop/key_menu/Panel" unique_id=498657681]
+layout_mode = 0
+offset_left = 134.0
+offset_top = 274.0
+offset_right = 179.0
+offset_bottom = 305.0
+text = "exit"
+
+[node name="are_you_sure" type="CanvasLayer" parent="stop_menu/menu_stop" unique_id=1152244377]
+
+[node name="Panel" type="Panel" parent="stop_menu/menu_stop/are_you_sure" unique_id=1829825199]
+offset_left = 462.0
+offset_top = 171.0
+offset_right = 703.0
+offset_bottom = 352.0
+
+[node name="Label" type="Label" parent="stop_menu/menu_stop/are_you_sure/Panel" unique_id=1345420719]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 1.0
+offset_right = 251.0
+offset_bottom = 102.0
+text = "are you sure 
+sorry
+the game is not have save sys
+all your progress will lost"
+horizontal_alignment = 1
+
+[node name="reject" type="Button" parent="stop_menu/menu_stop/are_you_sure/Panel" unique_id=1753058574]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 138.0
+offset_right = 199.0
+offset_bottom = 169.0
+text = "no"
+
+[node name="quit" type="Button" parent="stop_menu/menu_stop/are_you_sure/Panel" unique_id=109584328]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 137.0
+offset_right = 88.0
+offset_bottom = 168.0
+text = "yes"
+
+[node name="option_menu" type="CanvasLayer" parent="stop_menu" unique_id=126354349]
+
+[node name="Panel" type="Panel" parent="stop_menu/option_menu" unique_id=1085841232]
+offset_left = 388.0
+offset_top = 147.0
+offset_right = 771.0
+offset_bottom = 488.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="stop_menu/option_menu/Panel" unique_id=1366488991]
+layout_mode = 0
+offset_right = 383.0
+offset_bottom = 40.0
+
+[node name="option" type="Label" parent="stop_menu/option_menu/Panel/VBoxContainer" unique_id=2033954350]
+layout_mode = 2
+text = "option"
+label_settings = SubResource("LabelSettings_ce8yl")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="stop_menu/option_menu/Panel" unique_id=854546342]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 42.0
+offset_right = 257.0
+offset_bottom = 83.0
+
+[node name="Label" type="Label" parent="stop_menu/option_menu/Panel/VBoxContainer2" unique_id=1339694294]
+layout_mode = 2
+text = "music"
+
+[node name="Label2" type="Label" parent="stop_menu/option_menu/Panel/VBoxContainer2" unique_id=273587074]
+layout_mode = 2
+text = "sound"
+
+[node name="music_togg" type="CheckButton" parent="stop_menu/option_menu/Panel" unique_id=1362260764]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 44.0
+offset_right = 163.0
+offset_bottom = 68.0
+button_pressed = true
+
+[node name="sound_togg" type="CheckButton" parent="stop_menu/option_menu/Panel" unique_id=1111361285]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 75.0
+offset_right = 164.0
+offset_bottom = 99.0
+button_pressed = true
+
+[node name="exist_3" type="Button" parent="stop_menu/option_menu/Panel" unique_id=1296945364]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 304.0
+offset_right = 198.0
+offset_bottom = 335.0
+text = "exit"
+
+[connection signal="pressed" from="stop_menu/Panel/Button" to="stop_menu" method="_on_button_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/Panel/VBoxContainer/option" to="stop_menu" method="_on_option_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/Panel/VBoxContainer/key_panel" to="stop_menu" method="_on_key_panel_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/Panel/VBoxContainer/end_game" to="stop_menu" method="_on_end_game_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/Panel/exit_1" to="stop_menu" method="_on_exit_1_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/key_menu/Panel/exit_2" to="stop_menu" method="_on_exit_2_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/are_you_sure/Panel/reject" to="stop_menu" method="_on_no_pressed"]
+[connection signal="pressed" from="stop_menu/menu_stop/are_you_sure/Panel/quit" to="stop_menu" method="_on_yes_pressed"]
+[connection signal="toggled" from="stop_menu/option_menu/Panel/music_togg" to="stop_menu" method="_on_music_togg_toggled"]
+[connection signal="toggled" from="stop_menu/option_menu/Panel/sound_togg" to="stop_menu" method="_on_sound_togg_toggled"]
+[connection signal="pressed" from="stop_menu/option_menu/Panel/exist_3" to="stop_menu" method="_on_exist_3_pressed"]
 
 [editable path="player_stat"]

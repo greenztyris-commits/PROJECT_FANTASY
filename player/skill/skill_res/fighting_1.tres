@@ -2,10 +2,14 @@
 
 [ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="1_62o8g"]
 [ext_resource type="Script" uid="uid://ergjwxri53c3" path="res://player/crafting/crafting_data/recipe_data.gd" id="2_0a1qf"]
+[ext_resource type="Resource" uid="uid://y46m02wvtlre" path="res://main_system/building/building_res/building/wooden_box.tres" id="2_y1edm"]
 [ext_resource type="Resource" uid="uid://da5spukrqyy5l" path="res://player/crafting/crafting_recipe/steel_sword.tres" id="3_y1edm"]
 [ext_resource type="Script" uid="uid://c86j35dl4r8yw" path="res://player/skill/skill_data/skill_data.gd" id="4_4giyi"]
+[ext_resource type="Texture2D" uid="uid://cgjqqf0d3vphw" path="res://asset/skill/skill_tier1.png" id="5_0a1qf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gca5p"]
+atlas = ExtResource("5_0a1qf")
+region = Rect2(64, 0, 64, 64)
 
 [resource]
 script = ExtResource("4_4giyi")
@@ -14,6 +18,7 @@ description = "best in town"
 texture = SubResource("AtlasTexture_gca5p")
 cost = 3
 crafting_arr = Array[ExtResource("2_0a1qf")]([ExtResource("3_y1edm")])
+building_arr = Array[ExtResource("1_62o8g")]([ExtResource("2_y1edm")])
 STR = 10
 DEX = 10
 INT = 10

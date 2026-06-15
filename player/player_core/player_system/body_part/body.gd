@@ -183,7 +183,6 @@ func add_status(resource_name: String) -> void:
 
 	var loaded_status_data = load(full_path) as statusData
 	if loaded_status_data:
-		# 🎛️ INSTANTIATE THE VISUAL INTERFACE CARD
 		var new_perk = STATUS_PERK_SCENE.instantiate()
 		new_perk.set_meta("status_id", resource_name)
 		new_perk.add_to_group("active_perks")

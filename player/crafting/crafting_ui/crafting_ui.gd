@@ -11,16 +11,25 @@ const CRAFTING_PERK_SCENE = preload("res://player/crafting/craft_slot/schematic_
 var unlocked_recipes: Array[String] 
 
 func _ready() -> void:
+	SignalBoot.crafting_un.connect(_on_recipe_unlocked)
 	SignalBoot._add_recipe.connect(mass_spawn)
-	SignalBoot.recipe_unlocked.connect(_on_recipe_unlocked)
+	
 
 	all.modulate = Color(1.4, 1.4, 1.4, 1.4)
 
-
-func _on_recipe_unlocked(recipe_id: String) -> void:
-	if not unlocked_recipes.has(recipe_id):
-		unlocked_recipes.append(recipe_id)
-		add_recipe(recipe_id)
+func _on_recipe_unlocked(args: Array) -> void:
+	if args.is_empty() or args[0] == null: 
+		return
+		
+	var recipe_name: String = String(args[0]).strip_edges()
+	
+	if recipe_name == "": 
+		return
+	if not unlocked_recipes.has(recipe_name):
+		unlocked_recipes.append(recipe_name)
+		print("🛠️ Crafting UI: Unlocked recipe registered -> ", recipe_name)
+	
+	add_recipe(recipe_name)
 
 func mass_spawn():
 	add_recipe("steel_axe")

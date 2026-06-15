@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var hunt_speed: float = 200.0
 var patrol_speed: float = 100.0
-var max_health: int = 150
+var max_health: int = 500
 var attack_cooldown: float = 1.2
 var combat_range: float = 60.0
 
@@ -18,6 +18,10 @@ var loot_table: Dictionary = {
 @onready var attack_comp = $AttackComponent
 @onready var health_comp = $health_component
 @onready var detection_zone: Area2D = $detection
+@onready var sprite_2d: Sprite2D = $Sprite2D
+
+# 🪵 NEW: Knockback velocity tracker
+var knockback_velocity: Vector2 = Vector2.ZERO
 
 var player_targets: Array[Node2D] = []
 var current_target: Node2D = null
@@ -50,10 +54,10 @@ func _ready() -> void:
 		detection_zone.body_exited.connect(_on_sight_exited)
 
 func _physics_process(delta: float) -> void:
-	
 	if not is_instance_valid(movement_comp) or not is_instance_valid(attack_comp): 
 		return
 	
+	# 1. Run the normal AI state machine (Sets the basic movement values inside movement_comp)
 	if not player_targets.is_empty():
 		is_investigating = false
 		state_hunt(delta)
@@ -62,7 +66,31 @@ func _physics_process(delta: float) -> void:
 	else:
 		state_patrol(delta)
 		
+	
+	velocity += knockback_velocity
 	move_and_slide()
+	
+	knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.15)
+
+func take_damage(incoming_damage: float, source_position: Vector2 = Vector2.ZERO) -> void:
+	# Forward damage to your health component asset if you track health there
+	if health_comp and "current_health" in health_comp:
+		health_comp.current_health = max(health_comp.current_health - incoming_damage, 0.0)
+		if health_comp.current_health <= 0 and health_comp.has_method("emit_signal"):
+			health_comp.died.emit()
+			return
+
+	print("👹 Enemy hit! Damage taken: ", incoming_damage)
+
+	if is_instance_valid(sprite_2d):
+		var flash_tween = create_tween()
+		flash_tween.tween_property(sprite_2d, "modulate", Color(4.0, 1.2, 1.2, 1.0), 0.08)
+		flash_tween.tween_property(sprite_2d, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.08)
+
+	if source_position != Vector2.ZERO:
+		var knockback_direction = (global_position - source_position).normalized()
+		var knockback_strength = 400.0 # Adjust this value to make them fly further back!
+		knockback_velocity = knockback_direction * knockback_strength
 
 func state_hunt(delta):
 	current_target = player_targets[0]
@@ -123,28 +151,21 @@ func _on_entity_death() -> void:
 
 func _award_experience_to_player() -> void:
 	var player = get_tree().get_first_node_in_group("player")
-	
 	if player:
 		if player.has_method("exp_gain_comp"):
-			
 			var scaled_exp = player.exp_gain_comp(base_exp_reward)
-			
-			# Add the finalized scaled amount straight to your global data tracker
 			StatManager.add_resource("exp", scaled_exp)
 			print("📈 Player awarded: ", scaled_exp, " XP (Base was: ", base_exp_reward, ")")
 		else:
-			
 			StatManager.add_resource("exp", base_exp_reward)
 	else:
 		push_warning("⚠️ Experience dropped into the void! Could not locate a node in group 'player'.")
-
 
 func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 	var spawn_target = get_tree().current_scene
 	if not spawn_target: 
 		return
 
-	
 	var loot_multiplier: float = 1.0
 	var player = get_tree().get_first_node_in_group("player")
 	
@@ -156,11 +177,9 @@ func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 		var drop_chance: float = drop_data[0]
 		var max_amount: int = drop_data[1]
 		
-		
 		var final_drop_chance = drop_chance * loot_multiplier
 		
 		if randf() <= final_drop_chance:
-			
 			var modified_max = roundi(max_amount * loot_multiplier)
 			var final_amount = randi_range(1, modified_max)
 			
@@ -178,8 +197,6 @@ func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 				
 				if loaded_item_data:
 					var world_item = WORLD_ITEM_SCENE.instantiate()
-					
 					world_item.item_data = loaded_item_data
 					world_item.global_position = spawn_pos
-					
 					spawn_target.add_child(world_item)
