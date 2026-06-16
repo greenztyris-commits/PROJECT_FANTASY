@@ -1,5 +1,1 @@
-res://player/player_core/player_system/dead_scene.gd
-res://player/player_core/player_system/dead_scene.tscn
-res://player/player_core/player_system/body_part/body.gd
-res://autoload/signal_boot.gd
-res://player/player_core/autoload/re_manager.gd
+res://Objects/plant/tree.tscn
