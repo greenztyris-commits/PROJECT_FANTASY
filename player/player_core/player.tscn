@@ -225,7 +225,9 @@ text = "inventory: i
 building panel : j
 skill panel : k
 body panel :q
-interact with item: e"
+interact with item: e
+sleep: l
+bonfire can press \"e\" to activate and warning! it also deactivate"
 
 [node name="exit_2" type="Button" parent="stop_menu/menu_stop/key_menu/Panel" unique_id=498657681]
 layout_mode = 0

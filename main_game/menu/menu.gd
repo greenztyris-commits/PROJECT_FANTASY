@@ -51,11 +51,17 @@ func _on_credit_pressed() -> void:
 
 
 
-
 func _on_music_togg_toggled(toggled_on: bool) -> void:
+	SfxManager.set_sound_muted(not toggled_on)
 	pass # Replace with function body.
 
 
 func _on_sound_togg_toggled(toggled_on: bool) -> void:
+	var want_to_mute = not toggled_on
 	
+	SfxManager.set_sound_muted(want_to_mute)
+	
+	# Optional: Play a test click sound if they turned it back on
+	if toggled_on:
+		SfxManager.play_ui_sound("ui_click")
 	pass # Replace with function body.

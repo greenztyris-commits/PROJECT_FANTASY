@@ -47,10 +47,16 @@ func _on_exit_1_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
-	SfxManager.play_ui_sound("ui_click")
+	SfxManager.set_sound_muted(not toggled_on)
 	pass # Replace with function body.
+
+
 func _on_sound_togg_toggled(toggled_on: bool) -> void:
-	SfxManager.play_ui_sound("ui_click")
+	var want_to_mute = not toggled_on
+	
+	SfxManager.set_sound_muted(want_to_mute)
+	if toggled_on:
+		SfxManager.play_ui_sound("ui_click")
 	pass # Replace with function body.
 
 

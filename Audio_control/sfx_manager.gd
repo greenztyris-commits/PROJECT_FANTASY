@@ -30,7 +30,16 @@ func play_sound_at(sound_name: String, global_pos: Vector2, pitch_randomness: fl
 	stream_player.finished.connect(func(): stream_player.queue_free())
 
 
-## 🖥️ Play a flat UI sound that ignores 2D space (constant volume everywhere)
+func set_sound_muted(is_muted: bool) -> void:
+	var master_bus_index = AudioServer.get_bus_index("Master")
+	AudioServer.set_bus_mute(master_bus_index, is_muted)
+	print("🔊 Audio System Mute State Changed: ", is_muted)
+
+
+func is_sound_muted() -> bool:
+	var master_bus_index = AudioServer.get_bus_index("Master")
+	return AudioServer.is_bus_mute(master_bus_index)
+
 func play_ui_sound(sound_name: String, volume_db: float = -5.0) -> void:
 	if not SOUNDS.has(sound_name): return
 	
