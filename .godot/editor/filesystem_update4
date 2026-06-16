@@ -26,3 +26,15 @@ res://main_system/building/building_res/building/building_scene/label.gd
 res://main_system/transition_scene.tscn
 res://main_system/transition_scene.gd
 res://main_game/menu/menu.gd
+res://main_game/menu/menu.tscn
+res://Audio_control/menu_contol.tscn
+res://player/player_core/player_body.gd
+res://Audio_control/sfx_manager.gd
+res://main_system/building/slot/building_perk.gd
+res://main_system/building/building_ui/building_ui.gd
+res://player/crafting/crafting_ui/crafting_ui.gd
+res://player/inv/inv_ui/inventory/inv_manager.gd
+res://player/crafting/crafting_ui/schematic_slot.gd
+res://player/skill/skill_ui/skill_control.gd
+res://player/player_core/stop_menu.gd
+res://player/player_core/player.tscn

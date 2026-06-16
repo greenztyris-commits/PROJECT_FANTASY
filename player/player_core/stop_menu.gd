@@ -11,52 +11,63 @@ func _ready() -> void:
 	are_you_sure.visible= false
 
 func _on_button_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	Engine.time_scale = 0
 	menu_stop.visible = true
 	pass # Replace with function body.
 
 
 func _on_option_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	option_menu.visible = true
 	pass # Replace with function body.
 
 
 func _on_key_panel_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	key_menu.visible = true
 	pass # Replace with function body.
 
 
 func _on_end_game_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	are_you_sure.visible = true
 	pass # Replace with function body.
 
 
 func _on_exit_2_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	key_menu.visible = false
 	pass # Replace with function body.
 
 func _on_exit_1_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	Engine.time_scale = 1
 	menu_stop.visible = false
 	pass # Replace with function body.
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
+	SfxManager.play_ui_sound("ui_click")
 	pass # Replace with function body.
 func _on_sound_togg_toggled(toggled_on: bool) -> void:
+	SfxManager.play_ui_sound("ui_click")
 	pass # Replace with function body.
 
 
 func _on_exist_3_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	option_menu.visible = false
 	pass # Replace with function body.
 
 
 func _on_no_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	are_you_sure.visible =false
 	pass # Replace with function body.
 
 
 func _on_yes_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	Engine.time_scale =1
 	get_tree().quit()
 	pass # Replace with function body.

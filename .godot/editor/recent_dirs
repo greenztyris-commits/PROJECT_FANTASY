@@ -1,11 +1,8 @@
-<<<<<<< HEAD
+C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
+res://Audio_control/
 res://main_system/
 res://main_system/building/building_res/building/
 res://main_system/building/building_res/building/building_scene/
-=======
-res://Audio_control/
-res://
->>>>>>> 20264856030d76407678b98aa1f22c626f9a5c94
 res://main_game/menu/loading/
 res://main_game/audio/
 res://main_game/
@@ -18,13 +15,7 @@ res://player/player_core/autoload/
 res://main_game/env/world/
 res://player/player_core/player_system/body_part/status_res/
 res://player/effect_manager/
-<<<<<<< HEAD
 res://player/crafting/crafting_ingredient/
-C:/Users/user/OneDrive/Documents/project-fantasy-2026-06-10-15-55-07/
-=======
-res://main_system/building/building_res/building/
-res://main_system/building/building_res/building/building_scene/
->>>>>>> 20264856030d76407678b98aa1f22c626f9a5c94
 res://enemy/enemy_core/entities_spawner/data/
 res://main_system/item_spawn/data/
 res://main_system/item_spawn/

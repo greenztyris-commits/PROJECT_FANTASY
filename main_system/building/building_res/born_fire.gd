@@ -134,6 +134,7 @@ func ignite_bonfire() -> void:
 	is_lit = true
 	if light:
 		light.visible = true
+		SfxManager.play_sound_at("ignite_fire",global_position)
 	anim_player.play("bonfire_liting")
 	anim_player.queue("bonfire_burning")
 

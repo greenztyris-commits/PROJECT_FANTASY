@@ -181,6 +181,7 @@ func _on_building_unlocked_from_load(args: Array) -> void:
 
 func _on_work_shop_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("work_shop")
 		work_shop.modulate = Color(1.4, 1.4, 1.4, 1.4)
@@ -189,6 +190,7 @@ func _on_work_shop_gui_input(event: InputEvent) -> void:
 
 func _on_furniture_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("furniture")
 		furniture.modulate = Color(1.4, 1.4, 1.4, 1.4)
@@ -197,6 +199,7 @@ func _on_furniture_gui_input(event: InputEvent) -> void:
 
 func _on_house_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("house")
 		house.modulate = Color(1.4, 1.4, 1.4, 1.4)
@@ -205,6 +208,7 @@ func _on_house_gui_input(event: InputEvent) -> void:
 
 func _on_all_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("all")
 		all.modulate = Color(1.4, 1.4, 1.4, 1.4) 

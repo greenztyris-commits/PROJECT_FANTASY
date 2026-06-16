@@ -37,6 +37,7 @@ func _on_card_gui_input(event: InputEvent) -> void:
 	if not perk: return 
 
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		SignalBoot.building_selected.emit(perk)
 		
 		var perk_name = perk.resource_path.get_file().get_basename()

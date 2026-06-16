@@ -57,4 +57,5 @@ func _on_music_togg_toggled(toggled_on: bool) -> void:
 
 
 func _on_sound_togg_toggled(toggled_on: bool) -> void:
+	
 	pass # Replace with function body.

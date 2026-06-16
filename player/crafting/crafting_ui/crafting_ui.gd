@@ -94,30 +94,35 @@ func cancel_glow_up():
 
 func _on_all_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up() 
 		filter_crafting_menu("all")
 		all.modulate = Color(1.4, 1.4, 1.4, 1.4) 
 
 func _on_armory_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("armory")
 		armory.modulate = Color(1.4, 1.4, 1.4, 1.4)
 
 func _on_tool_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("tool")
 		tool.modulate = Color(1.4, 1.4, 1.4, 1.4)
 
 func _on_building_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("building")
 		building.modulate = Color(1.4, 1.4, 1.4, 1.4)
 
 func _on_food_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
+		SfxManager.play_ui_sound("ui_click")
 		cancel_glow_up()
 		filter_crafting_menu("food")
 		food.modulate = Color(1.4, 1.4, 1.4, 1.4)

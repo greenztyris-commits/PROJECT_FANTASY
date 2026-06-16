@@ -40,6 +40,7 @@ WorldAutoload="*uid://dxepyobu5s1k5"
 SaveManager="*uid://cc3m63q1ihgyv"
 TransitionScene="*uid://ctg7udm5frkid"
 MenuContol="*uid://yrdileoiliml"
+SfxManager="*uid://bvyp5qamtvfe5"
 
 [display]
 

@@ -9,7 +9,7 @@ extends CharacterBody2D
 @export_category('Body')
 @export var torso_rotation_speed: float = 10.0
 @export var legs_rotation_speed: float = 12.0
-
+var footstep_timer: float = 0.0
 @export_category("Damage")
 @export var base_damage: int = 5
 @export var weapon_orbit_distance: float = 30
@@ -179,9 +179,9 @@ func take_damage(incoming_damage: float, specific_limb: String = "", source_posi
 
 	if is_instance_valid(sprite):
 		var flash_tween = create_tween()
-		# Overdrive the RGB color channels to create a pure bright white silhouette punch flash
-		flash_tween.tween_property(sprite, "modulate", Color(4.0, 4.0, 4.0, 1.0), 0.08)
-		# Snap it right back to normal exposure properties
+		
+		flash_tween.tween_property(sprite, "modulate", Color(1.931, 0.0, 0.216, 1.0), 0.08)
+		
 		flash_tween.tween_property(sprite, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.08)
 
 
@@ -287,7 +287,7 @@ func _physics_process(delta: float) -> void:
 		# 🏃 RUNNING STATE
 		if Input.is_action_pressed("run") and stam_status:
 			animation_player.play("run")
-			
+			handle_footstep_sfx(delta)
 			# Ensure 'walk_speed_comp()' is called inside get_contextual_speed!
 			var move_speed = get_contextual_speed(input_dir) * 1.5 
 			intended_velocity = velocity.move_toward(input_dir * move_speed, acceleration * 2)
@@ -299,7 +299,7 @@ func _physics_process(delta: float) -> void:
 		# 🚶 WALKING STATE
 		else:
 			animation_player.play("walk")
-			
+			handle_footstep_sfx(delta)
 			var move_speed = get_contextual_speed(input_dir)
 			intended_velocity = velocity.move_toward(input_dir * move_speed, acceleration)
 			
@@ -420,6 +420,16 @@ func build_craft_speed_comp(base_craft_time: float = 5.0) -> float:
 	
 	return max(final_craft_time, 0.1)
 
+
+
+func handle_footstep_sfx(delta: float) -> void:
+	if velocity.length() > 10.0: # If moving...
+		footstep_timer -= delta
+		if footstep_timer <= 0:
+			SfxManager.play_sound_at("footstep", global_position, 0.2, -12.0)
+			footstep_timer = 0.35 
+	else:
+		footstep_timer = 0.0
 
 # Increases drop calculations. 25 LOOT = 1.25x items spawned.
 func loot_gain_comp() -> float:

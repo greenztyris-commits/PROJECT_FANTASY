@@ -94,7 +94,7 @@ func point_display(type: String, amount: int) -> void:
 			point.text = str(amount)
 			_update_stat_button_states()
 			
-		"level": level.text = str(amount)
+		
 		
 		"perk": 
 			
@@ -133,6 +133,7 @@ func stat_display(type: String, amount: float) -> void:
 		"dex": dexity.text = str(amount)
 		"encum": encum.text = str(amount)
 		"warm": warm.text = str(amount)
+		"level": level.text = str(amount)
 
 
 
@@ -162,53 +163,63 @@ func _update_perk_tree_button_states() -> void:
 			btn.disabled = perk_buttons_disabled
 
 func _on_add_str_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("STR", 1) 
 		StatManager.add_resource("blunt", 2)
 
 func _on_add_dex_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("DEX", 1)
 		
 
 func _on_add_int_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("INT", 1)
 
 func _on_add_perc_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("PER", 1)
 
 func _on_add_looting_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("LOOT", 1)
 
 func _on_add_lock_pick_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("LOCK", 1)
 
 func _on_add_stealth_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("STL", 1)
 
 func _on_add_crt_change_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("CRT_CH", 1)
 
 func _on_add_spell_casting_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("SPELL", 1)
 
 func _on_add_crt_damage_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_skill_points > 0:
 		SkillManager.spend_resource("point", 1)
 		SkillManager.add_resource("CRT_DM", 1)
@@ -217,22 +228,25 @@ func _on_add_crt_damage_pressed() -> void:
 
 
 func _on_skill_pressed() -> void:
-	
+	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
 		add_skill("skill_1")
 		skill.disabled = true
 
 func _on_survival_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
 		add_skill("survival_1") 
 		survival.disabled = true
 
 func _on_fight_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
 		add_skill("fight_1")
 		fight.disabled = true
 
 func _on_crafting_pressed() -> void:
+	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
 		add_skill("crafting_1")
 		crafting_.disabled = true

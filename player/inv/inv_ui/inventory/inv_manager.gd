@@ -156,16 +156,15 @@ func _on_drop_pressed() -> void:
 		
 	get_tree().current_scene.add_child(world_item)
 	
-	# 2. 🎛️ SMART ROUTING REMOVAL:
-	# Check if the node we are dropping from is your specialized equipment/passive slot class
+
 	if current_item_node is PassiveSlot:
-		# Let the equipment slot clean up its own internal data, stats, and graphics in 1 step!
+		
 		current_item_node.drop_equipped_item_by_button()
 	else:
-		# If it's a regular grid slot, send it down the standard global line safely
+		
 		SignalBoot.remove_item.emit(current_item_node, 1)
 	
-	# 3. Reset the context menu UI state
+	
 	_on_food_item_received(null)
 func use_consumable_item(item_name: String) -> void:
 	var body_ui = get_tree().get_first_node_in_group("body_ui_group")
@@ -195,7 +194,7 @@ func _on_eat_pressed() -> void:
 	if not current_item_node or not item_data:
 		print("No valid item node or data found to eat!")
 		return
-	print("gay")
+	SfxManager.play_ui_sound("ui_click")
 	var saved_food_stats: ItemData = item_data
 	
 	var clean_item_name = saved_food_stats.item_name.to_lower()
@@ -216,7 +215,7 @@ func _on_eat_pressed() -> void:
 func _on_wear_pressed() -> void:
 	if not current_item_node or not item_data:
 		return
-		
+	SfxManager.play_ui_sound("ui_click")
 	print("Auto-equipping item: ", item_data.item_name)
 	SignalBoot.equip_item_from_slot.emit(current_item_node)
 	_on_food_item_received(null)
@@ -224,3 +223,4 @@ func _on_wear_pressed() -> void:
 func _on_inspect_pressed() -> void:
 	if not item_data: return
 	print("Item Name: ", item_data.item_name)
+	SfxManager.play_ui_sound("ui_click")
