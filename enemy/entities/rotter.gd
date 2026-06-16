@@ -20,10 +20,12 @@ var loot_table: Dictionary = {
 @onready var detection_zone: Area2D = $detection
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
-# 🪵 NEW: Knockback velocity tracker
 var knockback_velocity: Vector2 = Vector2.ZERO
 
 var player_targets: Array[Node2D] = []
+# 🪵 NEW: Tracker for nearby structural targets
+var building_targets: Array[Node2D] = []
+
 var current_target: Node2D = null
 var wander_direction: Vector2 = Vector2.ZERO
 var last_heard_position: Vector2 = Vector2.ZERO
@@ -36,10 +38,8 @@ func _ready() -> void:
 	if health_comp:
 		health_comp.max_health = max_health
 		health_comp.current_health = max_health
-		
 		if health_comp.died.is_connected(health_comp.queue_free):
 			health_comp.died.disconnect(health_comp.queue_free)
-			
 		health_comp.died.connect(_on_entity_death)
 		
 	if attack_comp:
@@ -57,23 +57,29 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(movement_comp) or not is_instance_valid(attack_comp): 
 		return
 	
-	# 1. Run the normal AI state machine (Sets the basic movement values inside movement_comp)
+	
+	_clean_destroyed_targets()
+	
 	if not player_targets.is_empty():
 		is_investigating = false
+		current_target = player_targets[0]
+		state_hunt(delta)
+	elif not building_targets.is_empty():
+		is_investigating = false
+		current_target = building_targets[0]
 		state_hunt(delta)
 	elif is_investigating:
+		current_target = null
 		state_investigate(delta)
 	else:
+		current_target = null
 		state_patrol(delta)
 		
-	
 	velocity += knockback_velocity
 	move_and_slide()
-	
 	knockback_velocity = knockback_velocity.lerp(Vector2.ZERO, 0.15)
 
 func take_damage(incoming_damage: float, source_position: Vector2 = Vector2.ZERO) -> void:
-	# Forward damage to your health component asset if you track health there
 	if health_comp and "current_health" in health_comp:
 		health_comp.current_health = max(health_comp.current_health - incoming_damage, 0.0)
 		if health_comp.current_health <= 0 and health_comp.has_method("emit_signal"):
@@ -89,11 +95,10 @@ func take_damage(incoming_damage: float, source_position: Vector2 = Vector2.ZERO
 
 	if source_position != Vector2.ZERO:
 		var knockback_direction = (global_position - source_position).normalized()
-		var knockback_strength = 400.0 # Adjust this value to make them fly further back!
+		var knockback_strength = 400.0
 		knockback_velocity = knockback_direction * knockback_strength
 
 func state_hunt(delta):
-	current_target = player_targets[0]
 	if not is_instance_valid(current_target): return
 	var distance = global_position.distance_to(current_target.global_position)
 	if distance > combat_range:
@@ -102,6 +107,8 @@ func state_hunt(delta):
 		movement_comp.stop()
 		var target_angle = (current_target.global_position - global_position).normalized().angle()
 		global_rotation = lerp_angle(global_rotation, target_angle, 10.0 * delta)
+	
+	# Fires the generic combat script matching player or building references
 	attack_comp.try_attack(global_position, current_target)
 
 func state_investigate(delta):
@@ -126,15 +133,30 @@ func state_patrol(delta):
 			wander_timer = randf_range(2.0, 4.0)
 	movement_comp.move_in_direction(wander_direction, patrol_speed, delta)
 
+
+func _clean_destroyed_targets() -> void:
+	player_targets = player_targets.filter(func(node): return is_instance_valid(node))
+	building_targets = building_targets.filter(func(node): return is_instance_valid(node) and ("current_health" in node and node.current_health > 0 or not "current_health" in node))
+
 func _on_sight_entered(body):
-	if body != self and body.is_in_group("player") and not player_targets.has(body):
+	if body == self: return
+	
+	if body.is_in_group("player") and not player_targets.has(body):
 		player_targets.append(body)
+		
+	# 🪵 NEW: Catch buildings entering the detection zone Area2D
+	elif body.is_in_group("buildings") and not building_targets.has(body):
+		building_targets.append(body)
 
 func _on_sight_exited(body):
-	if player_targets.has(body): player_targets.erase(body)
+	if player_targets.has(body): 
+		player_targets.erase(body)
+	# 🪵 NEW: Forget building if walking away
+	if building_targets.has(body): 
+		building_targets.erase(body)
 
 func _on_noise_heard(pos, _loudness):
-	if not player_targets.is_empty(): return
+	if not player_targets.is_empty() or not building_targets.is_empty(): return
 	last_heard_position = pos
 	investigate_timer = 3.0
 	is_investigating = true
@@ -155,20 +177,16 @@ func _award_experience_to_player() -> void:
 		if player.has_method("exp_gain_comp"):
 			var scaled_exp = player.exp_gain_comp(base_exp_reward)
 			StatManager.add_resource("exp", scaled_exp)
-			print("📈 Player awarded: ", scaled_exp, " XP (Base was: ", base_exp_reward, ")")
+			print("📈 Player awarded: ", scaled_exp, " XP")
 		else:
 			StatManager.add_resource("exp", base_exp_reward)
-	else:
-		push_warning("⚠️ Experience dropped into the void! Could not locate a node in group 'player'.")
 
 func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 	var spawn_target = get_tree().current_scene
-	if not spawn_target: 
-		return
+	if not spawn_target: return
 
 	var loot_multiplier: float = 1.0
 	var player = get_tree().get_first_node_in_group("player")
-	
 	if player and player.has_method("loot_gain_comp"):
 		loot_multiplier = player.loot_gain_comp() 
 	
@@ -176,25 +194,20 @@ func calculate_and_drop_loot(spawn_pos: Vector2) -> void:
 		var drop_data = loot_table[resource_name]
 		var drop_chance: float = drop_data[0]
 		var max_amount: int = drop_data[1]
-		
 		var final_drop_chance = drop_chance * loot_multiplier
 		
 		if randf() <= final_drop_chance:
 			var modified_max = roundi(max_amount * loot_multiplier)
 			var final_amount = randi_range(1, modified_max)
 			
-			print("🎁 Loot Roll Passed for: ", resource_name, " | Qty: ", final_amount, " (Max Cap was boosted to: ", modified_max, ")")
-			
 			for i in range(final_amount):
 				var resource_path = "res://player/inv/inv_ui/item/" + resource_name + ".tres"
 				if not ResourceLoader.exists(resource_path):
 					resource_path = "res://main_system/farming/crop_res/resources/" + resource_name + ".tres"
-					
 				if not ResourceLoader.exists(resource_path):
 					continue
 					
 				var loaded_item_data = load(resource_path) as ItemData
-				
 				if loaded_item_data:
 					var world_item = WORLD_ITEM_SCENE.instantiate()
 					world_item.item_data = loaded_item_data

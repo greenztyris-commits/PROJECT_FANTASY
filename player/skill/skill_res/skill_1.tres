@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cago7hbgon1k" path="res://player/crafting/crafting_recipe/carrot_soup.tres" id="2_21kqa"]
 [ext_resource type="Resource" uid="uid://dqj4k428yladl" path="res://main_system/building/building_res/building/bonfire.tres" id="2_q12an"]
 [ext_resource type="Script" uid="uid://c86j35dl4r8yw" path="res://player/skill/skill_data/skill_data.gd" id="3_ib3si"]
+[ext_resource type="Resource" uid="uid://qbooudw3l18n" path="res://main_system/building/building_res/building/basic_bed.tres" id="3_q12an"]
 [ext_resource type="Texture2D" uid="uid://ss82a3pgtgc4" path="res://asset/food/meal_test.png" id="4_q12an"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fi1em"]
@@ -18,7 +19,7 @@ description = "a begin "
 texture = SubResource("AtlasTexture_fi1em")
 cost = 2
 crafting_arr = Array[ExtResource("1_21kqa")]([ExtResource("2_21kqa")])
-building_arr = Array[ExtResource("1_ib3si")]([ExtResource("2_q12an")])
+building_arr = Array[ExtResource("1_ib3si")]([ExtResource("2_q12an"), ExtResource("3_q12an")])
 SLASH = 30
 PIERCE = 40
 BLUNT = 50

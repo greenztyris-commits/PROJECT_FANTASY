@@ -3,11 +3,13 @@ extends Node2D
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 @onready var light: PointLight2D = $PointLight2D
 @onready var physics_collision: CollisionShape2D = $StaticBody2D/CollisionShape2D
-@onready var hitbox: Area2D = $Hitbox 
+@onready var hitbox: Area2D = $hitbox
 
 @export var station_type: String = "bonfire" # Change this in the inspector for each building!
 @export var is_active: bool = true 
 @export var is_preview: bool = true 
+@export var heat_amount_per_second: float = 10.0
+@export var max_bonfire_warmth: float = 37.0 # Human core body temp baseline
 
 
 @export_category("Structure Integrity")
@@ -18,13 +20,13 @@ var player_in_range: bool = false
 var is_lit: bool = false
 
 var burn_time_remaining: float = 0.0
-const FUEL_COST: int = 10
-const BURN_DURATION: float = 900.0 
+const FUEL_COST: int = 5
+const BURN_DURATION: float = 300
 
 func _ready() -> void:
 	current_health = max_health
 	add_to_group("buildings")
-	
+	set_process(false)
 	
 	if is_instance_valid(hitbox):
 		hitbox.set_meta("is_building_hitbox", true)
@@ -35,7 +37,10 @@ func _ready() -> void:
 	anim_player.play("bonfire_bare")
 	if light:
 		light.visible = false
-		
+	if is_preview and is_instance_valid(hitbox):
+		var hitbox_shape = hitbox.get_node_or_null("CollisionShape2D")
+		if hitbox_shape:
+			hitbox_shape.disabled = true # Safe initialization
 	if is_preview and physics_collision:
 		physics_collision.disabled = true
 
@@ -43,6 +48,7 @@ func _process(delta: float) -> void:
 	if is_preview or current_health <= 0:
 		return
 
+	# 🔥 Interaction handler (Ignite / Extinguish)
 	if player_in_range and Input.is_action_just_pressed("interact"):
 		if not is_lit:
 			if ResManager.get_amount("wood") >= FUEL_COST:
@@ -54,10 +60,23 @@ func _process(delta: float) -> void:
 		else:
 			unlit_bonfire()
 
+	
+	
 	if is_lit:
 		burn_time_remaining -= delta
 		if burn_time_remaining <= 0.0:
 			starve_bonfire()
+			
+		# Check if player is nearby (now a boolean check)
+		if player_in_range and StatManager:
+			var current_temp = StatManager.get_amount("temp")
+			
+			if current_temp < max_bonfire_warmth:
+				# Add heat over time based on your delta frame-rate multiplier
+				var new_temp = min(current_temp + (heat_amount_per_second * delta), max_bonfire_warmth)
+				var amount_to_add = new_temp - current_temp
+				
+				StatManager.add_resource("temp", amount_to_add)
 
 func place_bonfire() -> void:
 	is_preview = false
@@ -65,10 +84,11 @@ func place_bonfire() -> void:
 	if physics_collision:
 		physics_collision.disabled = false
 		
-	# 🦺 Enable the hitbox shape once the blueprint is placed in reality
+	if is_instance_valid(hitbox) and hitbox.has_node("CollisionShape2D"):
+		hitbox.get_node("CollisionShape2D").disabled = false # Becomes solid to enemies now!
 	if is_instance_valid(hitbox) and hitbox.has_node("CollisionShape2D"):
 		hitbox.get_node("CollisionShape2D").disabled = false
-		
+	
 	print("🔨 Bonfire placed in the world! Collisions and interactions are now ACTIVE.")
 
 
@@ -149,17 +169,14 @@ func unregister_station() -> void:
 		SignalBoot.active_stations.erase(station_type)
 		print("❌ Left station range: ", station_type)
 
-func _on_body_entered(body: Node2D) -> void:
-	if is_preview or current_health <= 0: return
-	if body.is_in_group("player") or body.name == "Player":
-		player_in_range = true
-		if is_active:
-			register_station()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	
+	print("gay")
 	if is_preview or current_health <= 0: return 
 	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = true
+		set_process(true)
 		if is_active:
 			register_station()
 
@@ -167,4 +184,5 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 	if is_preview: return
 	if body.is_in_group("player") or body.name == "Player":
 		player_in_range = false
+		set_process(false)
 		unregister_station()

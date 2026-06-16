@@ -152,8 +152,11 @@ fill = 1
 fill_from = Vector2(0.51304346, 0.5217391)
 fill_to = Vector2(0.9217391, 0.08260869)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_jomsv"]
+radius = 39.051247
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_1qagf"]
-radius = 68.593
+radius = 144.01389
 
 [node name="Node2D" type="Node2D" unique_id=66473321]
 script = ExtResource("1_dtn84")
@@ -178,6 +181,11 @@ shape = SubResource("CircleShape2D_aa8ip")
 position = Vector2(-7.000122, 2.999878)
 scale = Vector2(2.3314064, 2.4162502)
 texture = SubResource("GradientTexture2D_lfs2i")
+
+[node name="hitbox" type="Area2D" parent="BornFire" unique_id=952473411]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BornFire/hitbox" unique_id=826269959]
+shape = SubResource("CircleShape2D_jomsv")
 
 [node name="maintainer" type="Timer" parent="." unique_id=1354937896]
 

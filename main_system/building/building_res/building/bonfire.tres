@@ -1,8 +1,7 @@
 [gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dqj4k428yladl"]
 
 [ext_resource type="Script" uid="uid://bbiu7qn3mal15" path="res://player/inv/inv_ui/data/item_data.gd" id="1_8p2w6"]
-[ext_resource type="Resource" uid="uid://b1rjopyf344us" path="res://player/inv/inv_ui/item/hamer.tres" id="2_bwfro"]
-[ext_resource type="Resource" uid="uid://dk5kpxstmgf7o" path="res://player/inv/inv_ui/item/saw.tres" id="3_le853"]
+[ext_resource type="Resource" uid="uid://c3d3m5xcfbyul" path="res://player/inv/inv_ui/item/steel_axe.tres" id="2_tmu5k"]
 [ext_resource type="PackedScene" uid="uid://biwwosrtfgydd" path="res://main_system/building/building_res/bonfire.tscn" id="4_jtodd"]
 [ext_resource type="Script" uid="uid://xtfq4kgo24jc" path="res://main_system/building/building_data/building_data.gd" id="5_tukow"]
 [ext_resource type="Texture2D" uid="uid://dk12c7crl13nm" path="res://asset/furniture/born_fire_test1.png" id="6_7gwmy"]
@@ -13,10 +12,10 @@ region = Rect2(0, 0, 64.15929, 64)
 
 [resource]
 script = ExtResource("5_tukow")
-name = "born fire"
+name = "bonfire"
 scene_to_place = ExtResource("4_jtodd")
 texture = SubResource("AtlasTexture_8q0hu")
-required_tools = Array[ExtResource("1_8p2w6")]([ExtResource("2_bwfro"), ExtResource("3_le853")])
+required_tools = Array[ExtResource("1_8p2w6")]([ExtResource("2_tmu5k")])
 building_type = 1
 stone = 10
 wood = 10

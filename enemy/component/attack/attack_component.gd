@@ -25,7 +25,6 @@ func try_attack(my_position: Vector2, target: Node2D) -> bool:
 	return false
 
 func execute_attack(target: Node2D) -> void:
-	# If the target is missing or destroyed, drop out early
 	if not target or not is_instance_valid(target): return
 	
 	attack_timer = attack_cooldown
@@ -35,26 +34,31 @@ func execute_attack(target: Node2D) -> void:
 	
 	@warning_ignore("incompatible_ternary")
 	var final_damage: float = damage_amount if "damage_amount" in self else 20.0
-	# Fallback damage if attack_damage variable isn't explicitly defined in this script
 	var bld_damage: float = attack_damage if "attack_damage" in self else final_damage
 
-
-	if target.has_meta("is_building_hitbox"):
-		var target_building = target.get_meta("building_root")
-		
-		if is_instance_valid(target_building) and target_building.has_method("take_damage"):
-			target_building.take_damage(bld_damage)
-			print(" Enemy successfully struck a building structural asset!")
-			return # Exit early since we hit a structure!
-
 	
+	var target_building: Node = null
+	
+	if target.has_meta("is_building_hitbox"):
+		# Enemy targeted the Hitbox Area2D directly
+		target_building = target.get_meta("building_root")
+	elif target.is_in_group("buildings"):
+		# Enemy targeted the root StaticBody2D building directly!
+		target_building = target
+
+	# 🔨 2. IF WE FOUND A BUILDING, CRUSH IT!
+	if is_instance_valid(target_building) and target_building.has_method("take_damage"):
+		target_building.take_damage(bld_damage)
+		print("👹 Enemy successfully struck a building structural asset directly!")
+		return # Exit early since we hit a structure!
+
+	# 🩸 3. FALLBACK: PLAYER AND STANDARD ENTITY DAMAGE PIPELINE
 	elif target.has_method("take_damage"):
-		# Inside a floor-based Spike Trap script setup
 		if "spike" in name.to_lower() or "trap" in name.to_lower():
-			target.take_damage(100, "l_leg") # Bypasses randomizer, guarantees a left leg hit!
+			target.take_damage(100, "l_leg")
 		else:
-			# Inside your regular enemy attack script loop
 			target.take_damage(final_damage)
+			
 	else:
 		var target_health = target.find_child("HealthComponent", true, false) as HealthComponent
 		if target_health:

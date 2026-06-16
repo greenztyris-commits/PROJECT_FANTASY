@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://b6qd2qbaom042"]
+
+[ext_resource type="Script" uid="uid://dwbygvcey7kay" path="res://main_system/building/building_ui/preview.gd" id="1_8ue1v"]
+[ext_resource type="Texture2D" uid="uid://de6d21kbom8g3" path="res://asset/furniture/bed.png" id="2_5oi4f"]
+[ext_resource type="Script" uid="uid://r4e1sgxr4uhm" path="res://main_system/building/building_res/building/building_scene/basic_bed.gd" id="2_fw4d0"]
+[ext_resource type="Script" uid="uid://cj8a7kq5kiqja" path="res://main_system/building/building_res/building/building_scene/label.gd" id="4_fw4d0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fl2fy"]
+size = Vector2(83, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5oi4f"]
+size = Vector2(98, 193)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fl2fy"]
+font_size = 13
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yr7no"]
+radius = 102.01961
+
+[node name="Node2D" type="Node2D" unique_id=326970233]
+script = ExtResource("1_8ue1v")
+
+[node name="basic_bed" type="Node2D" parent="." unique_id=531540978]
+script = ExtResource("2_fw4d0")
+
+[node name="Sprite2D" type="Sprite2D" parent="basic_bed" unique_id=1673435329]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_5oi4f")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="basic_bed" unique_id=415968109]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="basic_bed/StaticBody2D" unique_id=1821430543]
+position = Vector2(1.5, 1)
+shape = SubResource("RectangleShape2D_fl2fy")
+
+[node name="hit_box" type="Area2D" parent="basic_bed" unique_id=1813613794]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="basic_bed/hit_box" unique_id=1401135677]
+position = Vector2(1, 1.5)
+shape = SubResource("RectangleShape2D_5oi4f")
+
+[node name="InteractionLabel" type="Label" parent="basic_bed" unique_id=1189808447]
+offset_left = -62.0
+offset_top = -31.0
+offset_right = 92.0
+offset_bottom = -8.0
+label_settings = SubResource("LabelSettings_fl2fy")
+script = ExtResource("4_fw4d0")
+
+[node name="maintainer" type="Timer" parent="." unique_id=926377730]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1506612011]
+offset_left = 22.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 6
+fill_mode = 3
+
+[node name="Area2D" type="Area2D" parent="." unique_id=608805080]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1882913864]
+shape = SubResource("CircleShape2D_yr7no")
+
+[connection signal="body_entered" from="Area2D" to="basic_bed" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="basic_bed" method="_on_area_2d_body_exited"]

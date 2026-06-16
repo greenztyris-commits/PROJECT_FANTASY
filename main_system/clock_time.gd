@@ -42,7 +42,7 @@ var last_emitted_hour: int = -1
 
 func _ready():
 	StatManager.resource_changed.connect(on_temp_change)
-	
+	SignalBoot.connect("advance_time_requested", advance_hours)
 	var start_month = 7 - 1  
 	var start_day = 18 - 1   
 	var start_hour = 8        
@@ -115,6 +115,15 @@ func on_temp_change(type: String, amount: float):
 			
 			target_temp_display = amount
 
+## 🛌 Called by the Bed System to advance game time when sleeping
+func advance_hours(hours_to_advance: float) -> void:
+	
+	var added_seconds = hours_to_advance * MINS_PER_HOUR * SECS_PER_MIN
+	seconds += added_seconds
+	
+	
+	update_time_display()
+	print("⏰ Time System: Advanced clock forward by ", hours_to_advance, " hours.")
 
 ## Slides the visual meter and changes colors dynamically
 func _animate_temperature_bar(delta: float) -> void:
