@@ -19,3 +19,8 @@ func _on_respawn_pressed() -> void:
 	
 	ReManager.respawn_player()
 	queue_free()
+
+
+func _on_give_up_pressed() -> void:
+	get_tree().change_scene_to_file("res://main_game/menu/menu.tscn")
+	pass # Replace with function body.

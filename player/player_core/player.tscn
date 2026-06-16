@@ -212,9 +212,9 @@ text = "exit"
 [node name="key_menu" type="CanvasLayer" parent="stop_menu/menu_stop" unique_id=1651894148]
 
 [node name="Panel" type="Panel" parent="stop_menu/menu_stop/key_menu" unique_id=73208470]
-offset_left = 418.0
+offset_left = 407.0
 offset_top = 153.0
-offset_right = 749.0
+offset_right = 764.0
 offset_bottom = 467.0
 
 [node name="Label" type="Label" parent="stop_menu/menu_stop/key_menu/Panel" unique_id=1329732244]
@@ -227,7 +227,10 @@ skill panel : k
 body panel :q
 interact with item: e
 sleep: l
-bonfire can press \"e\" to activate and warning! it also deactivate"
+rotate building : r
+farming panel : right mouse
+bonfire can press \"e\" to activate and warning! 
+it also deactivate"
 
 [node name="exit_2" type="Button" parent="stop_menu/menu_stop/key_menu/Panel" unique_id=498657681]
 layout_mode = 0

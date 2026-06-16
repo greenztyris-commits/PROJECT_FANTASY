@@ -70,6 +70,7 @@ signal _add_recipe
 #day night
 @warning_ignore("unused_signal")
 signal time_ambient_tint_changed(new_color: Color, exact_hour: float)
+@warning_ignore("unused_signal")
 signal advance_time_requested(hours: float)
 #varible
 # Inside SignalBoot.gd

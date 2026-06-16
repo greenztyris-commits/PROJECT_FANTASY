@@ -1,14 +1,13 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1781581882
-default_bus_layout.tres::AudioBusLayout::-1::1781581881::0::1::::<><><>0<>0<><>::
+::res://::1781597442
+default_bus_layout.tres::AudioBusLayout::3897490507916439458::1781581907::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::5782560821861907148::1781142607::1781142616::1::::<><><>0<>0<>db94ab6d31ff1f76380e6a03f4bc8de7<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 inv 2.png::CompressedTexture2D::1248215914227699482::1781142607::1781142617::1::::<><><>0<>0<>956e3594b6ac7f3b95a1cc6d8766207f<>res://.godot/imported/inv 2.png-2459ce8b4005a4c7fdd21086a3a227dd.ctex::
 inv.png::CompressedTexture2D::1792059632533301248::1781142607::1781142617::1::::<><><>0<>0<>c4730e363c59050bf511f8ea5c2d042b<>res://.godot/imported/inv.png-428da1197ee1034bbe93f7864665b2e8.ctex::
 README.md::TextFile::-1::1781144361::0::1::::<><><>0<>0<><>::
 tool2.png::CompressedTexture2D::8044444575853139834::1781142607::1781142616::1::::<><><>0<>0<>1d8e2851022b7725c1d99e4ef72274a4<>res://.godot/imported/tool2.png-17c26038a14bc30461fd2c933563f306.ctex::
-::res://asset/::1781528418
+::res://asset/::1781582851
 self font.ttf::FontFile::4893660271993916585::1781142607::1781142616::1::::<><><>0<>0<>87c95ceedfae9740a133549b76d8d8fa<>res://.godot/imported/self font.ttf-b794ae524803a531dc0511fd27f6409d.fontdata::
-::res://asset/audio/::1781507509
 ::res://asset/clothes/::1781441427
 test_clothes.png::CompressedTexture2D::4628017459287953194::1781441426::1781441427::1::::<><><>0<>0<>c937b258d02cf285317811ec9bfb2e48<>res://.godot/imported/test_clothes.png-9802d16082a316065699b6e1c85c1abf.ctex::
 ::res://asset/effect/::1781497302
@@ -71,19 +70,20 @@ tree_sheet.png::CompressedTexture2D::6873279303855322602::1781496319::1781496320
 ::res://asset/ui/::1781438630
 temp_bar.png::CompressedTexture2D::1620629943813799204::1781438628::1781438630::1::::<><><>0<>0<>b9efa4c106310188994753713f8ce81a<>res://.godot/imported/temp_bar.png-599fae54293c3fb377a00d88a091defe.ctex::
 ::res://asset/weapon/::1781142819
-::res://Audios/::1781581894
+::res://Audios/::1781586962
 allyinnature-running-stream-water-sound-239612.mp3::AudioStreamMP3::6970502918825025836::1781581881::1781581908::1::::<><><>0<>0<>099ebeb6f72898e0542cbbe7a68be8ca<>res://.godot/imported/allyinnature-running-stream-water-sound-239612.mp3-c3be463e5c1f8d561af25f71b815fa0a.mp3str::
-freesound_community-footsteps-dirt-gravel-6823.mp3::AudioStreamMP3::7885028032017068478::1781581881::1781581908::1::::<><><>0<>0<>7c6a052e9517e6adff6dcc2047164e8f<>res://.godot/imported/freesound_community-footsteps-dirt-gravel-6823.mp3-2f9bb2cd95f410938bd25dbb2c36062e.mp3str::
+freesound_community-footsteps-dirt-gravel-6823.mp3::AudioStreamMP3::7885028032017068478::1781581881::1781586962::1::::<><><>0<>0<>ee12bcca6d2fc2e9a5d6c45780ecf646<>res://.godot/imported/freesound_community-footsteps-dirt-gravel-6823.mp3-2f9bb2cd95f410938bd25dbb2c36062e.mp3str::
 freesound_community-footsteps-on-wooden-floor-26822.mp3::AudioStreamMP3::4873783516723098632::1781581881::1781581908::1::::<><><>0<>0<>79b1f50936d8672f66c31a2c2df89f59<>res://.godot/imported/freesound_community-footsteps-on-wooden-floor-26822.mp3-340a74aebd0b38a488b99bdda783bd35.mp3str::
-malarbrush-paper-crumpling-208361.mp3::AudioStreamMP3::1457417611378802047::1781581881::1781581908::1::::<><><>0<>0<>4f1f89645c6d580611356a708e2174c5<>res://.godot/imported/malarbrush-paper-crumpling-208361.mp3-4d7165c92c16d57ecdb3f6d11c36cd92.mp3str::
+malarbrush-paper-crumpling-208361.mp3::AudioStreamMP3::1457417611378802047::1781581881::1781586962::1::::<><><>0<>0<>95849432fccd1911dd7b3b0fe036acca<>res://.godot/imported/malarbrush-paper-crumpling-208361.mp3-4d7165c92c16d57ecdb3f6d11c36cd92.mp3str::
 matthewvakaliuk73627-mouse-click-290204.mp3::AudioStreamMP3::1215407525170020505::1781581881::1781581908::1::::<><><>0<>0<>34c258cad54ee68bfdf2c3a1484de6b2<>res://.godot/imported/matthewvakaliuk73627-mouse-click-290204.mp3-4879455637bd5ced8443da87618287ef.mp3str::
 soundreality-fire-crackling-sound-499636.mp3::AudioStreamMP3::5823727023236551510::1781581881::1781581908::1::::<><><>0<>0<>7d5412fd1a9d6753a80f0617d1f251b2<>res://.godot/imported/soundreality-fire-crackling-sound-499636.mp3-cc770a994e97d112e895e6de41cd4713.mp3str::
-virtual_vibes-keyboard-typing-loop-2-400953.mp3::AudioStreamMP3::3432247212845079856::1781581881::1781581908::1::::<><><>0<>0<>5b1c751843290be5fb121296f1d8569a<>res://.godot/imported/virtual_vibes-keyboard-typing-loop-2-400953.mp3-181e01759b8845418cd651c5634fedba.mp3str::
-::res://Audio_control/::1781581894
+virtual_vibes-keyboard-typing-loop-2-400953.mp3::AudioStreamMP3::3432247212845079856::1781581881::1781586962::1::::<><><>0<>0<>2f52d9d87ef2c14c9a7c28215da74fee<>res://.godot/imported/virtual_vibes-keyboard-typing-loop-2-400953.mp3-181e01759b8845418cd651c5634fedba.mp3str::
+::res://Audio_control/::1781585724
 menu_contol.gd::GDScript::4918216374680556209::1781581881::0::1::::<>Node<><>0<>0<><>::
-menu_contol.tscn::PackedScene::1719823691044629851::1781581881::0::1::::<><><>0<>0<><>::uid://rk0t4r6ydagv::::res://Audios/matthewvakaliuk73627-mouse-click-290204.mp3<>uid://cccokmy38pb2p::::res://Audio_control/menu_contol.gd<>uid://bo5uu0k4let41::::res://Audios/virtual_vibes-keyboard-typing-loop-2-400953.mp3
+menu_contol.tscn::PackedScene::1719823691044629851::1781583732::0::1::::<><><>0<>0<><>::uid://rk0t4r6ydagv::::res://Audios/matthewvakaliuk73627-mouse-click-290204.mp3<>uid://cccokmy38pb2p::::res://Audio_control/menu_contol.gd<>uid://bo5uu0k4let41::::res://Audios/virtual_vibes-keyboard-typing-loop-2-400953.mp3
 music.gd::GDScript::7187823505986898587::1781581881::0::1::::<>Node<><>0<>0<><>::
 Music.tscn::PackedScene::1433299638797848232::1781581881::0::1::::<><><>0<>0<><>::uid://dan3nx4dkn2pj::::res://Audio_control/music.gd
+sfx_manager.gd::GDScript::3910896635842908690::1781585724::0::1::::<>Node<><>0<>0<><>::
 ::res://autoload/::1781578215
 autoloadData.gd::GDScript::8104619811112534603::1781142607::0::1::::<>Node<><>0<>0<><>::
 SaveManager.gd::GDScript::4971807091863159253::1781503527::0::1::::<>Node<><>0<>0<><>::
@@ -119,17 +119,16 @@ rotter.tscn::PackedScene::5301247339434687001::1781578812::0::1::::<><><>0<>0<><
 ::res://main_game/::1781505545
 Intro level.tscn::PackedScene::8289054061033498798::1781347132::0::1::::<><><>0<>0<><>::uid://cbyr4tm72qw2l::::res://asset/self font.ttf<>uid://bmkrlrsgxj1ai::::res://main_game/who are you.gd
 who are you.gd::GDScript::3250383338507235176::1781142607::0::1::::<>Node2D<><>0<>0<><>::
-::res://main_game/audio/::1781505561
-audio_manager.gd::GDScript::6329684904641010558::1781505561::0::1::::<>Node<><>0<>0<><>::
+::res://main_game/audio/::1781582786
 ::res://main_game/env/::1781578215
 world.gd::GDScript::8342650310671124734::1781503528::0::1::::<>Node2D<><>0<>0<><>::
 world.tscn::PackedScene::5389849264319708409::1781578215::0::1::::<><><>0<>0<><>::uid://dq4ih45k5jqvm::::res://main_game/env/world.gd<>uid://bwq1awipy5846::::res://asset/sprite_sheet/tilemap/tile_map_test (2).png<>uid://b2vjj58ctiaq5::::res://player/player_core/player.tscn<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png<>uid://cq5gljf8cadv6::::res://enemy/enemy_core/enemy.tscn<>uid://chr71ffajj4w8::::res://enemy/entities/rotter.tscn<>uid://daa7jxx644kep::::res://main_system/item_spawn/item_pos.tscn<>uid://y4yayepcd36v::::res://enemy/enemy_core/entities_spawner/entity_spawn_point.tscn<>uid://d1qmo1c5gqetn::::res://Objects/plant/tree.tscn<>uid://bmvfydl0kqg3h::::res://Objects/plant/berry_bush.tscn
 world_test.tscn::PackedScene::1856541348079648584::1781422707::0::1::::<><><>0<>0<><>::uid://dmvdp3es8dd0u::::res://asset/sprite_sheet/tilemap/tile map version 2.png<>uid://bohht1bp6xng4::::res://asset/sprite_sheet/terrain part 1.png<>uid://b2vjj58ctiaq5::::res://player/player_core/player.tscn<>uid://dn11qc7vf2jhn::::res://asset/sprite_sheet/tree.png
 ::res://main_game/env/world/::1781488301
 world_autoload.gd::GDScript::8782817317536744458::1781488300::0::1::::<>Node<><>0<>0<><>::
-::res://main_game/menu/::1781581881
-menu.gd::GDScript::8390432993962743904::1781581881::0::1::::<>CanvasLayer<><>0<>0<><>::
-menu.tscn::PackedScene::7036022243366978859::1781581882::0::1::::<><><>0<>0<><>::uid://drsng8vb3dciq::::res://main_game/menu/menu.gd
+::res://main_game/menu/::1781585724
+menu.gd::GDScript::8390432993962743904::1781585724::0::1::::<>CanvasLayer<><>0<>0<><>::
+menu.tscn::PackedScene::7036022243366978859::1781583733::0::1::::<><><>0<>0<><>::uid://drsng8vb3dciq::::res://main_game/menu/menu.gd<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf
 ::res://main_game/menu/loading/::1781581881
 loading_scene.gd::GDScript::-1::1781581881::0::1::::<>Control<><>0<>0<><>::
 loading_scene.tscn::PackedScene::2965065518075079585::1781581881::0::1::::<><><>0<>0<><>::
@@ -137,37 +136,37 @@ transition_scene.gd::GDScript::6120794500157928659::1781508994::0::1::::<>Node<>
 ::res://main_system/::1781581362
 clock_time.gd::GDScript::3526453633923760487::1781578215::0::1::::<>Node2D<><>0<>0<><>::
 clock_time.tscn::PackedScene::58079388052191983::1781440074::0::1::::<><><>0<>0<><>::uid://bqiif8uub8tad::::res://main_system/clock_time.gd<>uid://bwxlt4uv5oopc::::res://asset/sprite_sheet/time_circle.png<>uid://xdbskngd6sye::::res://asset/ui/temp_bar.png
-transition_scene.gd::GDScript::8356660716449098047::1781581362::0::1::::<>CanvasLayer<><>0<>0<><>::
-transition_scene.tscn::PackedScene::4000574776296296697::1781581361::0::1::::<><><>0<>0<><>::uid://drca8meh4bcpb::::res://main_system/transition_scene.gd
 small_text.tres::LabelSettings::3760282711796159780::1781142607::0::1::::<><><>0<>0<><>::
 temp_manager.gd::GDScript::8949333459202964443::1781444805::0::1::::<>Node<><>0<>0<><>::
+transition_scene.gd::GDScript::8356660716449098047::1781581362::0::1::::<>CanvasLayer<><>0<>0<><>::
+transition_scene.tscn::PackedScene::4000574776296296697::1781581361::0::1::::<><><>0<>0<><>::uid://drca8meh4bcpb::::res://main_system/transition_scene.gd
 ::res://main_system/building/::1781142817
 ::res://main_system/building/building_data/::1781234071
 building_data.gd::GDScript::1653900277585805856::1781142607::0::1::::BuildingData<>Resource<><>0<>0<><>::
 building_manager.gd::GDScript::8078196691514815263::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 re_manager.gd::GDScript::6269766703712638993::1781142607::0::1::::resmanager<>Control<><>0<>0<><>::
-::res://main_system/building/building_res/::1781579628
+::res://main_system/building/building_res/::1781584853
 bonfire.tscn::PackedScene::2994709490894402025::1781579257::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://dhbxdl603y38q::::res://main_system/building/building_res/born_fire.gd<>uid://dk12c7crl13nm::::res://asset/furniture/born_fire_test1.png
-born_fire.gd::GDScript::7654050809335001282::1781579628::0::1::::<>Node2D<><>0<>0<><>::
+born_fire.gd::GDScript::7654050809335001282::1781584853::0::1::::<>Node2D<><>0<>0<><>::
 ::res://main_system/building/building_res/building/::1781578162
+basic_bed.tres::Resource/BuildingData::1125961971114853359::1781578162::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://b6qd2qbaom042::::res://main_system/building/building_res/building/building_scene/bed_scene.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://de6d21kbom8g3::::res://asset/furniture/bed.png
 bonfire.tres::Resource/BuildingData::8302643166222382633::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://biwwosrtfgydd::::res://main_system/building/building_res/bonfire.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://dk12c7crl13nm::::res://asset/furniture/born_fire_test1.png
 farming_plot.tres::Resource/BuildingData::1020187290845491995::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://0eb6yce61moe::::res://main_system/building/building_res/building/building_scene/farming_plot.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://xao1afpb44xm::::res://asset/structure/farm_pot.png
 left_corner.tres::Resource/BuildingData::6985717904661555136::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png
 left_down_corner.tres::Resource/BuildingData::8370526434899222764::1781237184::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png
 left_wall.tres::Resource/BuildingData::5730131168709321172::1781237184::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png
-basic_bed.tres::Resource/BuildingData::1125961971114853359::1781578162::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://b6qd2qbaom042::::res://main_system/building/building_res/building/building_scene/bed_scene.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://de6d21kbom8g3::::res://asset/furniture/bed.png
 right_corner.tres::Resource/BuildingData::3090836066012504237::1781237184::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png
 right_down_corner.tres::Resource/BuildingData::4727218583694685015::1781237184::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://brip2tg0xyq11::::res://asset/structure/wooden_wall.png
 test2.tres::Resource/BuildingData::7501547278439304631::1781142607::0::1::::<><><>0<>0<><>::uid://dkcscgyo124d8::::res://main_system/building/building_res/building/building_scene/test_2.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://ldjkfqswppit::::res://asset/sprite_sheet/wood_panal_2.png<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd
 wooden_box.tres::Resource/BuildingData::1746304214305005146::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://cjvgsqeatbxxy::::res://main_system/chest/chest_scene/storage_box.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://c5t8qif54vd0y::::res://asset/furniture/wooden_box.png
 work_bench.tres::Resource/BuildingData::4908408402024074239::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://clbpxxyidnwk6::::res://main_system/building/building_res/building/building_scene/work_bench.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://bam2tvatpcx0g::::res://asset/furniture/work-bench.png
 ::res://main_system/building/building_res/building/building_scene/::1781581712
+basic_bed.gd::GDScript::1253367551084901922::1781581596::0::1::::<>Node2D<><>0<>0<><>::
+bed_scene.tscn::PackedScene::4595536089888409945::1781580771::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://de6d21kbom8g3::::res://asset/furniture/bed.png<>uid://r4e1sgxr4uhm::::res://main_system/building/building_res/building/building_scene/basic_bed.gd<>uid://cj8a7kq5kiqja::::res://main_system/building/building_res/building/building_scene/label.gd
 building.tscn::PackedScene::6398755057076324382::1781142607::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://1yfyw0tojqgt::::res://main_system/building/building_res/building/building_scene/building_visual.gd
 building_visual.gd::GDScript::1874802639719994215::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 farming_plot.gd::GDScript::3783950337474647687::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 farming_plot.tscn::PackedScene::1763095942445083600::1781142607::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://bt58dyivp3btn::::res://main_system/building/building_res/building/building_scene/farming_plot.gd<>uid://xao1afpb44xm::::res://asset/structure/farm_pot.png<>uid://drim3fl6ksl82::::res://main_system/farming/farming_ui/farming_ui.tscn
-bed_scene.tscn::PackedScene::4595536089888409945::1781580771::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://de6d21kbom8g3::::res://asset/furniture/bed.png<>uid://r4e1sgxr4uhm::::res://main_system/building/building_res/building/building_scene/basic_bed.gd<>uid://cj8a7kq5kiqja::::res://main_system/building/building_res/building/building_scene/label.gd
-basic_bed.gd::GDScript::1253367551084901922::1781581596::0::1::::<>Node2D<><>0<>0<><>::
 label.gd::GDScript::5472723122744554258::1781581711::0::1::::<>Label<><>0<>0<><>::
 test_2.tscn::PackedScene::7866376073312695091::1781142607::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://ldjkfqswppit::::res://asset/sprite_sheet/wood_panal_2.png
 work_bench.gd::GDScript::9155921455156741237::1781493614::0::1::::CraftingStation<>Node2D<><>0<>0<><>::
@@ -175,14 +174,14 @@ work_bench.tscn::PackedScene::5547936098790316131::1781495606::0::1::::<><><>0<>
 ::res://main_system/building/building_res/building/building_scene/wall_scene/::1781142818
 corner_left.tscn::PackedScene::8800086367225622362::1781142607::0::1::::<><><>0<>0<><>::uid://1yfyw0tojqgt::::res://main_system/building/building_res/building/building_scene/building_visual.gd
 corner_right.tscn::PackedScene::559978128795700883::1781142607::0::1::::<><><>0<>0<><>::uid://1yfyw0tojqgt::::res://main_system/building/building_res/building/building_scene/building_visual.gd
-::res://main_system/building/building_ui/::1781529521
+::res://main_system/building/building_ui/::1781584853
 building_pop.tscn::PackedScene::4362519640612167034::1781142607::0::1::::<><><>0<>0<><>::uid://cie4n3fhe1x54::::res://main_system/building/slot/building_pop.gd
-building_ui.gd::GDScript::7463832294266132742::1781529521::0::1::::<>Control<><>0<>0<><>::
+building_ui.gd::GDScript::7463832294266132742::1781584853::0::1::::<>Control<><>0<>0<><>::
 building_ui.tscn::PackedScene::5933579701062011231::1781529418::0::1::::<><><>0<>0<><>::uid://delshy5agjdvi::::res://main_system/building/building_ui/building_ui.gd<>uid://ba6ccbie20jse::::res://main_system/building/slot/building_recipe.tscn<>uid://dg3qjy853mgyk::::res://asset/tool/tool_building_test.png<>uid://c3sug42dkagc7::::res://main_system/building/building_ui/tool_require.gd
 preview.gd::GDScript::8706950017754944832::1781493613::0::1::::<>Node2D<><>0<>0<><>::
 tool_require.gd::GDScript::6776514408479493564::1781142607::0::1::::<>VBoxContainer<><>0<>0<><>::
-::res://main_system/building/slot/::1781492028
-building_perk.gd::GDScript::1724223479458770963::1781142607::0::1::::<>PanelContainer<><>0<>0<><>::
+::res://main_system/building/slot/::1781584853
+building_perk.gd::GDScript::1724223479458770963::1781584853::0::1::::<>PanelContainer<><>0<>0<><>::
 building_perk.tscn::PackedScene::6343208346144153324::1781142607::0::1::::<><><>0<>0<><>::uid://ythydmpt4i48::::res://main_system/building/slot/building_perk.gd
 building_pop.gd::GDScript::5344395114319960357::1781142607::0::1::::<>Control<><>0<>0<><>::
 building_recipe.gd::GDScript::2028771523211774769::1781142607::0::1::::<>Control<><>0<>0<><>::
@@ -231,13 +230,13 @@ peasent_shirt.tres::Resource/crafting::1004378299622727736::1781528538::0::1::::
 steel_axe.tres::Resource/crafting::927571811941216352::1781352900::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://ergjwxri53c3::::res://player/crafting/crafting_data/recipe_data.gd<>uid://dumvvuwksf5kp::::res://asset/tool/tool2.png
 steel_pick.tres::Resource/crafting::2295294381729726041::1781528538::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://daac1fqi3ooyb::::res://player/inv/inv_ui/item/steel_pick.tres<>uid://ergjwxri53c3::::res://player/crafting/crafting_data/recipe_data.gd<>uid://bihkrwrroapij::::res://asset/tool/tool_test.png
 steel_sword.tres::Resource/crafting::7222314143189268935::1781528538::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://2vefkr7gxjc::::res://player/inv/inv_ui/item/steel_sword.tres<>uid://ergjwxri53c3::::res://player/crafting/crafting_data/recipe_data.gd<>uid://bihkrwrroapij::::res://asset/tool/tool_test.png
-::res://player/crafting/crafting_ui/::1781530143
+::res://player/crafting/crafting_ui/::1781584853
 crafting_pop.gd::GDScript::19924028334410556::1781352272::0::1::::<>Control<><>0<>0<><>::
 crafting_pop.tscn::PackedScene::9083180002344688565::1781343546::0::1::::<><><>0<>0<><>::uid://jwe7t6si53m::::res://player/crafting/crafting_ui/crafting_pop.gd
 crafting_recipe.gd::GDScript::5519388130773125900::1781142607::0::1::::<>VBoxContainer<><>0<>0<><>::
-crafting_ui.gd::GDScript::7434810276976551995::1781530143::0::1::::<>Control<><>0<>0<><>::
+crafting_ui.gd::GDScript::7434810276976551995::1781584853::0::1::::<>Control<><>0<>0<><>::
 crafting_ui.tscn::PackedScene::2296659591529336988::1781352900::0::1::::<><><>0<>0<><>::uid://dd6qieksjmm72::::res://player/crafting/crafting_ui/crafting_ui.gd<>uid://bsxy25e0dm46i::::res://asset/sprite_sheet/wood table.png<>uid://ckvvrsvvivi8c::::res://player/crafting/crafting_ui/crafting_recipe.gd<>uid://danr34b5d1ylt::::res://asset/sprite_sheet/wood_panal.png<>uid://b7iy4jes1gajn::::res://player/crafting/craft_slot/recipe_slot.tscn<>uid://bihkrwrroapij::::res://asset/tool/tool_test.png<>uid://ss82a3pgtgc4::::res://asset/food/meal_test.png<>uid://ldjkfqswppit::::res://asset/sprite_sheet/wood_panal_2.png<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf
-schematic_slot.gd::GDScript::1331842253889523621::1781352273::0::1::::<>PanelContainer<><>0<>0<><>::
+schematic_slot.gd::GDScript::1331842253889523621::1781584853::0::1::::<>PanelContainer<><>0<>0<><>::
 ::res://player/crafting/craft_slot/::1781408212
 crafting_slot.gd::GDScript::2719252025429368327::1781352272::0::1::::<>PanelContainer<><>0<>0<><>::
 crafting_slot.tscn::PackedScene::6759406742244542569::1781355675::0::1::::<><><>0<>0<><>::uid://be0hxihcyckj4::::res://player/crafting/craft_slot/crafting_slot.gd<>uid://bypni0kxkeytl::::res://asset/sprite_sheet/wood slot.png
@@ -254,10 +253,10 @@ world_item.tscn::PackedScene::3375967889835715409::1781142607::0::1::::<><><>0<>
 chest_data.gd::GDScript::5957931755484059094::1781142607::0::1::::ChestInventoryData<>Resource<><>0<>0<><>::
 inv_data.gd::GDScript::6162216977470540967::1781142607::0::1::::InventoryData<>Resource<><>0<>0<><>::
 item_data.gd::GDScript::2474396896368198846::1781401661::0::1::::ItemData<>Resource<><>0<>0<><>::
-::res://player/inv/inv_ui/inventory/::1781447092
+::res://player/inv/inv_ui/inventory/::1781584853
 inv.gd::GDScript::8092872519358741072::1781447092::0::1::::Inventory<>PanelContainer<><>0<>0<><>::
 inv.tscn::PackedScene::9046128926225559276::1781415081::0::1::::<><><>0<>0<><>::uid://cgm5nn7uy2oa8::::res://player/inv/inv_ui/inventory/inv_manager.gd<>uid://dnkios1rwpi61::::res://player/inv/inv_ui/inventory/inv.gd<>uid://cqqhauwqo0jvb::::res://player/inv/inv_ui/slot/inv_slot.tscn<>uid://r1v60n0k0eb7::::res://inv 2.png<>uid://kintdaj7t0ny::::res://player/inv/inv_ui/slot/passive_slot.tscn<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf<>uid://0sc7weum7cuq::::res://inv.png<>uid://b3kcs6ppwvxrn::::res://asset/sprite_sheet/inside.png
-inv_manager.gd::GDScript::5220592420546022449::1781447092::0::1::::<>Control<><>0<>0<><>::
+inv_manager.gd::GDScript::5220592420546022449::1781584853::0::1::::<>Control<><>0<>0<><>::
 ::res://player/inv/inv_ui/item/::1781578215
 berries.tres::Resource/ItemData::2150335351231725074::1781498342::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://cgjxikek0hlsr::::res://asset/tree/berry_bush.png
 carrot.tres::Resource/ItemData::663799200516713735::1781576093::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://2fup6wy5dpgj::::res://asset/food/carrot_food.png
@@ -285,10 +284,10 @@ inv_slot.tscn::PackedScene::5929319013808411159::1781142607::0::1::::<><><>0<>0<
 passive_slot.gd::GDScript::9147072679768282998::1781447092::0::1::::PassiveSlot<>Slot<><>0<>0<><>::
 passive_slot.tscn::PackedScene::719226867425467246::1781486953::0::1::::<><><>0<>0<><>::uid://cqqhauwqo0jvb::::res://player/inv/inv_ui/slot/inv_slot.tscn<>uid://d3k57k6vof7h7::::res://player/inv/inv_ui/slot/passive_slot.gd
 texture_rect.gd::GDScript::6899156445326201070::1781142607::0::1::::<>TextureRect<><>0<>0<><>::
-::res://player/player_core/::1781534346
-player.tscn::PackedScene::4325435546630899246::1781534346::0::1::::<><><>0<>0<><>::uid://dwbbbqh3a6j7y::::res://player/player_core/utility_script.gd<>uid://bsckekskr5728::::res://asset/entities/test_subject1.png<>uid://d1gwvoqe6iejh::::res://player/player_core/player_body.gd<>uid://vngt6wc76glc::::res://player/player_core/stat/player_stat.tscn<>uid://bcdhqg4i51pv0::::res://asset/entities/test_subject-Sheet_leg.png<>uid://dumvvuwksf5kp::::res://asset/tool/tool2.png<>uid://t5sxk3i6ipl3::::res://player/player_core/stop_menu.gd
-player_body.gd::GDScript::8997932287972628985::1781528538::0::1::::<>CharacterBody2D<><>0<>0<><>::
-stop_menu.gd::GDScript::1396653909767284606::1781534305::0::1::::<>CanvasLayer<><>0<>0<><>::
+::res://player/player_core/::1781588279
+player.tscn::PackedScene::4325435546630899246::1781588279::0::1::::<><><>0<>0<><>::uid://dwbbbqh3a6j7y::::res://player/player_core/utility_script.gd<>uid://bsckekskr5728::::res://asset/entities/test_subject1.png<>uid://d1gwvoqe6iejh::::res://player/player_core/player_body.gd<>uid://vngt6wc76glc::::res://player/player_core/stat/player_stat.tscn<>uid://bcdhqg4i51pv0::::res://asset/entities/test_subject-Sheet_leg.png<>uid://dumvvuwksf5kp::::res://asset/tool/tool2.png<>uid://t5sxk3i6ipl3::::res://player/player_core/stop_menu.gd
+player_body.gd::GDScript::8997932287972628985::1781585336::0::1::::<>CharacterBody2D<><>0<>0<><>::
+stop_menu.gd::GDScript::1396653909767284606::1781585724::0::1::::<>CanvasLayer<><>0<>0<><>::
 utility_script.gd::GDScript::8705544344117401780::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 ::res://player/player_core/autoload/::1781495371
 re_manager.gd::GDScript::4851491520398095189::1781142607::0::1::::<>Node<><>0<>0<><>::
@@ -331,8 +330,8 @@ survivor_1.tres::Resource/skillResource::3122056505694627874::1781529418::0::1::
 ::res://player/skill/skill_slot/::1781501141
 skill_perk.gd::GDScript::2178116703552543267::1781500901::0::1::::<>PanelContainer<><>0<>0<><>::
 skill_perk.tscn::PackedScene::785921182250803266::1781501141::0::1::::<><><>0<>0<><>::uid://6bdi8btipyx4::::res://player/skill/skill_slot/skill_perk.gd
-::res://player/skill/skill_ui/::1781530143
-skill_control.gd::GDScript::4439380951862600313::1781530143::0::1::::<>Control<><>0<>0<><>::
+::res://player/skill/skill_ui/::1781587438
+skill_control.gd::GDScript::4439380951862600313::1781587438::0::1::::<>Control<><>0<>0<><>::
 skill_pop.gd::GDScript::9067205132977595040::1781142607::0::1::::<>Control<><>0<>0<><>::
 skill_pop.tscn::PackedScene::7541050424683272561::1781142607::0::1::::<><><>0<>0<><>::uid://d2ghsqvyb3uiq::::res://player/skill/skill_ui/skill_pop.gd
 skill_ui.tscn::PackedScene::4200870607824889970::1781500256::0::1::::<><><>0<>0<><>::uid://b4ip7q04tw3y0::::res://player/skill/skill_ui/skill_control.gd<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf

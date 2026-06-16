@@ -47,3 +47,5 @@ func respawn_player() -> void:
 				
 	else:
 		push_error("Respawn System Fail: Could not find template file at " + player_scene_path)
+	BodyManager.add_resource("torso",200)
+	BodyManager.add_resource("head",200)

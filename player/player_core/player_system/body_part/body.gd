@@ -154,9 +154,10 @@ func on_health_change(limb_type: String, status: String) -> void:
 	if status == "blacked_out":
 		match limb_type:
 			"head":
-				if get_parent() and get_parent().has_method("_on_player_died"):
-					get_parent()._on_player_died()
-			"torso": pass
+				SignalBoot.player_dies.emit()
+			"torso":
+				SignalBoot.player_dies.emit()
+			
 			"l_leg", "r_leg": pass
 			"l_arm", "r_arm": pass
 

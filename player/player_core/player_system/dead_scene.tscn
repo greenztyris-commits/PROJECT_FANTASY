@@ -44,7 +44,7 @@ theme_override_font_sizes/font_size = 30
 text = "You are no more...."
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="Control/Panel" unique_id=1938839410]
+[node name="respawn" type="Button" parent="Control/Panel" unique_id=1938839410]
 layout_mode = 0
 offset_left = 104.0
 offset_top = 76.0
@@ -56,7 +56,7 @@ theme_override_fonts/font = ExtResource("2_u4cfv")
 theme_override_font_sizes/font_size = 20
 text = "Respawn"
 
-[node name="Button2" type="Button" parent="Control/Panel" unique_id=656074178]
+[node name="give_up" type="Button" parent="Control/Panel" unique_id=656074178]
 layout_mode = 0
 offset_left = 112.0
 offset_top = 114.0
@@ -67,3 +67,6 @@ theme_override_colors/font_hover_pressed_color = Color(0.59607846, 0.14901961, 0
 theme_override_fonts/font = ExtResource("2_u4cfv")
 theme_override_font_sizes/font_size = 20
 text = "Give Up"
+
+[connection signal="pressed" from="Control/Panel/respawn" to="Control" method="_on_respawn_pressed"]
+[connection signal="pressed" from="Control/Panel/give_up" to="Control" method="_on_give_up_pressed"]

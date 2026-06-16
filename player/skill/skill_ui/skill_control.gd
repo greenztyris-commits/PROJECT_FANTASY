@@ -236,13 +236,13 @@ func _on_skill_pressed() -> void:
 func _on_survival_pressed() -> void:
 	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
-		add_skill("survival_1") 
+		add_skill("survivor_1") 
 		survival.disabled = true
 
 func _on_fight_pressed() -> void:
 	SfxManager.play_ui_sound("ui_click")
 	if current_perk_points > 0:
-		add_skill("fight_1")
+		add_skill("fighting_1")
 		fight.disabled = true
 
 func _on_crafting_pressed() -> void:
