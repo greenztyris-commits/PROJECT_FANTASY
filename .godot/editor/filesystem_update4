@@ -25,3 +25,4 @@ res://enemy/component/attack/attack_component.gd
 res://main_system/building/building_res/building/building_scene/label.gd
 res://main_system/transition_scene.tscn
 res://main_system/transition_scene.gd
+res://main_game/menu/menu.gd

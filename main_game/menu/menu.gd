@@ -14,32 +14,38 @@ func _ready() -> void:
 
 
 func _on_exist_1_pressed() -> void:
+	MenuContol.click_sound()
 	option_menu.visible = false
 	pass # Replace with function body.
 
 
 func _on_exist_2_pressed() -> void:
+	MenuContol.click_sound()
 	credit_menu.visible = false
 	pass # Replace with function body.
 
 
 func _on_option_pressed() -> void:
+	MenuContol.click_sound()
 	option_menu.visible = true
 	pass # Replace with function body.
 
 
 func _on_play_pressed() -> void:
 	main_menu.visible= false
+	MenuContol.click_sound()
 	TransitionScene.change_level("res://main_game/env/world.tscn")
 	pass # Replace with function body.
 
 
 func _on_quit_pressed() -> void:
+	MenuContol.click_sound()
 	get_tree().quit()
 	pass # Replace with function body.
 
 
 func _on_credit_pressed() -> void:
+	MenuContol.click_sound()
 	credit_menu.visible = true
 	pass # Replace with function body.
 

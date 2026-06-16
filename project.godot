@@ -15,6 +15,10 @@ run/main_scene="uid://c7iki1xcr4vod"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bvr8dmylfqwxm"
+
 [autoload]
 
 StatManager="*uid://dxcjx2xl2rfeb"
@@ -34,8 +38,8 @@ TempManager="*uid://d0rehkbbbjdp0"
 EffectManager="*uid://5sxurjoucggm"
 WorldAutoload="*uid://dxepyobu5s1k5"
 SaveManager="*uid://cc3m63q1ihgyv"
-AudioManager="*uid://cwge8rmb70ure"
 TransitionScene="*uid://ctg7udm5frkid"
+MenuContol="*uid://yrdileoiliml"
 
 [display]
 
