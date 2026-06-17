@@ -87,6 +87,12 @@ func _handle_dark_consequences(delta: float) -> void:
 		StatManager.add_resource("sanity", -dark_sanity_drain * severity * delta)
 
 func on_stat_edge():
+	if StatManager.get_amount("hunger")<=0:
+		BodyManager.spend_resource("torso",10)
+		BodyManager.spend_resource("head",10)
+	if StatManager.get_amount("thirst")<=0:
+		BodyManager.spend_resource("torso",10)
+		BodyManager.spend_resource("head",10)
 	if StatManager.get_amount("sleepness")<= 0:
 		SignalBoot.DARK_add.emit()
 	if StatManager.get_amount("sleepness")>=100:

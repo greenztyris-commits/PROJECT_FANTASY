@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bcdhqg4i51pv0" path="res://asset/entities/test_subject-Sheet_leg.png" id="3_cge52"]
 [ext_resource type="Texture2D" uid="uid://dumvvuwksf5kp" path="res://asset/tool/tool2.png" id="4_3owxw"]
 [ext_resource type="Script" uid="uid://t5sxk3i6ipl3" path="res://player/player_core/stop_menu.gd" id="7_3nb07"]
+[ext_resource type="FontFile" uid="uid://cbyr4tm72qw2l" path="res://asset/self font.ttf" id="8_ce8yl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owxw"]
 radius = 32.0
@@ -183,14 +184,17 @@ offset_bottom = 234.0
 
 [node name="option" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=786860472]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ce8yl")
 text = "option"
 
 [node name="key_panel" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=1162768631]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ce8yl")
 text = "key"
 
 [node name="end_game" type="Button" parent="stop_menu/menu_stop/Panel/VBoxContainer" unique_id=422234793]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("8_ce8yl")
 text = "end game"
 
 [node name="Label" type="Label" parent="stop_menu/menu_stop/Panel" unique_id=1386200739]
@@ -255,6 +259,8 @@ offset_left = -16.0
 offset_top = 1.0
 offset_right = 251.0
 offset_bottom = 102.0
+theme_override_fonts/font = ExtResource("8_ce8yl")
+theme_override_font_sizes/font_size = 23
 text = "are you sure 
 sorry
 the game is not have save sys
