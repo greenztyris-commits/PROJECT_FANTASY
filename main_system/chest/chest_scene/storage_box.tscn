@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://cj8ygasjeri0f" path="res://main_system/chest/storage_box.gd" id="1_cr7ax"]
 [ext_resource type="Texture2D" uid="uid://c5t8qif54vd0y" path="res://asset/furniture/wooden_box.png" id="2_4x66y"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5v057"]
-radius = 102.01961
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v057"]
+size = Vector2(124.5, 165)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4x66y"]
 size = Vector2(45, 118)
@@ -30,11 +30,12 @@ theme_override_font_sizes/font_size = 6
 fill_mode = 3
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1179478321]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1716427125]
-shape = SubResource("CircleShape2D_5v057")
+position = Vector2(-33.25, -0.5)
+shape = SubResource("RectangleShape2D_5v057")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1872440182]
 

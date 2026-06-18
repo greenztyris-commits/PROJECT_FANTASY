@@ -15,7 +15,7 @@ region = Rect2(0, 697.7027, 700, 702.2973)
 radius = 38.052597
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2sd0u"]
-radius = 267.00186
+radius = 346.24414
 
 [node name="Tree" type="Node2D" unique_id=1389755298]
 script = ExtResource("1_ufb7j")
@@ -26,6 +26,7 @@ texture = SubResource("AtlasTexture_17u51")
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2099387196]
 light_mask = 4
 visibility_layer = 4
+z_index = 3
 position = Vector2(-45, 20)
 texture = SubResource("AtlasTexture_a1r5j")
 

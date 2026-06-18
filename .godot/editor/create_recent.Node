@@ -1,3 +1,5 @@
+AudioStreamPlayer2D
+HSlider
 ColorRect
 CanvasLayer
 Label
@@ -11,4 +13,3 @@ Panel
 VBoxContainer
 ProgressBar
 CenterContainer
-Control

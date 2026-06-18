@@ -8,7 +8,7 @@ extends CanvasLayer
 func _ready() -> void:
 	option_menu.visible= false
 	credit_menu.visible = false
-	
+	SfxManager.play_music("main_music")
 
 
 
@@ -35,6 +35,7 @@ func _on_play_pressed() -> void:
 	main_menu.visible= false
 	MenuContol.click_sound()
 	TransitionScene.change_level("res://main_game/env/world.tscn")
+	
 	pass # Replace with function body.
 
 
@@ -52,7 +53,12 @@ func _on_credit_pressed() -> void:
 
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
-	SfxManager.set_sound_muted(not toggled_on)
+	var want_to_mute = not toggled_on
+	
+	if want_to_mute:
+		SfxManager.stop_music()
+	if toggled_on:
+		SfxManager.play_ui_sound("main_music")
 	pass # Replace with function body.
 
 
@@ -60,8 +66,10 @@ func _on_sound_togg_toggled(toggled_on: bool) -> void:
 	var want_to_mute = not toggled_on
 	
 	SfxManager.set_sound_muted(want_to_mute)
-	
-	# Optional: Play a test click sound if they turned it back on
 	if toggled_on:
 		SfxManager.play_ui_sound("ui_click")
 	pass # Replace with function body.
+
+
+func _on_music_volume_slider_value_changed(value: float) -> void:
+	SfxManager.set_music_volume_linear(value)

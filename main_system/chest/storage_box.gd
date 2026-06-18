@@ -2,6 +2,7 @@ extends Node2D
 
 @export var max_slots: int = 12
 @export var chest_data: InventoryData # Reusing your InventoryData resource structure
+@onready var collision_shape_2d: CollisionShape2D = $"../Area2D/CollisionShape2D"
 
 var player_in_range: bool = false
 var is_constructed: bool = false
@@ -21,6 +22,7 @@ func _ready():
 		)
 	else:
 		is_constructed = true
+		
 	
 	chest_data = InventoryData.new()
 	chest_data.items.resize(max_slots) 

@@ -9,6 +9,7 @@ func _ready() -> void:
 	key_menu.visible = false
 	option_menu.visible = false
 	are_you_sure.visible= false
+	SfxManager.play_music("ambience_day")
 
 func _on_button_pressed() -> void:
 	SfxManager.play_ui_sound("ui_click")
@@ -47,7 +48,11 @@ func _on_exit_1_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
-	SfxManager.set_sound_muted(not toggled_on)
+	if toggled_on:
+		SfxManager.stop_music()
+	
+	if toggled_on: 
+		SfxManager.play_music("ambience_day")
 	pass # Replace with function body.
 
 

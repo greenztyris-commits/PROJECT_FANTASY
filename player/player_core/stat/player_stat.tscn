@@ -171,6 +171,8 @@ offset_bottom = 26.0
 text = "exp"
 horizontal_alignment = 1
 
+[node name="storage_ui" parent="." unique_id=1969008893 instance=ExtResource("8_agt62")]
+
 [node name="DebugMenu" parent="." unique_id=1040086433 instance=ExtResource("2_7cef3")]
 offset_left = 572.0
 offset_top = 228.0
@@ -187,8 +189,6 @@ position = Vector2(1, 434)
 [node name="SkillUi" parent="." unique_id=1749112941 instance=ExtResource("6_5a5ce")]
 
 [node name="BuildingUi" parent="." unique_id=681904102 instance=ExtResource("7_vwrq7")]
-
-[node name="storage_ui" parent="." unique_id=1969008893 instance=ExtResource("8_agt62")]
 
 [node name="Body" parent="." unique_id=1968856248 instance=ExtResource("9_0f4yo")]
 

@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://rk0t4r6ydagv" path="res://Audios/matthewvakaliuk73627-mouse-click-290204.mp3" id="1_lk4jg"]
 [ext_resource type="Script" uid="uid://cccokmy38pb2p" path="res://Audio_control/menu_contol.gd" id="1_sw1di"]
 [ext_resource type="AudioStream" uid="uid://bo5uu0k4let41" path="res://Audios/virtual_vibes-keyboard-typing-loop-2-400953.mp3" id="2_sw1di"]
+[ext_resource type="AudioStream" uid="uid://b6ty2436qfsdl" path="res://Audios/sound_main.wav" id="4_ju3xj"]
 
 [node name="MenuContol" type="Node" unique_id=1919137374]
 script = ExtResource("1_sw1di")
@@ -13,6 +14,9 @@ stream = ExtResource("1_lk4jg")
 [node name="Typing" type="AudioStreamPlayer" parent="." unique_id=1380225129]
 stream = ExtResource("2_sw1di")
 parameters/looping = false
+
+[node name="SoundMain" type="AudioStreamPlayer" parent="." unique_id=693659006]
+stream = ExtResource("4_ju3xj")
 
 [connection signal="finished" from="clixk" to="." method="_on_clixk_finished"]
 [connection signal="finished" from="Typing" to="." method="_on_typing_finished"]

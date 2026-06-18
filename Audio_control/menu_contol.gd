@@ -1,8 +1,16 @@
 extends Node
 @onready var typing = $Typing
 @onready var click = $clixk
+@onready var sound_main: AudioStreamPlayer = $SoundMain
+
 
 var  sound_playing: bool =false
+
+func play_main():
+	sound_main.play()
+
+func stop_main():
+	sound_main.stop()
 
 func click_sound():
 	click.play()
