@@ -1,13 +1,14 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1781758784
+::res://::1796302714
 default_bus_layout.tres::AudioBusLayout::3897490507916439458::1781581907::0::1::::<><><>0<>0<><>::
-export_presets.cfg::TextFile::-1::1781664214::0::1::::<><><>0<>0<><>::
+export_presets.cfg::TextFile::-1::1781759629::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::5782560821861907148::1781142607::1781142616::1::::<><><>0<>0<>db94ab6d31ff1f76380e6a03f4bc8de7<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 inv 2.png::CompressedTexture2D::1248215914227699482::1781142607::1781142617::1::::<><><>0<>0<>956e3594b6ac7f3b95a1cc6d8766207f<>res://.godot/imported/inv 2.png-2459ce8b4005a4c7fdd21086a3a227dd.ctex::
 inv.png::CompressedTexture2D::1792059632533301248::1781142607::1781142617::1::::<><><>0<>0<>c4730e363c59050bf511f8ea5c2d042b<>res://.godot/imported/inv.png-428da1197ee1034bbe93f7864665b2e8.ctex::
 README.md::TextFile::-1::1781144361::0::1::::<><><>0<>0<><>::
 tool2.png::CompressedTexture2D::8044444575853139834::1781142607::1781142616::1::::<><><>0<>0<>1d8e2851022b7725c1d99e4ef72274a4<>res://.godot/imported/tool2.png-17c26038a14bc30461fd2c933563f306.ctex::
-::res://asset/::1781582851
+::res://asset/::1782083977
+base boxt.tres::StyleBoxFlat::4427520848958322534::1782083977::0::1::::<><><>0<>0<><>::
 self font.ttf::FontFile::4893660271993916585::1781142607::1781142616::1::::<><><>0<>0<>87c95ceedfae9740a133549b76d8d8fa<>res://.godot/imported/self font.ttf-b794ae524803a531dc0511fd27f6409d.fontdata::
 ::res://asset/clothes/::1781441427
 test_clothes.png::CompressedTexture2D::4628017459287953194::1781441426::1781441427::1::::<><><>0<>0<>c937b258d02cf285317811ec9bfb2e48<>res://.godot/imported/test_clothes.png-9802d16082a316065699b6e1c85c1abf.ctex::
@@ -120,8 +121,10 @@ entity_spawner.gd::GDScript::5040143264043182072::1781339381::0::1::::<>Node<><>
 ::res://enemy/entities/::1781756130
 rotter.gd::GDScript::2219669376061309279::1781579628::0::1::::<>CharacterBody2D<><>0<>0<><>::
 rotter.tscn::PackedScene::5301247339434687001::1781756130::0::1::::<><><>0<>0<><>::uid://6vhvowlj7hj8::::res://enemy/entities/rotter.gd<>uid://bea53usowgwiy::::res://asset/entities/rat.png<>uid://brtwjw6apk7kr::::res://enemy/component/attack/attack_component.tscn<>uid://dtmwglpjogf34::::res://enemy/component/hearing/hearing_component.tscn<>uid://7vq54e638l8x::::res://enemy/component/health/health_component.tscn<>uid://2ag5d06n61de::::res://enemy/component/movement/movement_component.tscn
-::res://file/::1781664359
-index.png::CompressedTexture2D::6954766644459578862::1781664219::1781664269::1::::<><><>0<>0<>56542dbf2229a5af71b47123d436ac13<>res://.godot/imported/index.png-e90138eb3ba0d9a2c12b0f12d354191f.ctex::
+::res://file/::1781759733
+index.apple-touch-icon.png::CompressedTexture2D::728696343934460597::1781759629::1781759388::1::::<><><>0<>0<>04de718d7681b3c5e40210f00ae9115a<>res://.godot/imported/index.apple-touch-icon.png-c55459ea8fd880010f4a3943a3408202.ctex::
+index.icon.png::CompressedTexture2D::7720291863316079578::1781759629::1781759388::1::::<><><>0<>0<>e731e1aa51ceb9b6ca52d68c1fd83402<>res://.godot/imported/index.icon.png-854d79fdbc2263de6d005759a386c6c6.ctex::
+index.png::CompressedTexture2D::6954766644459578862::1781759629::1781664269::1::::<><><>0<>0<>56542dbf2229a5af71b47123d436ac13<>res://.godot/imported/index.png-e90138eb3ba0d9a2c12b0f12d354191f.ctex::
 ::res://main_game/::1781505545
 Intro level.tscn::PackedScene::8289054061033498798::1781347132::0::1::::<><><>0<>0<><>::uid://cbyr4tm72qw2l::::res://asset/self font.ttf<>uid://bmkrlrsgxj1ai::::res://main_game/who are you.gd
 who are you.gd::GDScript::3250383338507235176::1781142607::0::1::::<>Node2D<><>0<>0<><>::
@@ -132,8 +135,8 @@ world.tscn::PackedScene::5389849264319708409::1781578215::0::1::::<><><>0<>0<><>
 world_test.tscn::PackedScene::1856541348079648584::1781422707::0::1::::<><><>0<>0<><>::uid://dmvdp3es8dd0u::::res://asset/sprite_sheet/tilemap/tile map version 2.png<>uid://bohht1bp6xng4::::res://asset/sprite_sheet/terrain part 1.png<>uid://b2vjj58ctiaq5::::res://player/player_core/player.tscn<>uid://dn11qc7vf2jhn::::res://asset/sprite_sheet/tree.png
 ::res://main_game/env/world/::1781488301
 world_autoload.gd::GDScript::8782817317536744458::1781488300::0::1::::<>Node<><>0<>0<><>::
-::res://main_game/menu/::1781758688
-menu.gd::GDScript::8390432993962743904::1781758344::0::1::::<>CanvasLayer<><>0<>0<><>::
+::res://main_game/menu/::1781759597
+menu.gd::GDScript::8390432993962743904::1781759597::0::1::::<>CanvasLayer<><>0<>0<><>::
 menu.tscn::PackedScene::7036022243366978859::1781758688::0::1::::<><><>0<>0<><>::uid://drsng8vb3dciq::::res://main_game/menu/menu.gd<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf
 ::res://main_game/menu/loading/::1781581881
 loading_scene.gd::GDScript::-1::1781581881::0::1::::<>Control<><>0<>0<><>::
@@ -151,9 +154,9 @@ transition_scene.tscn::PackedScene::4000574776296296697::1781581361::0::1::::<><
 building_data.gd::GDScript::1653900277585805856::1781142607::0::1::::BuildingData<>Resource<><>0<>0<><>::
 building_manager.gd::GDScript::8078196691514815263::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 re_manager.gd::GDScript::6269766703712638993::1781142607::0::1::::resmanager<>Control<><>0<>0<><>::
-::res://main_system/building/building_res/::1781584853
+::res://main_system/building/building_res/::1791343351
 bonfire.tscn::PackedScene::2994709490894402025::1781579257::0::1::::<><><>0<>0<><>::uid://dwbygvcey7kay::::res://main_system/building/building_ui/preview.gd<>uid://dhbxdl603y38q::::res://main_system/building/building_res/born_fire.gd<>uid://dk12c7crl13nm::::res://asset/furniture/born_fire_test1.png
-born_fire.gd::GDScript::7654050809335001282::1781584853::0::1::::<>Node2D<><>0<>0<><>::
+born_fire.gd::GDScript::7654050809335001282::1791343351::0::1::::<>Node2D<><>0<>0<><>::
 ::res://main_system/building/building_res/building/::1781756936
 basic_bed.tres::Resource/BuildingData::1125961971114853359::1781578162::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://dk5kpxstmgf7o::::res://player/inv/inv_ui/item/saw.tres<>uid://b1rjopyf344us::::res://player/inv/inv_ui/item/hamer.tres<>uid://b6qd2qbaom042::::res://main_system/building/building_res/building/building_scene/bed_scene.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://de6d21kbom8g3::::res://asset/furniture/bed.png
 bonfire.tres::Resource/BuildingData::8302643166222382633::1781576192::0::1::::<><><>0<>0<><>::uid://bbiu7qn3mal15::::res://player/inv/inv_ui/data/item_data.gd<>uid://c3d3m5xcfbyul::::res://player/inv/inv_ui/item/steel_axe.tres<>uid://biwwosrtfgydd::::res://main_system/building/building_res/bonfire.tscn<>uid://xtfq4kgo24jc::::res://main_system/building/building_data/building_data.gd<>uid://dk12c7crl13nm::::res://asset/furniture/born_fire_test1.png
@@ -290,10 +293,10 @@ inv_slot.tscn::PackedScene::5929319013808411159::1781756936::0::1::::<><><>0<>0<
 passive_slot.gd::GDScript::9147072679768282998::1781447092::0::1::::PassiveSlot<>Slot<><>0<>0<><>::
 passive_slot.tscn::PackedScene::719226867425467246::1781486953::0::1::::<><><>0<>0<><>::uid://cqqhauwqo0jvb::::res://player/inv/inv_ui/slot/inv_slot.tscn<>uid://d3k57k6vof7h7::::res://player/inv/inv_ui/slot/passive_slot.gd
 texture_rect.gd::GDScript::6899156445326201070::1781142607::0::1::::<>TextureRect<><>0<>0<><>::
-::res://player/player_core/::1781758713
+::res://player/player_core/::1781759597
 player.tscn::PackedScene::4325435546630899246::1781751437::0::1::::<><><>0<>0<><>::uid://dwbbbqh3a6j7y::::res://player/player_core/utility_script.gd<>uid://bsckekskr5728::::res://asset/entities/test_subject1.png<>uid://d1gwvoqe6iejh::::res://player/player_core/player_body.gd<>uid://vngt6wc76glc::::res://player/player_core/stat/player_stat.tscn<>uid://bcdhqg4i51pv0::::res://asset/entities/test_subject-Sheet_leg.png<>uid://dumvvuwksf5kp::::res://asset/tool/tool2.png<>uid://t5sxk3i6ipl3::::res://player/player_core/stop_menu.gd<>uid://cbyr4tm72qw2l::::res://asset/self font.ttf
 player_body.gd::GDScript::8997932287972628985::1781585336::0::1::::<>CharacterBody2D<><>0<>0<><>::
-stop_menu.gd::GDScript::1396653909767284606::1781758713::0::1::::<>CanvasLayer<><>0<>0<><>::
+stop_menu.gd::GDScript::1396653909767284606::1781759597::0::1::::<>CanvasLayer<><>0<>0<><>::
 utility_script.gd::GDScript::8705544344117401780::1781142607::0::1::::<>Node2D<><>0<>0<><>::
 ::res://player/player_core/autoload/::1781598090
 re_manager.gd::GDScript::4851491520398095189::1781598090::0::1::::<>Node<><>0<>0<><>::

@@ -49,11 +49,11 @@ func _on_exit_1_pressed() -> void:
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		SfxManager.stop_music()
-	
-	if toggled_on: 
+		# 🟢 The player turned music ON: Play your looping track cleanly!
 		SfxManager.play_music("ambience_day")
-	pass # Replace with function body.
+	else:
+		# 🔴 The player turned music OFF: Stop the background music completely!
+		SfxManager.stop_music()
 
 
 func _on_sound_togg_toggled(toggled_on: bool) -> void:

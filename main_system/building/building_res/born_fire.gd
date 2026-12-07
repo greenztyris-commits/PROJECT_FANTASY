@@ -98,9 +98,9 @@ func take_damage(amount: float) -> void:
 		return
 		
 	current_health = max(current_health - amount, 0.0)
-	print("🧱 Bonfire struck by enemy! HP Remaining: ", current_health)
 	
-	# 🎨 VISUAL HIT FLASH: Causes the modulative asset hue to shift red momentarily
+	
+	
 	var flash_tween = create_tween()
 	flash_tween.tween_property(self, "modulate", Color(2.5, 1.2, 1.2, 1.0), 0.08)
 	flash_tween.tween_property(self, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.08)
@@ -108,26 +108,25 @@ func take_damage(amount: float) -> void:
 	if current_health <= 0:
 		destroy_bonfire()
 
-## 💥 DESTRUCTION PIPELINE
+
 func destroy_bonfire() -> void:
-	print("💥 Bonfire has been thoroughly destroyed by enemies!")
 	
-	# 1. Kill the light emissions and station registrations
+	
+
 	if is_lit:
 		is_lit = false
 		if light: light.visible = false
 	if player_in_range:
 		unregister_station()
 		
-	# 2. Kill all collision shapes permanently
+
 	if is_instance_valid(physics_collision): physics_collision.set_deferred("disabled", true)
 	if is_instance_valid(hitbox) and hitbox.has_node("CollisionShape2D"):
 		hitbox.get_node("CollisionShape2D").set_deferred("disabled", true)
 		
-	# 3. Swap to an unlit or ash state before removing the object entirely
+
 	anim_player.play("bonfire_unlit")
-	
-	# 4. Vaporize from scene tree safely
+
 	queue_free()
 
 func ignite_bonfire() -> void:
@@ -168,7 +167,7 @@ func register_station() -> void:
 func unregister_station() -> void:
 	if SignalBoot.active_stations.has(station_type):
 		SignalBoot.active_stations.erase(station_type)
-		print("❌ Left station range: ", station_type)
+		print(" Left station range: ", station_type)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

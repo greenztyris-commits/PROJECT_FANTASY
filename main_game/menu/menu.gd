@@ -53,13 +53,12 @@ func _on_credit_pressed() -> void:
 
 
 func _on_music_togg_toggled(toggled_on: bool) -> void:
-	var want_to_mute = not toggled_on
-	
-	if want_to_mute:
-		SfxManager.stop_music()
 	if toggled_on:
-		SfxManager.play_ui_sound("main_music")
-	pass # Replace with function body.
+		
+		SfxManager.play_music("main_music")
+	else:
+		
+		SfxManager.stop_music()
 
 
 func _on_sound_togg_toggled(toggled_on: bool) -> void:
