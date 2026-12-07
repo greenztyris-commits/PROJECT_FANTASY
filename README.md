@@ -14,4 +14,4 @@
 well this our mostly hand made project it all hand made art and code is need some "technical support from chat box"
 --Disclaimer!!:
 #the game is commpletely stop in devolopment by my decision so the git is now publish
-# to other thing that we can be allow is that you can do whatever with the project download code but we cant have much else to stop u froms doing any action to our project. 
+#to other thing that we can be allow is that you can do whatever with the project download code but we cant have much else to stop u froms doing any action to our project. 
